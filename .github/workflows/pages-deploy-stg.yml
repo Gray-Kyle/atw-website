@@ -1,0 +1,42 @@
+# Local-first CPD: stg auto-deploys from the nnm-core runner on a push or merge to `stg`.
+# Agents may deploy stg without asking. Prod stays manual (workflow_dispatch on main, Kyle's yes).
+# If nnm-core is down, deploy from the Mac (~/atw-deploy) and notify Kyle.
+# Stg uses stg-only tables, keys and hosts. Secrets are never set here (--keep-vars).
+name: Deploy staging (Pages atw-website-stg, www.stg.atw.net)
+
+on:
+  push:
+    branches: [stg]
+  workflow_dispatch:
+
+concurrency:
+  group: atw-website-stg
+  cancel-in-progress: true
+
+jobs:
+  deploy-stg:
+    if: github.ref == 'refs/heads/stg'
+    runs-on: [self-hosted, linux, x64, atw-website]
+    permissions:
+      contents: read
+      deployments: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install and build
+        run: |
+          npm ci
+          npm run build
+
+      # No IndexNow on stg.
+      - name: Publish to Cloudflare Pages (atw-website-stg)
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=atw-website-stg --branch=stg
