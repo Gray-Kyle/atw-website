@@ -410,16 +410,44 @@ export function formatBlogDate(iso?: string | null): string {
 }
 
 /**
- * Load public posts at build time from the One product API.
- * Auth (`auth.atw.net`) does not expose `/api/posts/public` (404); One does.
+ * Load public posts at build time from the One product API
+ * (`${BLOG_API_ORIGIN}/api/posts/public`, which proxies to the CRM Worker).
+ * Auth (`auth.atw.net`) does not expose this route.
+ *
+ * The build fails if the fetch errors or returns zero posts, so a down API
+ * cannot ship an empty blog. Set ATW_ALLOW_EMPTY_BLOG=1 to allow that.
  */
+function allowEmptyBlog(): boolean {
+  return process.env.ATW_ALLOW_EMPTY_BLOG === '1';
+}
+
 export async function fetchPublicPosts(limit = 100): Promise<PublicPost[]> {
+  const url = `${BLOG_API_ORIGIN}/api/posts/public?limit=${limit}`;
+  let res: Response;
   try {
-    const res = await fetch(`${BLOG_API_ORIGIN}/api/posts/public?limit=${limit}`);
-    if (!res.ok) return [];
-    const data = (await res.json()) as { posts?: PublicPost[] };
-    return data.posts ?? [];
-  } catch {
-    return [];
+    res = await fetch(url);
+  } catch (err) {
+    const message = `Blog posts fetch failed for ${url}: ${err instanceof Error ? err.message : String(err)}`;
+    if (allowEmptyBlog()) {
+      console.warn(message);
+      return [];
+    }
+    throw new Error(message);
   }
+  if (!res.ok) {
+    const message = `Blog posts fetch returned HTTP ${res.status} from ${url}`;
+    if (allowEmptyBlog()) {
+      console.warn(message);
+      return [];
+    }
+    throw new Error(message);
+  }
+  const data = (await res.json()) as { posts?: PublicPost[] };
+  const posts = data.posts ?? [];
+  if (posts.length === 0 && !allowEmptyBlog()) {
+    throw new Error(
+      `Blog posts fetch returned zero posts from ${url}. Set ATW_ALLOW_EMPTY_BLOG=1 to allow an empty blog build.`,
+    );
+  }
+  return posts;
 }
