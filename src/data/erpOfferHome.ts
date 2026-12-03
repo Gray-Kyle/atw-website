@@ -20,11 +20,40 @@ export const ERP_UNLIMITED_USERS_BULLET =
   "Unlimited named seats (invite as many teammates as you want)";
 
 /**
- * Credits model note for plan cards and FAQ.
- * Do not publish per-meter Credit rates or overage block prices (rate card not final).
+ * Credits model note shared with home and /one/ FAQ.
+ * Per-meter Credit rates are still unpublished. Overage and 100,000-Credit
+ * block prices are published on /pricing/ (Kyle, 2026-12-03).
  */
 export const ERP_CREDITS_MODEL_NOTE =
   "One unified Credits pool is shared across apps, mail inboxes, storage, automations, AI, and Workforce. A detailed Credit rate sheet is coming.";
+
+/** Overage and 100,000-Credit block prices (KB V239, V247, V248; public /api/billing/plans). */
+export const ERP_OVERAGE_PER_1K_USD = 0.5;
+export const ERP_CREDIT_BLOCK_SIZE = 100_000;
+export const ERP_CREDIT_BLOCK_PRICE_USD = {
+  trial: 50,
+  starter: 35,
+  growth: 20,
+  business: 9,
+} as const;
+
+export const ERP_CREDITS_PAUSE_RULE =
+  "If your Credits reach zero, usage stops unless your organization has turned on overage billing.";
+
+export const ERP_CREDITS_OVERAGE_RATE_NOTE = "Overage is billed at $0.50 per 1,000 Credits.";
+
+export const ERP_CREDITS_BLOCKS_NOTE =
+  "You can buy more Credits in 100,000-Credit blocks: $50 on Trial, $35 on Starter, $20 on Growth, and $9 on Business.";
+
+export const ERP_CREDITS_PRICING_INTRO =
+  "Every plan includes a shared Credits pool for apps, mail inboxes, storage, automations, AI, and Workforce. You can buy more Credits in 100,000-Credit blocks at the prices below.";
+
+export const ERP_CREDIT_BLOCK_PLANS = [
+  { id: "trial", name: "Trial", price: ERP_CREDIT_BLOCK_PRICE_USD.trial },
+  { id: "starter", name: "Starter", price: ERP_CREDIT_BLOCK_PRICE_USD.starter },
+  { id: "growth", name: "Growth", price: ERP_CREDIT_BLOCK_PRICE_USD.growth },
+  { id: "business", name: "Business", price: ERP_CREDIT_BLOCK_PRICE_USD.business },
+] as const;
 
 /** Included Credits by hosted tier (customer-facing unit). Trial is a one-time pool for the trial window. */
 export const ERP_INCLUDED_CREDITS_BY_PLAN = {
@@ -401,7 +430,7 @@ export const ERP_IMPLEMENTATION = {
 };
 
 export const ERP_PRICING_FOOTNOTE =
-  `Hosting plans include a monthly Credits pool shared across apps, mail inboxes, storage, automations, AI, and Workforce. Named seats are unlimited (not priced per user). Plans include ATW Orbit (Mail draws Credits), Hub, and sandbox. ${ERP_CREDITS_MODEL_NOTE} One free trial per organization domain. HIPAA support is on our roadmap. Contact us.`;
+  "Hosting plans include a monthly Credits pool shared across apps, mail inboxes, storage, automations, AI, and Workforce. Named seats are unlimited (not priced per user). Plans include ATW Orbit (Mail draws Credits), Hub, and sandbox. If your Credits reach zero, usage stops unless your organization has turned on overage billing. Overage is billed at $0.50 per 1,000 Credits. 100,000-Credit blocks are $50 on Trial, $35 on Starter, $20 on Growth, and $9 on Business. One free trial per organization domain. HIPAA support is on our roadmap. Contact us.";
 
 /** Intro paragraph under plan pricing (see ErpPricing). Trial also highlighted in the pricing banner. */
 export const ERP_PRICING_SECTION_PARAGRAPH =

@@ -1,5 +1,6 @@
 import {
-  ERP_CREDITS_MODEL_NOTE,
+  ERP_CREDITS_BLOCKS_NOTE,
+  ERP_CREDITS_PAUSE_RULE,
   ERP_INCLUDED_CREDITS_BY_PLAN,
   ERP_TRIAL_INCLUDED,
   ERP_TRIAL_LABEL,
@@ -26,7 +27,15 @@ export const PRICING_FAQS = [
   },
   {
     q: 'What are Credits?',
-    a: `Credits are the shared usage pool for your organization. ${ERP_CREDITS_MODEL_NOTE}`,
+    a: 'Credits are the shared usage pool for your organization. One unified Credits pool is shared across apps, mail inboxes, storage, automations, AI, and Workforce.',
+  },
+  {
+    q: 'What happens when Credits run out?',
+    a: `${ERP_CREDITS_PAUSE_RULE} With overage billing on, usage continues and is billed at $0.50 per 1,000 Credits.`,
+  },
+  {
+    q: 'Can I buy more Credits?',
+    a: `Yes. ${ERP_CREDITS_BLOCKS_NOTE}`,
   },
   {
     q: 'Can I buy Mail without ATW Orbit?',
