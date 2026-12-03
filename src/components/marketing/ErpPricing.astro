@@ -1,6 +1,9 @@
 ---
 import {
-  ERP_CREDITS_MODEL_NOTE,
+  ERP_CREDIT_BLOCK_PLANS,
+  ERP_CREDITS_OVERAGE_RATE_NOTE,
+  ERP_CREDITS_PAUSE_RULE,
+  ERP_CREDITS_PRICING_INTRO,
   ERP_HOSTING_PLANS,
   ERP_IMPLEMENTATION,
   ERP_OPTIONAL_ADDONS,
@@ -116,7 +119,27 @@ function formatMoney(n: number) {
       }
     </div>
 
-    <p class="mx-auto mt-6 max-w-3xl text-center text-sm text-dark-text">{ERP_CREDITS_MODEL_NOTE}</p>
+    <div id="credits" class="mx-auto mt-12 max-w-7xl scroll-mt-24">
+      <h3 class="mb-2 text-center font-heading text-2xl font-semibold text-brand-ink">Credits</h3>
+      <p class="mx-auto mb-3 max-w-3xl text-center text-sm text-dark-text">{ERP_CREDITS_PRICING_INTRO}</p>
+      <p class="mx-auto mb-8 max-w-3xl text-center text-sm text-dark-text">
+        {ERP_CREDITS_PAUSE_RULE} {ERP_CREDITS_OVERAGE_RATE_NOTE}
+      </p>
+      <h4 class="mb-4 text-center font-heading text-lg font-semibold text-brand-ink">100,000-Credit blocks</h4>
+      <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {
+          ERP_CREDIT_BLOCK_PLANS.map((block) => (
+            <div class="rounded-2xl border border-gray-200 bg-white p-5 text-center shadow-sm">
+              <p class="font-heading text-lg font-semibold text-brand-ink">{block.name}</p>
+              <p class="mt-2 font-heading text-3xl font-semibold text-brand-navy">
+                {formatMoney(block.price)}
+              </p>
+              <p class="mt-1 text-sm text-dark-text">per 100,000 Credits</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
 
     <div class="mx-auto mt-10 max-w-7xl">
       <h3 class="mb-4 text-center font-heading text-2xl font-semibold text-brand-ink">Optional Add-Ons</h3>
