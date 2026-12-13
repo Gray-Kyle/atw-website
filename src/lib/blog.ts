@@ -1,4 +1,10 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { BLOG_API_ORIGIN } from '../lib/site';
+
+const BLOG_FETCH_TIMEOUT_MS = 20_000;
+
+let cachedPublicPosts: { limit: number; posts: PublicPost[] } | null = null;
 
 export type PublicPostAuthor = {
   id?: string;
@@ -414,40 +420,108 @@ export function formatBlogDate(iso?: string | null): string {
  * (`${BLOG_API_ORIGIN}/api/posts/public`, which proxies to the CRM Worker).
  * Auth (`auth.atw.net`) does not expose this route.
  *
- * The build fails if the fetch errors or returns zero posts, so a down API
- * cannot ship an empty blog. Set ATW_ALLOW_EMPTY_BLOG=1 to allow that.
+ * On API error, timeout, non-200, or zero posts, loads `src/data/posts-snapshot.json`
+ * (override path with BLOG_SNAPSHOT_PATH). The build fails only if the snapshot is
+ * also empty or missing. Override the API with BLOG_API_URL. Set ATW_ALLOW_EMPTY_BLOG=1
+ * to allow an empty blog without snapshot.
  */
 function allowEmptyBlog(): boolean {
   return process.env.ATW_ALLOW_EMPTY_BLOG === '1';
 }
 
-export async function fetchPublicPosts(limit = 100): Promise<PublicPost[]> {
-  const url = `${BLOG_API_ORIGIN}/api/posts/public?limit=${limit}`;
-  let res: Response;
-  try {
-    res = await fetch(url);
-  } catch (err) {
-    const message = `Blog posts fetch failed for ${url}: ${err instanceof Error ? err.message : String(err)}`;
-    if (allowEmptyBlog()) {
-      console.warn(message);
-      return [];
-    }
-    throw new Error(message);
+function defaultSnapshotPath(): string {
+  const override = process.env.BLOG_SNAPSHOT_PATH?.trim();
+  if (override) return override;
+  return join(process.cwd(), 'src/data/posts-snapshot.json');
+}
+
+function buildPostsApiUrl(limit: number, offset = 0): string {
+  const custom = process.env.BLOG_API_URL?.trim();
+  if (custom) {
+    const sep = custom.includes('?') ? '&' : '?';
+    return `${custom}${sep}limit=${limit}&offset=${offset}`;
   }
+  const origin = BLOG_API_ORIGIN.replace(/\/$/, '');
+  return `${origin}/api/posts/public?limit=${limit}&offset=${offset}`;
+}
+
+type PostsApiPage = {
+  posts: PublicPost[];
+  pagination: { total?: number; limit?: number };
+};
+
+async function fetchPostsPage(url: string): Promise<PostsApiPage> {
+  const res = await fetch(url, { signal: AbortSignal.timeout(BLOG_FETCH_TIMEOUT_MS) });
   if (!res.ok) {
-    const message = `Blog posts fetch returned HTTP ${res.status} from ${url}`;
-    if (allowEmptyBlog()) {
-      console.warn(message);
-      return [];
-    }
-    throw new Error(message);
+    throw new Error(`HTTP ${res.status} from ${url}`);
   }
-  const data = (await res.json()) as { posts?: PublicPost[] };
+  const data = (await res.json()) as { posts?: PublicPost[]; pagination?: PostsApiPage['pagination'] };
+  return {
+    posts: data.posts ?? [],
+    pagination: data.pagination ?? {},
+  };
+}
+
+async function fetchPostsFromApi(limit: number): Promise<PublicPost[]> {
+  const first = await fetchPostsPage(buildPostsApiUrl(limit, 0));
+  let all = [...first.posts];
+  const total = first.pagination.total;
+  if (typeof total === 'number' && total > limit && all.length < total) {
+    let offset = all.length;
+    while (offset < total) {
+      const page = await fetchPostsPage(buildPostsApiUrl(limit, offset));
+      if (page.posts.length === 0) break;
+      all = all.concat(page.posts);
+      offset += page.posts.length;
+    }
+  }
+  return all;
+}
+
+function loadPostsSnapshot(): PublicPost[] | 'empty' | 'missing' {
+  const path = defaultSnapshotPath();
+  if (!existsSync(path)) return 'missing';
+  const raw = readFileSync(path, 'utf8');
+  const data = JSON.parse(raw) as { posts?: PublicPost[] };
   const posts = data.posts ?? [];
-  if (posts.length === 0 && !allowEmptyBlog()) {
+  return posts.length ? posts : 'empty';
+}
+
+async function resolvePublicPostsUncached(limit: number): Promise<PublicPost[]> {
+  let apiError: Error | null = null;
+  try {
+    const posts = await fetchPostsFromApi(limit);
+    if (posts.length > 0) return posts;
+    apiError = new Error('API returned zero posts');
+  } catch (err) {
+    apiError = err instanceof Error ? err : new Error(String(err));
+  }
+
+  if (allowEmptyBlog()) {
+    console.warn(
+      `Blog posts API unavailable (${apiError.message}); ATW_ALLOW_EMPTY_BLOG=1, using empty list`,
+    );
+    return [];
+  }
+
+  const snapshotPath = defaultSnapshotPath();
+  const snapshot = loadPostsSnapshot();
+  if (snapshot === 'missing' || snapshot === 'empty') {
     throw new Error(
-      `Blog posts fetch returned zero posts from ${url}. Set ATW_ALLOW_EMPTY_BLOG=1 to allow an empty blog build.`,
+      `Blog posts fetch failed (${apiError.message}) and snapshot is ${snapshot} (${snapshotPath})`,
     );
   }
+  console.warn(
+    `[blog] WARNING: using posts snapshot (${snapshot.length} posts, ${snapshotPath})`,
+  );
+  return snapshot;
+}
+
+export async function fetchPublicPosts(limit = 100): Promise<PublicPost[]> {
+  if (cachedPublicPosts && cachedPublicPosts.limit === limit) {
+    return cachedPublicPosts.posts;
+  }
+  const posts = await resolvePublicPostsUncached(limit);
+  cachedPublicPosts = { limit, posts };
   return posts;
 }
