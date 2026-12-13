@@ -421,9 +421,9 @@ export function formatBlogDate(iso?: string | null): string {
  * Auth (`auth.atw.net`) does not expose this route.
  *
  * On API error, timeout, non-200, or zero posts, loads `src/data/posts-snapshot.json`
- * (override path with BLOG_SNAPSHOT_PATH). The build fails only if the snapshot is
- * also empty or missing. Override the API with BLOG_API_URL. Set ATW_ALLOW_EMPTY_BLOG=1
- * to allow an empty blog without snapshot.
+ * (override path with BLOG_SNAPSHOT_PATH) before giving up. If the snapshot is missing
+ * or empty, set ATW_ALLOW_EMPTY_BLOG=1 as a last resort to build with an empty blog;
+ * otherwise the build fails. Override the API with BLOG_API_URL.
  */
 function allowEmptyBlog(): boolean {
   return process.env.ATW_ALLOW_EMPTY_BLOG === '1';
@@ -497,24 +497,25 @@ async function resolvePublicPostsUncached(limit: number): Promise<PublicPost[]> 
     apiError = err instanceof Error ? err : new Error(String(err));
   }
 
+  const snapshotPath = defaultSnapshotPath();
+  const snapshot = loadPostsSnapshot();
+  if (snapshot !== 'missing' && snapshot !== 'empty') {
+    console.warn(
+      `[blog] WARNING: using posts snapshot (${snapshot.length} posts, ${snapshotPath})`,
+    );
+    return snapshot;
+  }
+
   if (allowEmptyBlog()) {
     console.warn(
-      `Blog posts API unavailable (${apiError.message}); ATW_ALLOW_EMPTY_BLOG=1, using empty list`,
+      `Blog posts API unavailable (${apiError.message}); snapshot is ${snapshot}; ATW_ALLOW_EMPTY_BLOG=1, using empty list`,
     );
     return [];
   }
 
-  const snapshotPath = defaultSnapshotPath();
-  const snapshot = loadPostsSnapshot();
-  if (snapshot === 'missing' || snapshot === 'empty') {
-    throw new Error(
-      `Blog posts fetch failed (${apiError.message}) and snapshot is ${snapshot} (${snapshotPath})`,
-    );
-  }
-  console.warn(
-    `[blog] WARNING: using posts snapshot (${snapshot.length} posts, ${snapshotPath})`,
+  throw new Error(
+    `Blog posts fetch failed (${apiError.message}) and snapshot is ${snapshot} (${snapshotPath})`,
   );
-  return snapshot;
 }
 
 export async function fetchPublicPosts(limit = 100): Promise<PublicPost[]> {

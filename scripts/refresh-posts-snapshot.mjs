@@ -2,14 +2,16 @@
 /**
  * Refresh src/data/posts-snapshot.json from the live One public posts API.
  * Refuses to write when the API returns zero posts.
+ * Skips writing when the posts array is unchanged so re-runs leave git clean.
  */
-import { writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { defaultSnapshotPath, fetchAllPublicPosts } from './lib/fetch-public-posts.mjs';
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const outPath = defaultSnapshotPath();
+
+function postsJson(posts) {
+  return JSON.stringify(posts);
+}
 
 async function main() {
   const { posts, pagination } = await fetchAllPublicPosts(100);
@@ -20,9 +22,21 @@ async function main() {
   const payload = {
     posts,
     pagination,
-    generatedAt: new Date().toISOString(),
     source: (process.env.BLOG_API_URL || process.env.BLOG_API_ORIGIN || 'https://one.atw.net').trim(),
   };
+
+  if (existsSync(outPath)) {
+    try {
+      const existing = JSON.parse(readFileSync(outPath, 'utf8'));
+      if (postsJson(existing.posts ?? []) === postsJson(posts)) {
+        console.log(`[blog:snapshot] unchanged (${posts.length} posts); ${outPath} not rewritten`);
+        return;
+      }
+    } catch {
+      /* rewrite on unreadable snapshot */
+    }
+  }
+
   writeFileSync(outPath, `${JSON.stringify(payload, null, 2)}\n`, 'utf8');
   console.log(`[blog:snapshot] wrote ${posts.length} posts to ${outPath} (total ${pagination.total})`);
 }
