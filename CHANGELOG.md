@@ -1,5 +1,17 @@
 # Changelog
 
+## 27.2.004 - 2026-12-13
+
+- Add committed `src/data/posts-snapshot.json` and `npm run blog:snapshot` so builds fall back to the last good feed when the One public posts API errors, times out, or returns zero posts. The build still fails if both API and snapshot are empty or missing.
+- Add `repository_dispatch` type `blog-published` on staging deploy (always) and production deploy (only when repo variable `BLOG_AUTODEPLOY_PROD` is `true`). Document the dispatch contract in `docs/blog-rebuild-dispatch.md`.
+- Add scheduled and manual workflow to refresh the posts snapshot via PR into `stg`.
+- Follow-up: snapshot before `ATW_ALLOW_EMPTY_BLOG`; snapshot refresh skips unchanged posts and drops `generatedAt`; snapshot workflow checks out `stg`, skips when the daily branch already exists; docs note default-branch workflow behavior.
+
+## 27.2.003 - 2026-12-03
+
+- Fail the site build if the public blog posts API errors or returns zero posts, unless ATW_ALLOW_EMPTY_BLOG=1 is set. This prevents shipping an empty /blog/ when the One/CRM posts endpoint is down.
+- Add /version.json with the package version.
+
 ## 27.2.002 - 2026-12-03
 
 - Add the stg auto-deploy workflow to the stg branch so a push or merge to stg publishes atw-website-stg (www.stg.atw.net) from the nnm-core runner. Production deploys stay manual.

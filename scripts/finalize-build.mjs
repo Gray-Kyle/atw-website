@@ -69,6 +69,13 @@ Disallow: /
   );
 }
 
+function writeVersionJson() {
+  const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
+  const payload = `${JSON.stringify({ name: pkg.name, version: pkg.version }, null, 2)}\n`;
+  writeFileSync(join(outPath, 'version.json'), payload);
+  console.log(`[finalize-build] wrote ${outDir}/version.json (${pkg.version})`);
+}
+
 function ensureNoindexHeaders(tag) {
   const headersPath = join(outPath, '_headers');
   const existing = existsSync(headersPath) ? readFileSync(headersPath, 'utf8') : '';
@@ -114,6 +121,7 @@ if (isCfPreview) {
       2,
     ) + '\n',
   );
+  writeVersionJson();
   console.log(
     `[finalize-build] CF preview branch "${cfBranch}": preview worker + noindex (writes disabled)`,
   );
@@ -138,4 +146,5 @@ const enrich = spawnSync('node', [join(root, 'scripts', 'enrich-sitemap-blog.mjs
 if (enrich.status !== 0) {
   process.exit(enrich.status || 1);
 }
+writeVersionJson();
 console.log('[finalize-build] Production worker + sitemap published');

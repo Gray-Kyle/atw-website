@@ -8,6 +8,8 @@ on:
   push:
     branches: [stg]
   workflow_dispatch:
+  repository_dispatch:
+    types: [blog-published]
 
 concurrency:
   group: atw-website-stg
@@ -15,13 +17,15 @@ concurrency:
 
 jobs:
   deploy-stg:
-    if: github.ref == 'refs/heads/stg'
+    if: github.ref == 'refs/heads/stg' || github.event_name == 'repository_dispatch'
     runs-on: [self-hosted, linux, x64, atw-website]
     permissions:
       contents: read
       deployments: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'repository_dispatch' && 'stg' || github.ref }}
 
       - uses: actions/setup-node@v4
         with:

@@ -6,10 +6,10 @@
 import { existsSync, readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { resolvePublicPosts } from './lib/fetch-public-posts.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const distPath = join(root, process.env.ATW_OUT_DIR || 'dist');
-const api = 'https://one.atw.net/api/posts/public?limit=100';
 
 const TEST_SLUG = /^(new-post|test-post|post-with-image)$|^test-|^schudled-|^scheduled-|smoke|codex-scheduler/i;
 
@@ -22,16 +22,7 @@ async function main() {
     return;
   }
 
-  let posts = [];
-  try {
-    const res = await fetch(api);
-    if (res.ok) {
-      const data = await res.json();
-      posts = data.posts ?? [];
-    }
-  } catch (err) {
-    console.warn('[enrich-sitemap-blog] fetch failed:', err?.message || err);
-  }
+  const { posts } = await resolvePublicPosts(100);
 
   const lastmodByLoc = new Map();
   for (const post of posts) {
@@ -64,5 +55,6 @@ async function main() {
 }
 
 main().catch((err) => {
-  console.warn('[enrich-sitemap-blog] failed:', err?.message || err);
+  console.error('[enrich-sitemap-blog] failed:', err?.message || err);
+  process.exit(1);
 });
