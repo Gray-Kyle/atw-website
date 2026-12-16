@@ -1,5 +1,9 @@
 # Changelog
 
+## 27.2.005 - 2026-12-15
+
+- Add Kyle Gray's email signature headshot as a static asset at `/assets/email/kyle-gray-headshot.png` (200x200 PNG, about 27 KB) so HTML email signatures can link it by URL.
+
 ## 27.2.004 - 2026-12-13
 
 - Add committed `src/data/posts-snapshot.json` and `npm run blog:snapshot` so builds fall back to the last good feed when the One public posts API errors, times out, or returns zero posts. The build still fails if both API and snapshot are empty or missing.
