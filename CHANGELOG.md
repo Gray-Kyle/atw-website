@@ -1,5 +1,13 @@
 # Changelog
 
+## 27.2.007 - 2026-12-15
+
+- Merge main back into stg after the 27.2.006 production hotfix so stg stays ahead of prod. No content change on stg: the signature headshot from 27.2.005 is the same file.
+
+## 27.2.006 - 2026-12-15
+
+- Hotfix to production (main only): add Kyle Gray's email signature headshot at `/assets/email/kyle-gray-headshot.png`. Only this image shipped; stg changes from 27.2.003 to 27.2.005 were not included.
+
 ## 27.2.005 - 2026-12-15
 
 - Add Kyle Gray's email signature headshot as a static asset at `/assets/email/kyle-gray-headshot.png` (200x200 PNG, about 27 KB) so HTML email signatures can link it by URL.
