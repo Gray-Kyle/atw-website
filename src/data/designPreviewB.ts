@@ -17,8 +17,6 @@ export type DesignPreviewNavProduct = {
   title: string;
   href: string;
   summary: string;
-  /** Soft status chip; Workforce only today */
-  status?: 'coming-online';
   /** True when the item is not part of the 14-day trial package */
   notInTrial?: boolean;
   /** Small system mark for Products menu */
@@ -60,7 +58,6 @@ export const B_NAV_PRODUCTS: DesignPreviewNavProduct[] = [
     title: 'ATW Workforce',
     href: '/workforce/',
     summary: 'Named AI agent seats next to One on the same Credits pool.',
-    status: 'coming-online',
     icon: PRODUCT_MARKS.workforce.icon,
     wordmark: {
       src: PRODUCT_MARKS.workforce.wordmark.webp,
@@ -157,7 +154,6 @@ export type WhatsIncludedItem = {
   group: 'one' | 'platform' | 'billing';
   summary: string;
   href: string;
-  status?: 'coming-online';
   notInTrial?: boolean;
 };
 
@@ -204,7 +200,6 @@ export const B_WHATS_INCLUDED: WhatsIncludedItem[] = [
     group: 'platform',
     summary: 'Named AI agent seats beside One, Directory, and ATW AI on shared Credits.',
     href: '/workforce/',
-    status: 'coming-online',
   },
   {
     id: 'directory',
@@ -258,7 +253,6 @@ export type BProductCard = {
   title: string;
   href: string;
   summary: string;
-  status?: 'coming-online';
   icon?: string;
   wordmark?: {
     src: string;
@@ -297,7 +291,6 @@ export const B_PRODUCT_CARDS: BProductCard[] = [
     title: 'ATW Workforce',
     href: '/workforce/',
     summary: 'Named AI agent seats beside One, drawing from the same Credits pool.',
-    status: 'coming-online',
     icon: PRODUCT_MARKS.workforce.icon,
     wordmark: {
       src: PRODUCT_MARKS.workforce.wordmark.webp!,

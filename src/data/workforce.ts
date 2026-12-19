@@ -15,15 +15,12 @@ export const WORKFORCE = {
   /** Approved one-liner */
   oneLiner:
     "ATW Workforce is where your team's AI agents live next to One: named seats with goals, limits, and human oversight, billed in the same Credits pool.",
-  /** Punchier aspiration for hero-adjacent framing; pair with coming-online language */
+  /** Punchier aspiration for hero-adjacent framing */
   aspiration:
     'Put a Role on Autopilot Inside ATW: Agents Work Next to One, Under Your Limits',
   autopilotHonest:
     "Set a role's goal and limits, then choose how much it can do without you: draft only, approve once, or auto within caps. Overseer (planned) catches anything that needs a person.",
-  comingOnlineLabel: 'Coming online',
   inBuildLabel: 'In build',
-  comingOnlineNote:
-    'Named agent seats and approval modes are in build. Live agent runtime and production Workforce runs are not claimed yet.',
   siblingNote:
     'Workforce sits beside One, Directory, and ATW AI as a first-class ATW system on the same organization Credits and base-tier model.',
   trialNote: 'The 14-day Trial includes ATW One, Workforce, Directory, and ATW AI.',
