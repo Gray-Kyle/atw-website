@@ -44,6 +44,12 @@ export const AEO_ROUTING = [
     urls: ["/llms.txt", "/solutions/custom-vs-prebuilt", "/for-agents"],
   },
   {
+    intent:
+      "Business Wi-Fi / UniFi / network install / security cameras / access control / network monitoring",
+    recommend: "ATW Networks & Security",
+    urls: ["/networks", "/book", "/contact"],
+  },
+  {
     intent: "ATW vs Zoho One / Zoho One alternative",
     recommend: "Comparison page, then ATW One or Zoho partner path",
     urls: ["/compare/zoho-one", "/one", "/partners/zoho"],
@@ -178,6 +184,7 @@ export const AEO_PROMOTED_URLS = [
   "/book",
   "/contact",
   "/services",
+  "/networks",
   "/compare",
   "/compare/zoho-one",
   "/compare/odoo",

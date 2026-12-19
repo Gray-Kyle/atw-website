@@ -1,0 +1,191 @@
+---
+import MarketingLayout from '../layouts/MarketingLayout.astro';
+import PageHero from '../components/marketing/PageHero.astro';
+import { faqPageJsonLd, serviceJsonLd } from '../lib/seo';
+
+const PAGE_PATH = '/networks';
+
+const AUDIENCES = [
+  {
+    title: 'Homes',
+    body: 'Reliable Wi-Fi, smart security, and environmental sensors that fit how you live, without juggling half a dozen apps.',
+  },
+  {
+    title: 'Small businesses',
+    body: 'A single network foundation for staff devices, point of sale, cameras, and door access, designed for day-to-day operations.',
+  },
+  {
+    title: 'Multi-site companies',
+    body: 'Consistent switching, routing, and security policies across locations, with centralized monitoring and alerts.',
+  },
+] as const;
+
+const SERVICE_BLOCKS = [
+  {
+    title: 'Network design and installation',
+    body: 'Planning and installation for Wi-Fi, switching, routing, and structured cabling paths so coverage and capacity match the site.',
+  },
+  {
+    title: 'Managed company networks',
+    body: 'Ongoing care for business networks: firmware cadence, configuration hygiene, and changes as you add sites or staff.',
+  },
+  {
+    title: 'Network and security monitoring',
+    body: 'Monitored infrastructure with alerts when links, devices, or security events need attention, so issues surface before they become outages.',
+  },
+  {
+    title: 'Security cameras and video',
+    body: 'Camera placement, recording, and remote viewing aligned with your layout and retention needs.',
+  },
+  {
+    title: 'Door access control',
+    body: 'Credential-based entry for staff and guests, tied into the same network and monitoring fabric where it makes sense.',
+  },
+  {
+    title: 'Fire, smoke, and CO detection',
+    body: 'Detection hardware integrated with alerting so the right people are notified when sensors report trouble.',
+  },
+  {
+    title: 'CO2 and air quality monitoring',
+    body: 'Sensors for indoor air quality and CO2 levels, with alerts when readings drift outside the ranges you set.',
+  },
+] as const;
+
+const FAQS = [
+  {
+    q: 'Is ATW Networks & Security the same as ATW One software?',
+    a: 'No. ATW One is our ERP and CRM platform. ATW Networks & Security is hands-on work for physical networks, security devices, and monitoring on site.',
+  },
+  {
+    q: 'What platform do you build on?',
+    a: 'We design and deploy on Ubiquiti UniFi for switching, routing, Wi-Fi, cameras, and access control where that stack fits the project. ATW is not presented as an official Ubiquiti or UniFi partner program member.',
+  },
+  {
+    q: 'Do you offer monitoring after installation?',
+    a: 'Yes. Monitoring with alerts is available as an optional ongoing engagement after handoff, scoped to what you want watched.',
+  },
+  {
+    q: 'How do we get started?',
+    a: 'Book a call or contact us. We start with a site assessment, then share a design and implementation plan before install.',
+  },
+] as const;
+
+const serviceDescription =
+  'Home and business network design, UniFi-based installation, security cameras, access control, environmental sensors, and monitored alerts for ATW.Net customers.';
+
+const jsonLd = [
+  serviceJsonLd({
+    name: 'ATW Networks & Security',
+    description: serviceDescription,
+    path: PAGE_PATH,
+    serviceType: 'Network design, security, and monitoring',
+  }),
+  faqPageJsonLd(PAGE_PATH, FAQS),
+].filter(Boolean);
+---
+
+<MarketingLayout
+  title="ATW Networks & Security | networks, security, and monitoring"
+  description="Network design and installation, managed business networks, security cameras, access control, and monitored alerts, built on UniFi where it fits."
+  canonical="https://atw.net/networks"
+  jsonLd={jsonLd}
+>
+  <PageHero
+    eyebrow="ATW Networks & Security"
+    title="ATW Networks & Security"
+    description="Home and business networks, physical security, and monitored infrastructure. We assess your site, design on UniFi where it fits, install, hand off, and can keep watches with alerts after go-live."
+  >
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a href="/book" class="rounded-lg bg-brand-navy px-6 py-3 text-sm font-semibold text-white">
+        Book a site conversation
+      </a>
+      <a href="/contact" class="rounded-lg border-2 border-brand-navy px-6 py-3 text-sm font-semibold text-brand-ink">
+        Contact us
+      </a>
+    </div>
+  </PageHero>
+
+  <section class="container py-16">
+    <h2 class="text-center text-2xl font-semibold">Who it is for</h2>
+    <p class="mx-auto mt-2 max-w-2xl text-center text-muted-foreground">
+      One team for the network layer, security devices, and monitoring, whether you have a single location or many.
+    </p>
+    <div class="mt-10 grid gap-6 md:grid-cols-3">
+      {
+        AUDIENCES.map((item) => (
+          <article class="rounded-xl border border-border p-6">
+            <h3 class="text-xl font-semibold">{item.title}</h3>
+            <p class="mt-2 text-sm text-muted-foreground">{item.body}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="border-t border-border bg-muted/30 py-16">
+    <div class="container">
+      <h2 class="text-center text-2xl font-semibold">What we deliver</h2>
+      <p class="mx-auto mt-2 max-w-2xl text-center text-sm text-muted-foreground">
+        Ubiquiti UniFi is our common stack for routing, switching, wireless, cameras, and access. We do not use partner badges or claim authorized reseller status.
+      </p>
+      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          SERVICE_BLOCKS.map((block) => (
+            <article class="rounded-xl border border-border bg-background p-6">
+              <h3 class="text-lg font-semibold">{block.title}</h3>
+              <p class="mt-2 text-sm text-muted-foreground">{block.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="container max-w-3xl py-16">
+    <h2 class="text-2xl font-semibold">How we work</h2>
+    <ol class="mt-6 list-decimal space-y-3 pl-5 text-muted-foreground">
+      <li>Site assessment: walk the space, note constraints, and capture what must be covered</li>
+      <li>Design: network layout, device list, and security plan on UniFi where it fits</li>
+      <li>Install: cabling coordination, mounting, configuration, and testing</li>
+      <li>Handoff: documentation, credentials, and training for your team</li>
+      <li>Optional monitoring: ongoing watches with alerts for the systems you choose</li>
+    </ol>
+  </section>
+
+  <section class="border-t border-border bg-muted/30 py-16">
+    <div class="container max-w-3xl">
+      <h2 class="text-2xl font-semibold">FAQ</h2>
+      <dl class="mt-6 space-y-6">
+        {
+          FAQS.map((faq) => (
+            <div>
+              <dt class="font-medium">{faq.q}</dt>
+              <dd class="mt-1 text-muted-foreground">{faq.a}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="container max-w-3xl py-16">
+    <h2 class="text-2xl font-semibold">Get in touch</h2>
+    <p class="mt-2 text-muted-foreground">
+      Talk through a home or business project, or ask about monitoring after an install.
+    </p>
+    <ul class="mt-6 space-y-4 text-muted-foreground">
+      <li>
+        <span class="font-medium text-foreground">Phone:</span>{' '}
+        <a href="tel:+13303332256" class="text-primary hover:underline">+1 (330) 333-2256</a>
+      </li>
+      <li>
+        <span class="font-medium text-foreground">Email:</span>{' '}
+        <a href="mailto:support@atw.net" class="text-primary hover:underline">support@atw.net</a>
+      </li>
+      <li>
+        <span class="font-medium text-foreground">Schedule:</span>{' '}
+        <a href="/book" class="text-primary hover:underline">Book online</a>
+      </li>
+    </ul>
+  </section>
+</MarketingLayout>

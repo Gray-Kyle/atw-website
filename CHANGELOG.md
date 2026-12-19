@@ -1,5 +1,10 @@
 # Changelog
 
+## 27.2.008 - 2026-12-18
+
+- Add public marketing page for ATW Networks & Security at `/networks/`: service areas, how we work, FAQ, contact, and Service JSON-LD without offers.
+- Link the new department from `/services/` and the site footer; update `llms.txt`, `llms-full.txt`, and agent routing facts.
+
 ## 27.2.007 - 2026-12-15
 
 - Merge main back into stg after the 27.2.006 production hotfix so stg stays ahead of prod. No content change on stg: the signature headshot from 27.2.005 is the same file.
