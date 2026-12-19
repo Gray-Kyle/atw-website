@@ -1,5 +1,11 @@
 # Changelog
 
+## 27.2.010 - 2026-12-18
+
+- Upgrade `/networks/` visuals: split hero with imagery, highlight chips, icons on audience and service cards, managed IT split layout, Platforms & Ecosystems section with Microsoft, Apple, and Ubiquiti platform cards, and Coming Soon cards.
+- Platforms section: Ubiquiti Simple Icons mark and revised intro copy.
+- Add ATW Networks & Security section to the home page (`HomeView` design B and default `HomeSections`) with imagery, feature bullets, and links to `/networks/` and booking.
+
 ## 27.2.009 - 2026-12-18
 
 - Route `/api/contact` and `/api/public/lead-forms/*` on the Pages worker to `one.atw.net` (CRM). Remove unused `/api/zoho-bookings/*` proxy after `/book/` moves to Zoom Scheduler.

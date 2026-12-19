@@ -77,6 +77,50 @@ const showcaseImages = {
   </div>
 </section>
 
+<section class="border-y border-gray-200 bg-white py-14">
+  <div class="xl-container px-4">
+    <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-wide text-brand-blue">ATW Networks & Security</p>
+        <h2 class="mt-2 font-heading text-3xl font-semibold text-brand-ink sm:text-4xl">
+          Networks, security, and managed IT for your business
+        </h2>
+        <p class="mt-4 text-dark-text">
+          Business Wi-Fi and wired networks, security cameras, door access control, and managed Microsoft and Apple IT from
+          one team that assesses your site, installs, documents, and can monitor with alerts after handoff.
+        </p>
+        <ul class="mt-6 space-y-2 text-sm text-dark-text">
+          <li>Network design and managed company networks</li>
+          <li>Cameras, door access, and monitored infrastructure</li>
+          <li>Endpoint security and full IT management for your team</li>
+        </ul>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="/networks/" class="rounded-lg bg-brand-navy px-6 py-3 text-sm font-semibold text-white hover:bg-brand-navy/90">
+            Explore Networks & Security
+          </a>
+          <a href={livePath('/book')} class="rounded-lg border-2 border-brand-navy px-6 py-3 text-sm font-semibold text-brand-ink hover:bg-brand-navy/10">
+            Book a call
+          </a>
+        </div>
+      </div>
+      <figure class="m-0 overflow-hidden rounded-2xl border border-gray-200 shadow-md">
+        <picture>
+          <source srcset="/images/networks/hero-networks-security.webp" type="image/webp" />
+          <img
+            src="/images/networks/hero-networks-security.png"
+            alt="Ceiling Wi-Fi, security camera, and network equipment with blue connectivity trails"
+            width={1280}
+            height={720}
+            class="block h-auto w-full"
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
+      </figure>
+    </div>
+  </div>
+</section>
+
 <section class="border-y border-gray-200 py-14">
   <div class="xl-container px-4">
     <p class="text-sm font-semibold uppercase tracking-wide text-brand-blue">{ERP_CREDITS_SYSTEM_UPDATE.eyebrow}</p>
