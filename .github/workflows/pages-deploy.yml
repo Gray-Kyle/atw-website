@@ -2,6 +2,8 @@ name: Deploy to Cloudflare Pages
 
 on:
   workflow_dispatch:
+  repository_dispatch:
+    types: [blog-published]
 
 concurrency:
   group: pages-deploy
@@ -9,6 +11,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'repository_dispatch' && vars.BLOG_AUTODEPLOY_PROD == 'true')
     runs-on: [self-hosted, linux, x64, atw-website]
     permissions:
       contents: read
@@ -16,6 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.event_name == 'repository_dispatch' && 'main' || github.ref }}
           # Need history so IndexNow can diff pushed commits for changed URLs.
           fetch-depth: 0
 

@@ -215,6 +215,28 @@ export type FaqPageJsonLdOptions = {
   includePricing?: boolean;
 };
 
+export type ServiceJsonLdInput = {
+  name: string;
+  description: string;
+  path: string;
+  serviceType?: string;
+};
+
+/** Service JSON-LD without offers or prices. */
+export function serviceJsonLd(input: ServiceJsonLdInput) {
+  const url = absoluteUrl(input.path);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${url}#service`,
+    name: input.name,
+    description: input.description,
+    url,
+    serviceType: input.serviceType ?? input.name,
+    provider: { '@id': `${SITE_ORIGIN}/#organization` },
+  };
+}
+
 export function faqPageJsonLd(
   pagePath: string,
   faqs: readonly FaqItem[],

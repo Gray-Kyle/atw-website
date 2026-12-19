@@ -1,0 +1,53 @@
+# Daily (and manual) refresh of committed posts snapshot from One public API.
+# Opens a PR into stg; never pushes to main or stg directly.
+name: Refresh blog posts snapshot
+
+on:
+  schedule:
+    - cron: '0 14 * * *'
+  workflow_dispatch:
+
+jobs:
+  refresh-snapshot:
+    runs-on: [self-hosted, linux, x64, atw-website]
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: stg
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install and refresh snapshot
+        run: |
+          npm ci
+          npm run blog:snapshot
+
+      - name: Open PR when snapshot changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- src/data/posts-snapshot.json; then
+            echo 'Snapshot unchanged; no PR.'
+            exit 0
+          fi
+          BRANCH="chore/posts-snapshot-$(date -u +%Y%m%d)"
+          if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null 2>&1; then
+            echo "Remote branch $BRANCH already exists; skipping push and PR."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git checkout -b "$BRANCH"
+          git add src/data/posts-snapshot.json
+          git commit -m "chore(blog): refresh posts snapshot"
+          git push -u origin "$BRANCH"
+          gh pr create --base stg --head "$BRANCH" \
+            --title "chore(blog): refresh posts snapshot" \
+            --body "Automated refresh of \`src/data/posts-snapshot.json\` from the One public posts API."
