@@ -1,5 +1,13 @@
 # Changelog
 
+## 27.2.023 - 2026-12-19
+
+- Workforce: rebuild `/workforce/` to match the dark-navy flagship standard. The page opens with a split hero: the stacked ATW Workforce logo (no badge), a "Flagship Product, Coming Online" eyebrow, the heading "Autonomous AI Agents Working Inside Your Business", and trial and booking buttons on the left, with the approved 8-second Workforce looping video in a 16:9 dark-glass frame on the right (poster fallback, paused on the poster with reduced motion).
+- Workforce: add a four-step "How an AI Agent Seat Works" band (Assign a Role and Goal, Set Guardrails and Approvals, Autonomous Execution, Human Review and Audit Trail) with one note that Workforce is coming online, replacing the repeated "In Build" and "Coming Soon" badges.
+- Workforce: add a balanced showcase band with the Workforce flagship artwork beside the heading and intro, and four capability cards in a full-width row underneath.
+- Workforce: add four connection cards (ATW One, Directory, ATW AI, ATW Hub, included with every plan), an accordion FAQ with the 14-Day Free Trial facts, and a closing trial CTA.
+- Workforce: remove the old `agents.atw.net` references (FAQ and meta description) and the "Orbit Mail, Calendar, and Meetings are live" line. All headings are in Title Case.
+
 ## 27.2.022 - 2026-12-19
 
 - Networks: rebalance the "Day-to-Day IT for Your Team" section on `/networks/`. The eyebrow, heading, and intro now sit beside the 16:9 managed IT photo in a top two-column row, and the three service cards sit side by side in one full-width row underneath.
