@@ -1,6 +1,5 @@
 ---
 import { PRODUCT_MARKS, HERO_LOGO_CLASS } from '../../data/productMarks';
-import { WORKFORCE } from '../../data/workforce';
 import { livePath } from '../../lib/site';
 
 type Props = {
@@ -32,9 +31,6 @@ const primaryBtn = isDark
 const secondaryBtn = isDark
   ? 'inline-flex rounded-md border border-white/25 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/5'
   : 'inline-flex rounded-lg border-2 border-brand-navy px-5 py-3 text-sm font-semibold text-brand-ink hover:bg-brand-navy/10';
-const badgeClass =
-  'rounded border border-[#5b9bff]/35 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7ee0ff]';
-
 const sliderFrame = isDark
   ? 'relative overflow-hidden rounded-2xl border border-white/12 bg-[#0a1526]/90 shadow-[0_0_60px_rgba(91,155,255,0.12)]'
   : 'relative overflow-hidden rounded-2xl border border-gray-200 bg-slate-900 shadow-xl shadow-brand-navy/10';
@@ -171,7 +167,6 @@ const captionChip = isDark
               decoding="async"
             />
           </picture>
-          <span class={badgeClass}>{WORKFORCE.comingOnlineLabel}</span>
         </div>
         <h2 class={h1Class}>AI Agents That Run Real Work for Your Team</h2>
         <p class={bodyClass}>

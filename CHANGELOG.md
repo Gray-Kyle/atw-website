@@ -1,5 +1,9 @@
 # Changelog
 
+## 27.2.017 - 2026-12-19
+
+- Home: remove the "Coming online" badge next to the ATW Workforce logo on hero Slide 2, so the stacked logo stands on its own like the Slide 1 logo.
+
 ## 27.2.016 - 2026-12-19
 
 - Logo: new stacked ATW Workforce wordmark `atw-workforce-wordmark-v3.svg`, `.png`, and `.webp`, built on the ATW Networks & Security lockup geometry. The AI Spark Orbit icon sits on the left, the white ATW and constellation are on top, and "Workforce" is set underneath in the same Figtree Bold style and blue-to-cyan gradient.
