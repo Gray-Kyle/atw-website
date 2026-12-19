@@ -1,5 +1,10 @@
 # Changelog
 
+## 27.2.008 - 2026-12-18
+
+- Add public marketing page for ATW Networks & Security at `/networks/`: managed IT (Microsoft and Apple administration, full IT management, endpoint security), networks and physical security services, how we work, FAQ, contact CTA band, and Service JSON-LD without offers.
+- Expand `/it-services/` to route visitors to `/networks/` and `/services/`; update `/services/` Networks & Security copy, `llms.txt`, `llms-full.txt`, `AEO_NETWORKS` and routing in `aeoOffers.ts`, `/for-agents/`, and `for-agents/networks.md`.
+
 ## 27.2.007 - 2026-12-15
 
 - Merge main back into stg after the 27.2.006 production hotfix so stg stays ahead of prod. No content change on stg: the signature headshot from 27.2.005 is the same file.
