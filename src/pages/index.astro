@@ -12,8 +12,8 @@ import { designVariant } from '../lib/designVariant';
 ---
 
 <MarketingLayout
-  title="ATW.Net | Networks, Security, Workforce, and the ATW platform"
-  description="ATW Networks and Security delivers on-site IT, networks, and physical security. ATW Workforce brings named AI agent seats beside your team. Grow into One, Orbit, Hub, and AI on one organization."
+  title="ATW.Net | Networks & Security and ATW Workforce"
+  description="Two products sold on their own: ATW Networks & Security for business Wi-Fi, cameras, access control, firewalls, and managed IT; ATW Workforce for AI agents that run real work for your team."
   canonical="https://atw.net/"
   includeSoftwareApplication
 >
@@ -25,7 +25,7 @@ import { designVariant } from '../lib/designVariant';
     ) : (
       <>
         <HomeHero />
-        <TwoProductFlagship theme="light" />
+        <TwoProductFlagship theme="light" showSectionIntro={false} compact />
         <ExpandWithAtwSection theme="light" />
         <OfferLanes />
         <HomeSections />

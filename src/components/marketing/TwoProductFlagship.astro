@@ -4,9 +4,13 @@ import { livePath } from '../../lib/site';
 
 type Props = {
   theme?: 'dark' | 'light';
+  /** When false, only the product cards render (for unbundled home hero). */
+  showSectionIntro?: boolean;
+  /** Tighter vertical rhythm so intro + cards fit above the fold. */
+  compact?: boolean;
 };
 
-const { theme = 'light' } = Astro.props;
+const { theme = 'light', showSectionIntro = true, compact = false } = Astro.props;
 const isDark = theme === 'dark';
 
 const cardClass = isDark
@@ -26,22 +30,44 @@ const secondaryBtn = isDark
   : 'rounded-lg border-2 border-brand-navy px-5 py-3 text-sm font-semibold text-brand-ink hover:bg-brand-navy/10';
 const badgeClass =
   'rounded border border-[#5b9bff]/35 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7ee0ff]';
+
+const imageLoading = compact ? 'eager' : 'lazy';
 ---
 
 <section
-  class:list={[isDark ? 'border-y border-white/10 py-16 sm:py-20' : 'border-b border-gray-200 bg-white py-14 sm:py-16']}
+  class:list={[
+    compact
+      ? isDark
+        ? 'pb-8 pt-0 sm:pb-10'
+        : 'bg-white pb-10 pt-0'
+      : isDark
+        ? 'border-y border-white/10 py-16 sm:py-20'
+        : 'border-b border-gray-200 bg-white py-14 sm:py-16',
+  ]}
   data-preview-animate={isDark ? true : undefined}
 >
   <div class="xl-container px-4">
-    <p class={eyebrowClass}>Flagship offerings</p>
-    <h2 class:list={['mt-3 max-w-2xl font-heading text-3xl font-semibold tracking-tight sm:text-4xl', isDark ? 'text-white' : 'text-brand-ink']}>
-      Networks & Security and Workforce
-    </h2>
-    <p class:list={['mt-4 max-w-2xl text-base leading-relaxed', isDark ? 'text-[#c5d0e0]' : 'text-dark-text']}>
-      Start with managed IT and physical security on site, or AI agent seats that automate sales, operations, and daily team workflows.
-    </p>
+    {
+      showSectionIntro ? (
+        <>
+          <p class={eyebrowClass}>Flagship offerings</p>
+          <h2
+            class:list={[
+              'mt-3 max-w-2xl font-heading text-3xl font-semibold tracking-tight sm:text-4xl',
+              isDark ? 'text-white' : 'text-brand-ink',
+            ]}
+          >
+            Networks & Security and Workforce
+          </h2>
+          <p class:list={['mt-4 max-w-2xl text-base leading-relaxed', isDark ? 'text-[#c5d0e0]' : 'text-dark-text']}>
+            Start with managed IT and physical security on site, or AI agent seats that automate sales, operations, and
+            daily team workflows.
+          </p>
+        </>
+      ) : null
+    }
 
-    <ul class="mt-10 grid gap-6 lg:grid-cols-2 lg:gap-8">
+    <ul class:list={['grid gap-6 lg:grid-cols-2 lg:gap-8', compact ? 'mt-4 sm:mt-5' : 'mt-10']}>
       <li>
         <article class={cardClass}>
           <figure class="m-0">
@@ -54,21 +80,23 @@ const badgeClass =
                   width={1280}
                   height={720}
                   class="block h-auto w-full"
-                  loading="lazy"
+                  loading={imageLoading}
                   decoding="async"
+                  fetchpriority={compact ? 'high' : undefined}
                 />
               </picture>
             </div>
           </figure>
           <div class="flex flex-1 flex-col p-6 sm:p-8">
             <p class={eyebrowClass}>ATW Networks & Security</p>
-            <h3 class:list={[titleClass, 'mt-2']}>On-site IT, networks, and security</h3>
+            <h3 class:list={[titleClass, 'mt-2']}>Business networks, security, and managed IT</h3>
             <p class:list={[bodyClass, 'mt-4']}>
-              Business Wi-Fi and structured networking, cameras, door access, monitored alerts, and managed Microsoft and Apple IT from one team that assesses, installs, documents, and supports your locations.
+              Business Wi-Fi and structured networking, cameras, door access, firewalls, and managed Microsoft and
+              Apple IT: assessed, installed, documented, and supported for your locations.
             </p>
             <div class="mt-8 flex flex-wrap gap-3">
               <a href="/networks/" class={primaryBtn}>Explore Networks & Security</a>
-              <a href={livePath('/book')} class={secondaryBtn}>Book a call</a>
+              <a href={livePath('/book')} class={secondaryBtn}>Book a Call</a>
             </div>
           </div>
         </article>
@@ -86,8 +114,9 @@ const badgeClass =
                   width={1280}
                   height={720}
                   class="block h-auto w-full"
-                  loading="lazy"
+                  loading={imageLoading}
                   decoding="async"
+                  fetchpriority={compact ? 'high' : undefined}
                 />
               </picture>
             </div>
@@ -97,13 +126,14 @@ const badgeClass =
               <span class={eyebrowClass}>ATW Workforce</span>
               <span class={badgeClass}>{WORKFORCE.comingOnlineLabel}</span>
             </p>
-            <h3 class:list={[titleClass, 'mt-2']}>AI agents for sales and operations</h3>
+            <h3 class:list={[titleClass, 'mt-2']}>AI agents that run real work for your team</h3>
             <p class:list={[bodyClass, 'mt-4']}>
-              Named agent seats automate follow-up, operations tasks, and daily workflows next to ATW One, with goals, limits, and human oversight on the same Credits pool.
+              Named agent seats automate follow-up, operations tasks, and daily workflows with clear goals, limits, and
+              human oversight.
             </p>
             <div class="mt-8 flex flex-wrap gap-3">
               <a href="/workforce/" class={primaryBtn}>Explore ATW Workforce</a>
-              <a href={livePath('/book')} class={secondaryBtn}>Book a call</a>
+              <a href={livePath('/book')} class={secondaryBtn}>Book a Call</a>
             </div>
           </div>
         </article>
