@@ -1,5 +1,9 @@
 # Changelog
 
+## 27.2.022 - 2026-12-19
+
+- Networks: rebalance the "Day-to-Day IT for Your Team" section on `/networks/`. The eyebrow, heading, and intro now sit beside the 16:9 managed IT photo in a top two-column row, and the three service cards sit side by side in one full-width row underneath.
+
 ## 27.2.021 - 2026-12-19
 
 - Home: rebalance the ATW Networks & Security and ATW Workforce spotlight cards. Each card now has a top row with the logo, heading, intro, and CTAs beside the 16:9 image, and the four feature cards sit in one full-width row underneath, which removes the empty space beside the image on desktop.
