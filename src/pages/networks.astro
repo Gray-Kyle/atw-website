@@ -39,16 +39,16 @@ const SERVICE_GROUPS = [
     eyebrow: 'Managed IT & endpoints',
     title: 'Day-to-Day IT for Your Team',
     intro:
-      'We administer Microsoft 365, Windows, Mac, iPhone, iPad, and other business platforms your company runs, with the same practical approach we bring to networks and security.',
+      'We administer Microsoft 365, Windows, Mac, iPhone, iPad, and other business platforms your company runs, including device management, Mobile Device Management (MDM) and Unified Endpoint Management (UEM), and remote support across Microsoft, Apple, and company devices.',
     services: [
       {
         title: 'Managed Microsoft and Apple Environments',
-        body: 'Administration and device management for Microsoft (Microsoft 365, Windows) and Apple (Mac, iPhone, iPad), plus other business products your teams rely on.',
+        body: 'Administration and device management for Microsoft (Microsoft 365, Windows) and Apple (Mac, iPhone, iPad), plus other business products your teams rely on, including Mobile Device Management (MDM) for phones and tablets.',
         icon: 'devices',
       },
       {
         title: 'Full IT Management System',
-        body: 'Centralized device management, updates, software deployment, asset inventory, user onboarding and offboarding, and day-to-day IT support.',
+        body: 'Centralized device management and Unified Endpoint Management (UEM), updates, software deployment, asset inventory, user onboarding and offboarding, and remote support for day-to-day IT.',
         icon: 'settings',
       },
       {
@@ -100,6 +100,34 @@ const SERVICE_GROUPS = [
         icon: 'air',
       },
     ],
+  },
+] as const;
+
+const INSTALL_SERVICES = [
+  {
+    title: 'Structured Network Cable Runs',
+    body: 'Cat6 and Cat6A drops, patch panel termination, labeling, and testing for clean, reliable connections at every desk and device.',
+    icon: 'cable',
+  },
+  {
+    title: 'Network and Server Rack Installs',
+    body: 'New rack builds, switch and gateway mounting, cable cleanup, and UPS and power organization.',
+    icon: 'rack',
+  },
+  {
+    title: 'Security Camera Installation',
+    body: 'Interior and exterior mounting, aiming, PoE cabling, and NVR setup.',
+    icon: 'camera',
+  },
+  {
+    title: 'Wi-Fi Access Point Mounting',
+    body: 'Ceiling and wall placement, site coverage tuning, and PoE handoff.',
+    icon: 'wifi',
+  },
+  {
+    title: 'Door Access Hardware Installation',
+    body: 'Readers, hubs, intercoms, and entry credentials installed and configured for your entrances.',
+    icon: 'door',
   },
 ] as const;
 
@@ -419,6 +447,71 @@ const jsonLd = [
           </article>
         ))
       }
+    </div>
+  </section>
+
+  <section id="on-site-installation" class="scroll-mt-28 border-t border-border py-14 md:py-16">
+    <div class="container">
+      <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wide text-primary">Installation & Cabling</p>
+          <h2 class="mt-2 text-2xl font-semibold sm:text-3xl">On-Site Installation Services</h2>
+          <p class="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+            We do the hands-on install, not just the management. Our team runs cable, builds racks, and mounts cameras, Wi-Fi access points, and door access hardware on site, then tests and documents the work.
+          </p>
+        </div>
+        <a href="/book" class="inline-flex shrink-0 items-center justify-center rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition hover:opacity-90">
+          Book a Site Assessment
+        </a>
+      </div>
+      <div class="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-6">
+        {
+          INSTALL_SERVICES.map((item, i) => (
+            <article class:list={['flex h-full flex-col rounded-xl border border-border bg-background p-5 shadow-sm lg:col-span-2', i >= 3 && 'lg:col-span-3', i === 4 && 'sm:col-span-2']}>
+              <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-lg border border-primary/30 bg-primary/10 text-primary" aria-hidden="true">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  {item.icon === 'cable' ? (
+                    <>
+                      <path d="M4 7h6a4 4 0 0 1 4 4v2a4 4 0 0 0 4 4h2" />
+                      <path d="M4 4v6M20 14v6" />
+                      <path d="M2 5h2M2 9h2M20 15h2M20 19h2" />
+                    </>
+                  ) : item.icon === 'rack' ? (
+                    <>
+                      <rect x="5" y="3" width="14" height="18" rx="1.5" />
+                      <path d="M8 7h8M8 11h8M8 15h8" />
+                      <path d="M14.5 7h.01M14.5 11h.01M14.5 15h.01" />
+                    </>
+                  ) : item.icon === 'camera' ? (
+                    <>
+                      <path d="M3 7h12l2 3v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" />
+                      <circle cx="10" cy="12" r="2.5" />
+                      <path d="M17 11l4-2v7l-4-2" />
+                      <path d="M5 7V5h5v2" />
+                    </>
+                  ) : item.icon === 'wifi' ? (
+                    <>
+                      <rect x="8" y="14" width="8" height="6" rx="1.5" />
+                      <path d="M12 17h.01" />
+                      <path d="M8.5 11a5 5 0 0 1 7 0" />
+                      <path d="M5.5 8a9 9 0 0 1 13 0" />
+                      <path d="M3 5a13 13 0 0 1 18 0" />
+                    </>
+                  ) : (
+                    <>
+                      <rect x="6" y="3" width="12" height="18" rx="2" />
+                      <path d="M9 8h6M9 11h6" />
+                      <circle cx="12" cy="16" r="1.5" />
+                    </>
+                  )}
+                </svg>
+              </div>
+              <h3 class="text-lg font-semibold">{item.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted-foreground">{item.body}</p>
+            </article>
+          ))
+        }
+      </div>
     </div>
   </section>
 

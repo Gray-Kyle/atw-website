@@ -1,5 +1,11 @@
 # Changelog
 
+## 27.2.024 - 2026-12-19
+
+- Networks: add an "On-Site Installation Services" section to `/networks/` with five cards: Structured Network Cable Runs, Network and Server Rack Installs, Security Camera Installation, Wi-Fi Access Point Mounting, and Door Access Hardware Installation.
+- Networks: the "Day-to-Day IT for Your Team" section now names device management, Mobile Device Management (MDM), Unified Endpoint Management (UEM), and remote support across Microsoft, Apple, and company devices. The balanced layout is unchanged.
+- Footer: replace the "ATW One: one workspace for sales, finance, and operations." tagline with a two-flagship line covering ATW Networks & Security and ATW Workforce plus ATW software. The Products column now starts with ATW Networks & Security and ATW Workforce, followed by ATW One, ATW Orbit, ATW Hub, ATW AI, Directory, and Systems.
+
 ## 27.2.023 - 2026-12-19
 
 - Workforce: rebuild `/workforce/` to match the dark-navy flagship standard. The page opens with a split hero: the stacked ATW Workforce logo (no badge), a "Flagship Product, Coming Online" eyebrow, the heading "Autonomous AI Agents Working Inside Your Business", and trial and booking buttons on the left, with the approved 8-second Workforce looping video in a 16:9 dark-glass frame on the right (poster fallback, paused on the poster with reduced motion).
