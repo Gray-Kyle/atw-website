@@ -108,7 +108,7 @@ export const AEO_NETWORKS = {
   name: "ATW Networks & Security",
   url: "https://atw.net/networks",
   what:
-    "Hands-on managed IT (Microsoft 365 and Windows, Mac, iPhone, and iPad administration, full IT management, endpoint security), network design and installation, managed business networks, security cameras, door access, fire and smoke and CO detection, CO2 and air quality monitoring, and optional monitored infrastructure with alerts. UniFi is a common stack where it fits; ATW is not presented as an official partner or authorized reseller for any vendor.",
+    "Hands-on managed IT (Microsoft 365 and Windows, Mac, iPhone, and iPad administration, full IT management, endpoint security), network design and installation, managed business networks, security cameras, door access, fire and smoke and CO detection, CO2 and air quality monitoring, and optional monitored infrastructure with alerts. We design and deploy on Ubiquiti UniFi where it fits, and manage Microsoft, Apple, and other business platforms your team uses.",
   whoFor: "Homes, small businesses, and multi-site companies.",
   pricingEntry:
     "Scoped site and IT engagements (quote-based). Book https://atw.net/book or contact https://atw.net/contact.",
