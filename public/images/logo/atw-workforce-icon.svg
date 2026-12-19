@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="ATW Workforce">
+<defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="138" y1="0" x2="886" y2="0"><stop offset="0" stop-color="#0a6ff5"/><stop offset="0.5" stop-color="#0aa2fb"/><stop offset="1" stop-color="#1fd0fd"/></linearGradient></defs>
+<path d="M 892.42,388.39 A 400,400 0 0 1 388.39,892.42" fill="none" stroke="url(#g)" stroke-width="60" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 131.58,635.61 A 400,400 0 0 1 635.61,131.58" fill="none" stroke="url(#g)" stroke-width="60" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 512.00,220.00 Q 585.00,439.00 804.00,512.00 Q 585.00,585.00 512.00,804.00 Q 439.00,585.00 220.00,512.00 Q 439.00,439.00 512.00,220.00 Z" fill="url(#g)"/>
+<path d="M 730.84,229.16 A 64.00,64.00 0 1 0 858.84,229.16 A 64.00,64.00 0 1 0 730.84,229.16 Z" fill="url(#g)"/>
+<path d="M 165.16,794.84 A 64.00,64.00 0 1 0 293.16,794.84 A 64.00,64.00 0 1 0 165.16,794.84 Z" fill="url(#g)"/>
+</svg>
