@@ -1,5 +1,11 @@
 # Changelog
 
+## 27.2.011 - 2026-12-19
+
+- Redesign top navigation (Option B header and default `SiteHeader`) for a two-product focus: Networks & Security and Workforce at the top level, Platform and Resources dropdowns, Pricing, and Book a Call CTA.
+- Home page: flagship side-by-side spotlight for Networks & Security and Workforce, plus "Expand with the rest of ATW" for One, Orbit, Hub, and AI. Remove duplicate Networks & Security block from 27.2.010.
+- `/networks/`: add Connected ATW Services section before the final CTA with related IT links and platform growth paths.
+
 ## 27.2.010 - 2026-12-18
 
 - Upgrade `/networks/` visuals: split hero with imagery, highlight chips, icons on audience and service cards, managed IT split layout, Platforms & Ecosystems section with Microsoft, Apple, and Ubiquiti platform cards, and Coming Soon cards.

@@ -2,6 +2,8 @@
 import { getImage } from 'astro:assets';
 import MarketingLayout from '../layouts/MarketingLayout.astro';
 import HomeHero from '../components/marketing/HomeHero.astro';
+import TwoProductFlagship from '../components/marketing/TwoProductFlagship.astro';
+import ExpandWithAtwSection from '../components/marketing/ExpandWithAtwSection.astro';
 import OfferLanes from '../components/marketing/OfferLanes.astro';
 import HomeSections from '../components/marketing/HomeSections.astro';
 import ErpPricing from '../components/marketing/ErpPricing.astro';
@@ -35,6 +37,8 @@ const lcpImage = await getImage({
     ) : (
       <>
         <HomeHero />
+        <TwoProductFlagship theme="light" />
+        <ExpandWithAtwSection theme="light" />
         <OfferLanes />
         <HomeSections />
         <ErpPricing />

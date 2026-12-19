@@ -142,6 +142,7 @@ export const B_NAV_WHY: DesignPreviewNavLink[] = [
   },
 ];
 
+/** @deprecated Use SITE_NAV_RESOURCES from sitePrimaryNav.ts */
 export const B_NAV_RESOURCES: DesignPreviewNavLink[] = [
   { title: 'Docs', href: '/docs/', summary: 'Guides and product documentation.' },
   { title: 'Blog', href: '/blog/', summary: 'Product and company updates.' },
