@@ -35,9 +35,6 @@ const sliderFrame = isDark
   ? 'relative overflow-hidden rounded-2xl border border-white/12 bg-[#0a1526]/90 shadow-[0_0_60px_rgba(91,155,255,0.12)]'
   : 'relative overflow-hidden rounded-2xl border border-gray-200 bg-slate-900 shadow-xl shadow-brand-navy/10';
 
-const captionChip = isDark
-  ? 'absolute bottom-4 left-4 right-4 z-10 rounded-lg border border-white/15 bg-[#06101c]/75 px-3 py-2 text-center text-xs font-medium text-[#c5d0e0] backdrop-blur-sm sm:text-sm'
-  : 'absolute bottom-4 left-4 right-4 z-10 rounded-lg border border-white/20 bg-black/60 px-3 py-2 text-center text-xs font-medium text-white backdrop-blur-sm sm:text-sm';
 ---
 
 <section
@@ -180,7 +177,7 @@ const captionChip = isDark
       </div>
     </div>
 
-    <div class="relative min-w-0 lg:max-h-[min(52vh,28rem)]">
+    <div class="relative min-w-0">
       <div
         class="pointer-events-none absolute -inset-3 rounded-3xl bg-[#5b9bff]/25 blur-3xl"
         aria-hidden="true"
@@ -189,7 +186,7 @@ const captionChip = isDark
         <figcaption class="sr-only">Product showcase</figcaption>
         <div class:list={[sliderFrame, 'm-0']}>
           <div
-            class="relative aspect-[16/10] w-full min-h-[200px] sm:min-h-[240px]"
+            class="relative aspect-video w-full bg-[#040b16]"
             data-hero-slider-viewport
           >
             <div
@@ -197,39 +194,44 @@ const captionChip = isDark
               data-hero-slide="0"
               aria-hidden="false"
             >
-              <picture class="block h-full w-full">
-                <source srcset="/images/networks/hero-networks-security.webp" type="image/webp" />
-                <img
-                  src="/images/networks/hero-networks-security.png"
-                  alt="Business network rack, Wi-Fi, and security camera in a modern workspace"
-                  width={1280}
-                  height={720}
-                  class="h-full w-full object-cover"
-                  loading="eager"
-                  fetchpriority="high"
-                  decoding="async"
-                />
-              </picture>
-              <p class={captionChip}>UniFi Networking · Cameras · Door Access · Managed IT</p>
+              <video
+                class="block h-full w-full object-contain"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="auto"
+                poster="/videos/hero/networks-hero-poster-v1.webp"
+                width="1280"
+                height="720"
+                aria-label="ATW Networks & Security operations view: site network topology with gateway, switch, Wi-Fi access point, security camera, and door access, plus managed IT and security status"
+                disablepictureinpicture
+                data-hero-video="0"
+              >
+                <source src="/videos/hero/networks-hero-loop-v1.mp4" type="video/mp4" />
+              </video>
             </div>
             <div
               class="hero-slide absolute inset-0 opacity-0 transition duration-500 ease-out motion-reduce:transition-none"
               data-hero-slide="1"
               aria-hidden="true"
             >
-              <picture class="block h-full w-full">
-                <source srcset="/images/workforce/workforce-flagship.webp" type="image/webp" />
-                <img
-                  src="/images/workforce/workforce-flagship.png"
-                  alt="Connected AI workflow nodes across a dark operations canvas"
-                  width={1280}
-                  height={720}
-                  class="h-full w-full object-cover"
-                  loading="eager"
-                  decoding="async"
-                />
-              </picture>
-              <p class={captionChip}>AI Agents · Human Oversight · Guardrails</p>
+              <video
+                class="block h-full w-full object-contain"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                poster="/videos/hero/workforce-hero-poster-v1.webp"
+                width="1280"
+                height="720"
+                aria-label="ATW Workforce workflow view: an AI agent moves an inbound request through CRM update, follow-up draft, calendar booking, and completion under guardrails"
+                disablepictureinpicture
+                data-hero-video="1"
+              >
+                <source src="/videos/hero/workforce-hero-loop-v1.mp4" type="video/mp4" />
+              </video>
             </div>
           </div>
 
@@ -287,12 +289,19 @@ const captionChip = isDark
     root.dataset.heroInit = '1';
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) {
+      root.querySelectorAll<HTMLVideoElement>('[data-hero-video]').forEach((video) => {
+        video.autoplay = false;
+        video.pause();
+      });
+    }
     const tablist = root.querySelector<HTMLElement>('[data-hero-tablist]');
     const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-hero-tab]'));
     const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-hero-panel]'));
     const slides = Array.from(root.querySelectorAll<HTMLElement>('[data-hero-slide]'));
     const indicators = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-hero-indicator]'));
     const progress = root.querySelector<HTMLElement>('[data-hero-progress]');
+    const videos = Array.from(root.querySelectorAll<HTMLVideoElement>('[data-hero-video]'));
     const prevBtn = root.querySelector<HTMLButtonElement>('[data-hero-prev]');
     const nextBtn = root.querySelector<HTMLButtonElement>('[data-hero-next]');
 
@@ -309,6 +318,23 @@ const captionChip = isDark
       clearTimer();
       if (reduceMotion || paused) return;
       timer = setTimeout(() => go(index + 1, { user: false }), 6000);
+    }
+
+    function syncVideos() {
+      videos.forEach((video, i) => {
+        video.muted = true;
+        if (i === index && !reduceMotion) {
+          const playing = video.play();
+          if (playing) playing.catch(() => {});
+        } else {
+          video.pause();
+          if (reduceMotion && video.currentTime !== 0) {
+            try {
+              video.currentTime = 0;
+            } catch {}
+          }
+        }
+      });
     }
 
     function styleTabs() {
@@ -351,6 +377,8 @@ const captionChip = isDark
         ind.classList.toggle('bg-[#5b9bff]', on);
         ind.classList.toggle('bg-white/25', !on);
       });
+
+      syncVideos();
 
       if (progress) {
         progress.textContent = `${String(index + 1).padStart(2, '0')} / 02`;

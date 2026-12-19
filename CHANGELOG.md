@@ -1,5 +1,11 @@
 # Changelog
 
+## 27.2.018 - 2026-12-19
+
+- Home: the right side of the split hero now plays the approved motion clips, `networks-hero-loop-v1.mp4` on Slide 1 and `workforce-hero-loop-v1.mp4` on Slide 2, in a 16:9 frame so the full 1280x720 view shows without cropping. Each clip has a WebP poster from its first frame.
+- Home: the slider plays only the active slide's video and pauses the other. With reduced motion, both videos stay paused on their poster frame.
+- Home: removed the caption chips over the showcase images, since they would cover the video content.
+
 ## 27.2.017 - 2026-12-19
 
 - Home: remove the "Coming online" badge next to the ATW Workforce logo on hero Slide 2, so the stacked logo stands on its own like the Slide 1 logo.
