@@ -2,6 +2,7 @@
 
 ## 27.2.013 - 2026-12-19
 
+- Home: Title Case for headings, subheadings, and section titles on the default (Option B) home page.
 - Home: unbundle Networks & Security and Workforce as two standalone products above the fold. Short neutral intro, side-by-side product cards with dedicated CTAs, no blended hero buttons or combined flagship heading.
 - "More ATW Software" section lists One, Orbit, Hub, and AI as separate software without tying them to a Networks or Workforce bundle.
 - Remove stray `previews/preview-hero-v2.png`.

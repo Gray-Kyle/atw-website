@@ -17,7 +17,7 @@ export const WORKFORCE = {
     "ATW Workforce is where your team's AI agents live next to One: named seats with goals, limits, and human oversight, billed in the same Credits pool.",
   /** Punchier aspiration for hero-adjacent framing; pair with coming-online language */
   aspiration:
-    'Put a role on autopilot inside ATW: agents work next to One, under your limits.',
+    'Put a Role on Autopilot Inside ATW: Agents Work Next to One, Under Your Limits',
   autopilotHonest:
     "Set a role's goal and limits, then choose how much it can do without you: draft only, approve once, or auto within caps. Overseer (planned) catches anything that needs a person.",
   comingOnlineLabel: 'Coming online',
@@ -29,15 +29,15 @@ export const WORKFORCE = {
   trialNote: 'The 14-day Trial includes ATW One, Workforce, Directory, and ATW AI.',
   approvalModes: [
     {
-      title: 'Draft and review',
+      title: 'Draft and Review',
       detail: 'Agents prepare work; a person approves before anything goes out.',
     },
     {
-      title: 'Approve once, then run within limits',
+      title: 'Approve Once, Then Run Within Limits',
       detail: 'Clear the plan once, then the seat continues inside daily and monthly caps.',
     },
     {
-      title: 'Fully automatic within limits',
+      title: 'Fully Automatic Within Limits',
       detail: 'Run inside goal, tone, CTA, action, and budget caps you set.',
     },
   ],

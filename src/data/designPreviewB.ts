@@ -246,7 +246,7 @@ export const B_WHATS_INCLUDED: WhatsIncludedItem[] = [
 
 export const B_WHATS_INCLUDED_INTRO = {
   eyebrow: "What's included",
-  title: "What's included with ATW",
+  title: "What's Included with ATW",
   paragraph:
     'ATW One modules, sibling systems, and a shared Credits pool under one organization. Unlimited named seats. Plans determine capacity.',
   trialNote: `The 14-day Trial includes ${ERP_TRIAL_INCLUDED.join(', ')}. Not available during the trial: ${ERP_TRIAL_NOT_INCLUDED.join('; ')}.`,
