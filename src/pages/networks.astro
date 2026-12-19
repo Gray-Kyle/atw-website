@@ -1,23 +1,32 @@
 ---
 import MarketingLayout from '../layouts/MarketingLayout.astro';
-import PageHero from '../components/marketing/PageHero.astro';
 import CtaBand from '../components/marketing/CtaBand.astro';
 import { faqPageJsonLd, serviceJsonLd } from '../lib/seo';
 
 const PAGE_PATH = '/networks';
 
+const HERO_CHIPS = [
+  'Managed Microsoft and Apple IT',
+  'Business Wi-Fi and networks',
+  'Cameras and door access',
+  'Monitored alerts',
+] as const;
+
 const AUDIENCES = [
   {
     title: 'Homes',
     body: 'Reliable Wi-Fi, smart security, and environmental sensors that fit how you live, without juggling half a dozen apps.',
+    icon: 'home',
   },
   {
     title: 'Small businesses',
     body: 'Managed devices, a solid network, and cameras or door access designed for day-to-day operations and growth.',
+    icon: 'business',
   },
   {
     title: 'Multi-site companies',
     body: 'Consistent IT policies, switching, routing, and security across locations, with centralized monitoring and alerts.',
+    icon: 'multi',
   },
 ] as const;
 
@@ -31,14 +40,17 @@ const SERVICE_GROUPS = [
       {
         title: 'Managed Microsoft and Apple environments',
         body: 'Administration and device management for Microsoft (Microsoft 365, Windows) and Apple (Mac, iPhone, iPad), plus other business products your teams rely on.',
+        icon: 'devices',
       },
       {
         title: 'Full IT management system',
         body: 'Centralized device management, updates, software deployment, asset inventory, user onboarding and offboarding, and day-to-day IT support.',
+        icon: 'settings',
       },
       {
         title: 'Computer and endpoint security',
         body: 'Endpoint protection, disk encryption, patching, access controls, and security monitoring across company computers and devices.',
+        icon: 'shield',
       },
     ],
   },
@@ -51,33 +63,67 @@ const SERVICE_GROUPS = [
       {
         title: 'Network design and installation',
         body: 'Planning and installation for Wi-Fi, switching, routing, and structured cabling paths so coverage and capacity match the site.',
+        icon: 'network',
       },
       {
         title: 'Managed company networks',
         body: 'Ongoing care for business networks: firmware cadence, configuration hygiene, and changes as you add sites or staff.',
+        icon: 'wifi',
       },
       {
         title: 'Network and security monitoring',
         body: 'Monitored infrastructure with alerts when links, devices, or security events need attention, so issues surface before they become outages.',
+        icon: 'pulse',
       },
       {
         title: 'Security cameras and video',
         body: 'Camera placement, recording, and remote viewing aligned with your layout and retention needs.',
+        icon: 'camera',
       },
       {
         title: 'Door access control',
         body: 'Credential-based entry for staff and guests, tied into the same network and monitoring fabric where it makes sense.',
+        icon: 'door',
       },
       {
         title: 'Fire, smoke, and CO detection',
         body: 'Detection hardware integrated with alerting so the right people are notified when sensors report trouble.',
+        icon: 'alert',
       },
       {
         title: 'CO2 and air quality monitoring',
         body: 'Sensors for indoor air quality and CO2 levels, with alerts when readings drift outside the ranges you set.',
+        icon: 'air',
       },
     ],
   },
+] as const;
+
+const PLATFORMS = [
+  {
+    id: 'microsoft',
+    title: 'Microsoft',
+    intro: 'Cloud, devices, and identity platforms we support, administer, and manage for your team.',
+    items: ['Microsoft 365', 'Windows', 'Intune and Entra device and identity management'],
+  },
+  {
+    id: 'apple',
+    title: 'Apple',
+    intro: 'Apple hardware and software ecosystems we configure and keep current across your fleet.',
+    items: ['macOS', 'iOS and iPadOS', 'Apple Business Manager and MDM'],
+  },
+  {
+    id: 'ubiquiti',
+    title: 'Ubiquiti',
+    intro: 'UniFi networking and security hardware we design, deploy, and operate on site.',
+    items: ['UniFi networking', 'Wi-Fi', 'Cameras', 'Door access'],
+  },
+] as const;
+
+const COMING_SOON = [
+  { title: 'Linux and Ubuntu Fleet Management', body: 'Centralized patching, imaging, and policy for Linux workstations and servers.' },
+  { title: 'Zero-Trust Remote Access', body: 'Identity-aware access to apps and sites without exposing flat network perimeters.' },
+  { title: 'Automated Compliance Audits', body: 'Scheduled checks and reports against your security and configuration baselines.' },
 ] as const;
 
 const WORK_STEPS = [
@@ -142,31 +188,101 @@ const jsonLd = [
   canonical="https://atw.net/networks"
   jsonLd={jsonLd}
 >
-  <PageHero
-    eyebrow="ATW Networks & Security"
-    title="Managed IT, networks, and physical security"
-    description="Homes and businesses get managed devices, reliable networks, security hardware, and monitored infrastructure. We assess your site, design on UniFi where it fits, administer Microsoft and Apple where you need it, install, hand off, and offer ongoing monitoring with alerts."
-  >
-    <div class="mt-8 flex flex-wrap justify-center gap-3">
-      <a href="/book" class="rounded-lg bg-brand-navy px-6 py-3 text-sm font-semibold text-white">
-        Book a site conversation
-      </a>
-      <a href="/contact" class="rounded-lg border-2 border-brand-navy px-6 py-3 text-sm font-semibold text-brand-ink">
-        Contact us
-      </a>
+  <section class="relative overflow-hidden border-b border-border">
+    <div
+      class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_15%_0%,rgba(91,155,255,0.2),transparent_52%),radial-gradient(ellipse_at_85%_20%,rgba(126,224,255,0.1),transparent_48%)]"
+      aria-hidden="true"
+    />
+    <div class="container relative py-12 md:py-16 lg:py-20">
+      <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.24em] text-primary">ATW Networks & Security</p>
+          <h1 class="mt-3 font-heading text-3xl font-semibold tracking-tight sm:text-4xl lg:text-[2.5rem]">
+            Managed IT, networks, and physical security
+          </h1>
+          <p class="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">
+            Homes and businesses get managed devices, reliable networks, security hardware, and monitored infrastructure. We
+            assess your site, design on UniFi where it fits, administer Microsoft and Apple where you need it, install, hand
+            off, and offer ongoing monitoring with alerts.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a
+              href="/book"
+              class="rounded-lg bg-[#5b9bff] px-6 py-3 text-sm font-semibold text-[#06101c] transition hover:brightness-110"
+            >
+              Book a site conversation
+            </a>
+            <a
+              href="/contact"
+              class="rounded-lg border-2 border-border px-6 py-3 text-sm font-semibold text-foreground transition hover:bg-muted/30"
+            >
+              Contact us
+            </a>
+          </div>
+          <ul class="mt-6 flex flex-wrap gap-2">
+            {
+              HERO_CHIPS.map((chip) => (
+                <li class="list-none">
+                  <span class="inline-block rounded-full border border-border bg-muted/30 px-3 py-1 text-xs font-medium text-muted-foreground">
+                    {chip}
+                  </span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <figure class="relative m-0">
+          <div
+            class="pointer-events-none absolute -inset-2 rounded-2xl bg-[#5b9bff]/20 blur-2xl"
+            aria-hidden="true"
+          />
+          <div class="relative overflow-hidden rounded-2xl border border-white/15 bg-[#0d1a2e] shadow-xl shadow-black/30">
+            <picture>
+              <source srcset="/images/networks/hero-networks-security.webp" type="image/webp" />
+              <img
+                src="/images/networks/hero-networks-security.png"
+                alt="Business network rack, Wi-Fi access point, and security camera with blue network light trails in a modern space"
+                width={1280}
+                height={720}
+                class="block h-auto w-full"
+                loading="eager"
+                fetchpriority="high"
+                decoding="async"
+              />
+            </picture>
+          </div>
+        </figure>
+      </div>
     </div>
-  </PageHero>
+  </section>
 
-  <section class="container py-16">
+  <section class="container py-14 md:py-16">
     <p class="text-center text-xs font-semibold uppercase tracking-wide text-primary">Who we serve</p>
     <h2 class="mt-2 text-center text-2xl font-semibold">Built for where you work and live</h2>
     <p class="mx-auto mt-2 max-w-2xl text-center text-muted-foreground">
       One team for managed IT, the network layer, security devices, and monitoring, whether you have a single location or many.
     </p>
-    <div class="mt-10 grid gap-6 md:grid-cols-3">
+    <div class="mt-10 grid gap-5 md:grid-cols-3">
       {
         AUDIENCES.map((item) => (
-          <article class="rounded-xl border border-border p-6 shadow-sm">
+          <article class="rounded-xl border border-border bg-background p-6 shadow-sm">
+            <div class="mb-4 flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-muted/30 text-primary" aria-hidden="true">
+              {item.icon === 'home' ? (
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                  <path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-9.5Z" stroke-linejoin="round" />
+                </svg>
+              ) : item.icon === 'business' ? (
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                  <path d="M4 20V6a1 1 0 0 1 .6-.9L12 2l7.4 3.1a1 1 0 0 1 .6.9v14H4Z" stroke-linejoin="round" />
+                  <path d="M9 20v-5h6v5M12 9v3" />
+                </svg>
+              ) : (
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                  <path d="M3 20h18M6 20V9l4-2v13M14 20V7l4-2v15" stroke-linejoin="round" />
+                  <path d="M10 11h.01M18 9h.01" />
+                </svg>
+              )}
+            </div>
             <h3 class="text-xl font-semibold">{item.title}</h3>
             <p class="mt-2 text-sm text-muted-foreground">{item.body}</p>
           </article>
@@ -175,27 +291,168 @@ const jsonLd = [
     </div>
   </section>
 
-  {
-    SERVICE_GROUPS.map((group, index) => (
-      <section class:list={[index % 2 === 0 ? 'border-t border-border bg-muted/30 py-16' : 'container py-16']}>
-        <div class:list={[index % 2 === 0 ? 'container' : '']}>
-          <p class="text-center text-xs font-semibold uppercase tracking-wide text-primary">{group.eyebrow}</p>
-          <h2 class="mt-2 text-center text-2xl font-semibold">{group.title}</h2>
-          <p class="mx-auto mt-2 max-w-2xl text-center text-sm text-muted-foreground">{group.intro}</p>
-          <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {
-              group.services.map((block) => (
-                <article class="rounded-xl border border-border bg-background p-6 shadow-sm">
-                  <h3 class="text-lg font-semibold">{block.title}</h3>
-                  <p class="mt-2 text-sm text-muted-foreground">{block.body}</p>
-                </article>
-              ))
-            }
-          </div>
+  <section class="border-t border-border bg-muted/30 py-14 md:py-16">
+    <div class="container">
+      <p class="text-xs font-semibold uppercase tracking-wide text-primary">{SERVICE_GROUPS[0].eyebrow}</p>
+      <h2 class="mt-2 text-2xl font-semibold sm:text-3xl">{SERVICE_GROUPS[0].title}</h2>
+      <p class="mt-2 max-w-2xl text-sm text-muted-foreground">{SERVICE_GROUPS[0].intro}</p>
+      <div class="mt-10 grid gap-10 lg:grid-cols-[1fr_1.05fr] lg:items-start">
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-1">
+          {
+            SERVICE_GROUPS[0].services.map((block) => (
+              <article class="rounded-xl border border-border bg-background p-5 shadow-sm">
+                <div class="mb-3 text-primary" aria-hidden="true">
+                  <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                    {block.icon === 'devices' ? (
+                      <>
+                        <rect x="3" y="5" width="14" height="10" rx="1" />
+                        <path d="M7 19h6M10 15v4" />
+                      </>
+                    ) : block.icon === 'settings' ? (
+                      <>
+                        <circle cx="12" cy="12" r="3" />
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+                      </>
+                    ) : (
+                      <path d="M12 3 4 7v6c0 5 3.5 8 8 8s8-3 8-8V7l-8-4Z" stroke-linejoin="round" />
+                    )}
+                  </svg>
+                </div>
+                <h3 class="text-lg font-semibold">{block.title}</h3>
+                <p class="mt-2 text-sm text-muted-foreground">{block.body}</p>
+              </article>
+            ))
+          }
         </div>
-      </section>
-    ))
-  }
+        <figure class="relative m-0 lg:order-first">
+          <div class="overflow-hidden rounded-2xl border border-border bg-background shadow-md">
+            <picture>
+              <source srcset="/images/networks/managed-it-workspace.webp" type="image/webp" />
+              <img
+                src="/images/networks/managed-it-workspace.png"
+                alt="Desk with laptops, tablet, phone, and network switch for managed business IT"
+                width={1280}
+                height={720}
+                class="block h-auto w-full"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="container py-14 md:py-16">
+    <p class="text-center text-xs font-semibold uppercase tracking-wide text-primary">Platforms & Ecosystems</p>
+    <h2 class="mt-2 text-center text-2xl font-semibold">Hardware and platforms we manage</h2>
+    <p class="mx-auto mt-2 max-w-2xl text-center text-sm text-muted-foreground">
+      We support, administer, and manage the ecosystems your business runs on. No shelfware: practical scope tied to how your team works on site and in the cloud.
+    </p>
+    <div class="mt-10 grid gap-6 md:grid-cols-3">
+      {
+        PLATFORMS.map((platform) => (
+          <article class="flex h-full flex-col rounded-xl border border-border bg-background p-6 shadow-sm">
+            <div class="mb-4 flex h-11 items-center" aria-hidden="true">
+              {platform.id === 'microsoft' ? (
+                <svg class="h-8 w-8" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="3" width="8" height="8" fill="#F25022" />
+                  <rect x="13" y="3" width="8" height="8" fill="#7FBA00" />
+                  <rect x="3" y="13" width="8" height="8" fill="#00A4EF" />
+                  <rect x="13" y="13" width="8" height="8" fill="#FFB900" />
+                </svg>
+              ) : platform.id === 'apple' ? (
+                <svg class="h-8 w-8 text-foreground" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M16.77 13.34c-.03-2.87 2.35-4.25 2.45-4.31-1.33-1.95-3.41-2.21-4.15-2.24-1.77-.18-3.45 1.04-4.35 1.04-.9 0-2.29-1.02-3.76-.99-1.93.03-3.71 1.12-4.7 2.85-2.01 3.48-.51 8.63 1.44 11.46.96 1.39 2.1 2.95 3.6 2.89 1.45-.06 2-.93 3.76-.93 1.76 0 2.26.93 3.79.9 1.57-.03 2.56-1.41 3.51-2.8 1.1-1.61 1.55-3.17 1.58-3.25-.04-.02-3.03-1.16-3.06-4.62Zm-2.88-8.5c.8-.97 1.34-2.32 1.19-3.67-1.15.05-2.54.77-3.37 1.71-.74.86-1.39 2.24-1.22 3.56 1.28.1 2.59-.65 3.4-1.6Z" />
+                </svg>
+              ) : (
+                <svg class="h-9 w-9 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <circle cx="12" cy="12" r="8.5" />
+                  <path d="M12 7v10M9.5 9.5h5M9.5 14.5h5" stroke-linecap="round" />
+                </svg>
+              )}
+            </div>
+            <h3 class="text-lg font-semibold">{platform.title}</h3>
+            <p class="mt-2 text-sm text-muted-foreground">{platform.intro}</p>
+            <ul class="mt-4 space-y-1.5 text-sm text-muted-foreground">
+              {platform.items.map((line) => (
+                <li class="flex gap-2">
+                  <span class="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+                  <span>{line}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+    <div class="mt-10 grid gap-4 sm:grid-cols-3">
+      {
+        COMING_SOON.map((card) => (
+          <article class="rounded-xl border border-dashed border-border bg-muted/20 p-5">
+            <span class="inline-block rounded border border-border bg-muted/40 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+              Coming Soon
+            </span>
+            <h3 class="mt-3 text-base font-semibold">{card.title}</h3>
+            <p class="mt-2 text-sm text-muted-foreground">{card.body}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="border-t border-border bg-muted/30 py-14 md:py-16">
+    <div class="container">
+      <p class="text-center text-xs font-semibold uppercase tracking-wide text-primary">{SERVICE_GROUPS[1].eyebrow}</p>
+      <h2 class="mt-2 text-center text-2xl font-semibold">{SERVICE_GROUPS[1].title}</h2>
+      <p class="mx-auto mt-2 max-w-2xl text-center text-sm text-muted-foreground">{SERVICE_GROUPS[1].intro}</p>
+      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          SERVICE_GROUPS[1].services.map((block) => (
+            <article class="rounded-xl border border-border bg-background p-5 shadow-sm">
+              <div class="mb-3 text-primary" aria-hidden="true">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                  {block.icon === 'network' ? (
+                    <path d="M4 8h6v4H4V8Zm10 0h6v4h-6V8ZM7 16h10v4H7v-4Z" stroke-linejoin="round" />
+                  ) : block.icon === 'wifi' ? (
+                    <>
+                      <path d="M5 12.5a14 14 0 0 1 14 0" />
+                      <path d="M8.5 16a9 9 0 0 1 7 0" />
+                      <path d="M12 20h.01" stroke-linecap="round" />
+                    </>
+                  ) : block.icon === 'pulse' ? (
+                    <path d="M4 12h3l2 6 4-12 2 6h5" stroke-linecap="round" stroke-linejoin="round" />
+                  ) : block.icon === 'camera' ? (
+                    <>
+                      <path d="M4 8h4l2-2h4l2 2h4v12H4V8Z" stroke-linejoin="round" />
+                      <circle cx="12" cy="13" r="3" />
+                    </>
+                  ) : block.icon === 'door' ? (
+                    <>
+                      <path d="M7 4h10v16H7V4Z" stroke-linejoin="round" />
+                      <circle cx="15" cy="12" r="1" fill="currentColor" stroke="none" />
+                    </>
+                  ) : block.icon === 'alert' ? (
+                    <>
+                      <path d="M12 4 3 20h18L12 4Z" stroke-linejoin="round" />
+                      <path d="M12 10v4M12 17h.01" stroke-linecap="round" />
+                    </>
+                  ) : (
+                    <>
+                      <path d="M12 4v16M8 8h8M7 16h10" stroke-linecap="round" />
+                    </>
+                  )}
+                </svg>
+              </div>
+              <h3 class="text-lg font-semibold">{block.title}</h3>
+              <p class="mt-2 text-sm text-muted-foreground">{block.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
 
   <section class="border-t border-border py-16">
     <div class="container">
