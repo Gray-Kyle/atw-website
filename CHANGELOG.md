@@ -1,5 +1,10 @@
 # Changelog
 
+## 27.2.021 - 2026-12-19
+
+- Home: rebalance the ATW Networks & Security and ATW Workforce spotlight cards. Each card now has a top row with the logo, heading, intro, and CTAs beside the 16:9 image, and the four feature cards sit in one full-width row underneath, which removes the empty space beside the image on desktop.
+- Home: remove the "Coming Online" badge next to the ATW Workforce logo in the Workforce spotlight.
+
 ## 27.2.020 - 2026-12-19
 
 - Home: rebuild the page below the hero. Two flagship spotlights, ATW Networks & Security and ATW Workforce, each a two-column dark-glass band with artwork, highlights, and CTAs to its own page and `/book/`.
