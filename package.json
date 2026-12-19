@@ -1,7 +1,7 @@
 {
   "name": "atw-website",
   "type": "module",
-  "version": "27.2.028",
+  "version": "27.2.029",
   "engines": {
     "node": ">=22.12.0"
   },

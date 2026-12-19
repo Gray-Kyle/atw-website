@@ -1,5 +1,11 @@
 # Changelog
 
+## 27.2.029 - 2026-12-19
+
+- Workforce: rename the /workforce/ section heading "How Workforce Connects to ATW" to "How Workforce Connects" and change its eyebrow to "Connections".
+- Workforce: update the section lead-in to say ATW Workforce works on its own with the CRMs, ERPs, databases, and APIs your business already runs on, and also connects natively with ATW One and ATW software when you use them.
+- Workforce: make the Built-In Tools copy, the ATW One card, and the connections FAQ clear that ATW One is optional; rename the FAQ to "Does Workforce Work With Systems Other Than ATW?".
+
 ## 27.2.028 - 2026-12-19
 
 - Workforce: replace the small External Connections pills on `/workforce/` with icon and bold name badges, keeping the side-by-side card with Built-In Tools on the left and External Connections on the right.
