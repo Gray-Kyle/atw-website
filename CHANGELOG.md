@@ -1,5 +1,11 @@
 # Changelog
 
+## 27.2.016 - 2026-12-19
+
+- Logo: new stacked ATW Workforce wordmark `atw-workforce-wordmark-v3.svg`, `.png`, and `.webp`, built on the ATW Networks & Security lockup geometry. The AI Spark Orbit icon sits on the left, the white ATW and constellation are on top, and "Workforce" is set underneath in the same Figtree Bold style and blue-to-cyan gradient.
+- Logos: publish the fixed ATW Networks & Security wordmark as `atw-networks-security-wordmark-v2.{svg,png,webp}` so the corrected files load without waiting on the edge cache.
+- Home: Slide 2 hero now shows the stacked Workforce lockup on its own, with the separate icon removed, at the same height and position as the Slide 1 lockup. The left hero column now stretches to the top of the grid on large screens, so the logo no longer shifts down when switching to Slide 2. `/networks/` uses the versioned Networks & Security wordmark.
+
 ## 27.2.015 - 2026-12-19
 
 - Logos: fix the white W in ATW on the ATW Networks & Security wordmark (right arm was clipped with a notch) and on the ATW Workforce wordmark (top-right arm overlapped by the blue W of WORKFORCE). The blue WORKFORCE is shifted right for clean spacing, and the Workforce wordmark width is updated to 1918.
