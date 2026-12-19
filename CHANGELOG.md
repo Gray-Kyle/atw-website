@@ -3,7 +3,7 @@
 ## 27.2.028 - 2026-12-19
 
 - Workforce: replace the small External Connections pills on `/workforce/` with a spread-out logo and icon grid of the live connections: Zoho CRM, HubSpot, Salesforce, PostgreSQL, MySQL, Remote MCP (Streamable HTTP), REST APIs (OAuth2 & Keys), Webhooks (HMAC-Signed), and And More (Custom Integrations). Icons are inline SVGs with no external image requests.
-- Workforce: move Built-In Tools (ATW One, Web Search & Fetch, Knowledge, Memory, Requests) into its own strip above External Connections so built-in tools and external platforms are clearly separated.
+- Workforce: restore the side-by-side Built-In Tools and External Connections card from `27.2.027`, and arrange the 9 External Connections icon and name badges in a scattered, staggered layout inside the External Connections side of that card.
 
 ## 27.2.027 - 2026-12-19
 
