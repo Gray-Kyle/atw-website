@@ -1,7 +1,11 @@
 ---
 import MarketingLayout from '../layouts/MarketingLayout.astro';
 import CtaBand from '../components/marketing/CtaBand.astro';
+import { PRODUCT_MARKS, HERO_LOGO_CLASS } from '../data/productMarks';
+import { NETWORKS_CONNECTED_GROW, NETWORKS_CONNECTED_IT } from '../lib/sitePrimaryNav';
 import { faqPageJsonLd, serviceJsonLd } from '../lib/seo';
+
+const networksMark = PRODUCT_MARKS.networks;
 
 const PAGE_PATH = '/networks';
 
@@ -19,12 +23,12 @@ const AUDIENCES = [
     icon: 'home',
   },
   {
-    title: 'Small businesses',
+    title: 'Small Businesses',
     body: 'Managed devices, a solid network, and cameras or door access designed for day-to-day operations and growth.',
     icon: 'business',
   },
   {
-    title: 'Multi-site companies',
+    title: 'Multi-Site Companies',
     body: 'Consistent IT policies, switching, routing, and security across locations, with centralized monitoring and alerts.',
     icon: 'multi',
   },
@@ -33,22 +37,22 @@ const AUDIENCES = [
 const SERVICE_GROUPS = [
   {
     eyebrow: 'Managed IT & endpoints',
-    title: 'Day-to-day IT for your team',
+    title: 'Day-to-Day IT for Your Team',
     intro:
       'We administer Microsoft 365, Windows, Mac, iPhone, iPad, and other business platforms your company runs, with the same practical approach we bring to networks and security.',
     services: [
       {
-        title: 'Managed Microsoft and Apple environments',
+        title: 'Managed Microsoft and Apple Environments',
         body: 'Administration and device management for Microsoft (Microsoft 365, Windows) and Apple (Mac, iPhone, iPad), plus other business products your teams rely on.',
         icon: 'devices',
       },
       {
-        title: 'Full IT management system',
+        title: 'Full IT Management System',
         body: 'Centralized device management, updates, software deployment, asset inventory, user onboarding and offboarding, and day-to-day IT support.',
         icon: 'settings',
       },
       {
-        title: 'Computer and endpoint security',
+        title: 'Computer and Endpoint Security',
         body: 'Endpoint protection, disk encryption, patching, access controls, and security monitoring across company computers and devices.',
         icon: 'shield',
       },
@@ -56,42 +60,42 @@ const SERVICE_GROUPS = [
   },
   {
     eyebrow: 'Networks & physical security',
-    title: 'Infrastructure on site',
+    title: 'Infrastructure on Site',
     intro:
       'We design and deploy on Ubiquiti UniFi where that stack fits your routing, switching, wireless, cameras, and access control, and we manage Microsoft, Apple, and other business platforms your team uses.',
     services: [
       {
-        title: 'Network design and installation',
+        title: 'Network Design and Installation',
         body: 'Planning and installation for Wi-Fi, switching, routing, and structured cabling paths so coverage and capacity match the site.',
         icon: 'network',
       },
       {
-        title: 'Managed company networks',
+        title: 'Managed Company Networks',
         body: 'Ongoing care for business networks: firmware cadence, configuration hygiene, and changes as you add sites or staff.',
         icon: 'wifi',
       },
       {
-        title: 'Network and security monitoring',
+        title: 'Network and Security Monitoring',
         body: 'Monitored infrastructure with alerts when links, devices, or security events need attention, so issues surface before they become outages.',
         icon: 'pulse',
       },
       {
-        title: 'Security cameras and video',
+        title: 'Security Cameras and Video',
         body: 'Camera placement, recording, and remote viewing aligned with your layout and retention needs.',
         icon: 'camera',
       },
       {
-        title: 'Door access control',
+        title: 'Door Access Control',
         body: 'Credential-based entry for staff and guests, tied into the same network and monitoring fabric where it makes sense.',
         icon: 'door',
       },
       {
-        title: 'Fire, smoke, and CO detection',
+        title: 'Fire, Smoke, and CO Detection',
         body: 'Detection hardware integrated with alerting so the right people are notified when sensors report trouble.',
         icon: 'alert',
       },
       {
-        title: 'CO2 and air quality monitoring',
+        title: 'CO2 and Air Quality Monitoring',
         body: 'Sensors for indoor air quality and CO2 levels, with alerts when readings drift outside the ranges you set.',
         icon: 'air',
       },
@@ -128,7 +132,7 @@ const COMING_SOON = [
 
 const WORK_STEPS = [
   {
-    title: 'Site assessment',
+    title: 'Site Assessment',
     body: 'Walk the space, note constraints, and capture what must be covered for network, security, and IT needs.',
   },
   {
@@ -144,7 +148,7 @@ const WORK_STEPS = [
     body: 'Documentation, credentials, and training for your team.',
   },
   {
-    title: 'Optional monitoring',
+    title: 'Optional Monitoring',
     body: 'Ongoing monitoring with alerts for the systems and endpoints you choose.',
   },
 ] as const;
@@ -196,9 +200,24 @@ const jsonLd = [
     <div class="container relative py-12 md:py-16 lg:py-20">
       <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
         <div>
-          <p class="text-xs font-semibold uppercase tracking-[0.24em] text-primary">ATW Networks & Security</p>
-          <h1 class="mt-3 font-heading text-3xl font-semibold tracking-tight sm:text-4xl lg:text-[2.5rem]">
-            Managed IT, networks, and physical security
+          <div class="mb-4">
+            <picture>
+              <source srcset="/images/logo/atw-networks-security-wordmark-v2.webp" type="image/webp" />
+              <source srcset="/images/logo/atw-networks-security-wordmark-v2.svg" type="image/svg+xml" />
+              <img
+                src={networksMark.wordmark!.png}
+                alt={networksMark.wordmark!.alt}
+                width={networksMark.wordmark!.width}
+                height={networksMark.wordmark!.height}
+                class:list={[HERO_LOGO_CLASS, 'max-w-[min(100%,20rem)] sm:max-w-[22rem]']}
+                loading="eager"
+                fetchpriority="high"
+                decoding="async"
+              />
+            </picture>
+          </div>
+          <h1 class="mt-1 font-heading text-3xl font-semibold tracking-tight sm:text-4xl lg:text-[2.5rem]">
+            Managed IT, Networks, and Physical Security
           </h1>
           <p class="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">
             Homes and businesses get managed devices, reliable networks, security hardware, and monitored infrastructure. We
@@ -258,7 +277,7 @@ const jsonLd = [
 
   <section class="container py-14 md:py-16">
     <p class="text-center text-xs font-semibold uppercase tracking-wide text-primary">Who we serve</p>
-    <h2 class="mt-2 text-center text-2xl font-semibold">Built for where you work and live</h2>
+    <h2 class="mt-2 text-center text-2xl font-semibold">Built for Where You Work and Live</h2>
     <p class="mx-auto mt-2 max-w-2xl text-center text-muted-foreground">
       One team for managed IT, the network layer, security devices, and monitoring, whether you have a single location or many.
     </p>
@@ -346,7 +365,7 @@ const jsonLd = [
 
   <section class="container py-14 md:py-16">
     <p class="text-center text-xs font-semibold uppercase tracking-wide text-primary">Platforms & Ecosystems</p>
-    <h2 class="mt-2 text-center text-2xl font-semibold">Hardware and platforms we manage</h2>
+    <h2 class="mt-2 text-center text-2xl font-semibold">Hardware and Platforms We Manage</h2>
     <p class="mx-auto mt-2 max-w-2xl text-center text-sm text-muted-foreground">
       We support, administer, and manage the ecosystems your business runs on. Practical scope tied to how your team works, on site and in the cloud.
     </p>
@@ -456,7 +475,7 @@ const jsonLd = [
   <section class="border-t border-border py-16">
     <div class="container">
       <p class="text-xs font-semibold uppercase tracking-wide text-primary">Process</p>
-      <h2 class="mt-2 text-2xl font-semibold">How we work</h2>
+      <h2 class="mt-2 text-2xl font-semibold">How We Work</h2>
       <p class="mt-2 max-w-2xl text-sm text-muted-foreground">
         Every project follows the same clear path from assessment through handoff, with optional monitoring after go-live.
       </p>
@@ -490,8 +509,54 @@ const jsonLd = [
     </div>
   </section>
 
+  <section class="relative overflow-hidden border-t border-border py-16 md:py-20">
+    <div
+      class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_0%,rgba(91,155,255,0.14),transparent_50%)]"
+      aria-hidden="true"
+    />
+    <div class="container relative">
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Connected ATW Services</p>
+      <h2 class="mt-2 font-heading text-2xl font-semibold sm:text-3xl">Where Networks & Security Fits in ATW</h2>
+      <p class="mt-3 max-w-2xl text-sm text-muted-foreground">
+        Related delivery on site, shared identity, and the platform clients grow into after the network is in place.
+      </p>
+      <div class="mt-10 grid gap-10 lg:grid-cols-2 lg:gap-12">
+        <div>
+          <h3 class="text-sm font-semibold uppercase tracking-wide text-foreground">Related IT & Security Services</h3>
+          <ul class="mt-4 space-y-3">
+            {
+              NETWORKS_CONNECTED_IT.map((item) => (
+                <li>
+                  <a href={item.href} class="group block rounded-lg border border-border bg-background/80 p-4 transition hover:border-primary/40 hover:bg-muted/20">
+                    <span class="text-sm font-semibold text-foreground group-hover:text-primary">{item.title}</span>
+                    <p class="mt-1 text-xs leading-relaxed text-muted-foreground">{item.description}</p>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-sm font-semibold uppercase tracking-wide text-foreground">Grow Into the Rest of ATW</h3>
+          <ul class="mt-4 space-y-3">
+            {
+              NETWORKS_CONNECTED_GROW.map((item) => (
+                <li>
+                  <a href={item.href} class="group block rounded-lg border border-border bg-[#0d1a2e]/90 p-4 text-white transition hover:border-[#5b9bff]/45">
+                    <span class="text-sm font-semibold group-hover:text-[#7ee0ff]">{item.title}</span>
+                    <p class="mt-1 text-xs leading-relaxed text-[#a8b6c9]">{item.description}</p>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <CtaBand
-    title="Talk through your site or IT stack"
+    title="Talk Through Your Site or IT Stack"
     description="Book a conversation for home or business networks, managed IT, security hardware, or monitoring after an install."
   >
     <a href="/book" class="rounded-lg bg-white px-6 py-3 text-sm font-semibold text-brand-navy">

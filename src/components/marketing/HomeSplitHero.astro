@@ -1,0 +1,478 @@
+---
+import { PRODUCT_MARKS, HERO_LOGO_CLASS } from '../../data/productMarks';
+import { livePath } from '../../lib/site';
+
+type Props = {
+  theme?: 'dark' | 'light';
+};
+
+const { theme = 'light' } = Astro.props;
+const isDark = theme === 'dark';
+
+const networksMark = PRODUCT_MARKS.networks;
+const workforceMark = PRODUCT_MARKS.workforce;
+
+const tabActive = isDark
+  ? 'border-[#5b9bff]/60 bg-[#5b9bff]/15 text-white shadow-[0_0_20px_rgba(91,155,255,0.35),0_0_32px_rgba(126,224,255,0.15)]'
+  : 'border-brand-blue/50 bg-brand-blue/10 text-brand-ink shadow-[0_0_16px_rgba(20,150,227,0.25)]';
+const tabIdle = isDark
+  ? 'border-white/15 bg-[#0d1a2e]/50 text-[#a8b6c9] hover:border-white/25 hover:text-white'
+  : 'border-gray-200 bg-white text-dark-text hover:border-brand-blue/30';
+
+const h1Class = isDark
+  ? 'font-heading text-[1.65rem] font-semibold leading-[1.1] tracking-tight text-white sm:text-3xl lg:text-[2.15rem] xl:text-[2.35rem]'
+  : 'font-heading text-[1.65rem] font-semibold leading-[1.1] tracking-tight text-brand-ink sm:text-3xl lg:text-[2.15rem] xl:text-[2.35rem]';
+const bodyClass = isDark
+  ? 'mt-4 max-w-xl text-sm leading-relaxed text-[#c5d0e0] sm:mt-5 sm:text-base'
+  : 'mt-4 max-w-xl text-sm leading-relaxed text-dark-text sm:mt-5 sm:text-base';
+const primaryBtn = isDark
+  ? 'inline-flex rounded-md bg-[#5b9bff] px-5 py-3 text-sm font-semibold text-[#06101c] transition hover:brightness-110'
+  : 'inline-flex rounded-lg bg-brand-navy px-5 py-3 text-sm font-semibold text-white hover:bg-brand-navy/90';
+const secondaryBtn = isDark
+  ? 'inline-flex rounded-md border border-white/25 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/5'
+  : 'inline-flex rounded-lg border-2 border-brand-navy px-5 py-3 text-sm font-semibold text-brand-ink hover:bg-brand-navy/10';
+const sliderFrame = isDark
+  ? 'relative overflow-hidden rounded-2xl border border-white/12 bg-[#0a1526]/90 shadow-[0_0_60px_rgba(91,155,255,0.12)]'
+  : 'relative overflow-hidden rounded-2xl border border-gray-200 bg-slate-900 shadow-xl shadow-brand-navy/10';
+
+---
+
+<section
+  id="home"
+  class:list={[
+    'relative overflow-hidden',
+    isDark ? 'pb-6 pt-3 sm:pb-8 lg:pb-10 lg:pt-4' : 'bg-white pb-8 pt-4 sm:pb-10',
+  ]}
+  data-home-split-hero
+  data-hero-theme={isDark ? 'dark' : 'light'}
+>
+  {
+    isDark ? (
+      <>
+        <div
+          class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_15%_0%,rgba(91,155,255,0.22),transparent_52%),radial-gradient(ellipse_at_90%_10%,rgba(126,224,255,0.12),transparent_48%)]"
+          aria-hidden="true"
+        />
+        <div
+          class="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(126,224,255,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(126,224,255,0.04)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:linear-gradient(to_bottom,black_0%,transparent_78%)]"
+          aria-hidden="true"
+        />
+      </>
+    ) : (
+      <div
+        class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_90%_60%_at_50%_-10%,rgba(20,150,227,0.12),transparent_55%)]"
+        aria-hidden="true"
+      />
+    )
+  }
+
+  <div class:list={['relative xl-container px-4', isDark ? 'preview-reveal z-10' : '']}>
+  <div class="mx-auto grid max-w-[90rem] items-center gap-8 lg:grid-cols-2 lg:gap-10 xl:gap-14">
+    <div class="min-w-0 lg:self-stretch">
+      <div
+        class="flex flex-wrap gap-2 sm:gap-2.5"
+        role="tablist"
+        aria-label="Choose product"
+        data-hero-tablist
+      >
+        <button
+          type="button"
+          role="tab"
+          id="home-tab-networks"
+          aria-controls="home-panel-networks"
+          aria-selected="true"
+          tabindex="0"
+          class:list={[
+            'rounded-full border px-3 py-2 text-[0.7rem] font-semibold leading-tight transition sm:px-4 sm:text-xs',
+            tabActive,
+          ]}
+          data-hero-tab="0"
+        >
+          ATW Networks & Security
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="home-tab-workforce"
+          aria-controls="home-panel-workforce"
+          aria-selected="false"
+          tabindex="-1"
+          class:list={[
+            'rounded-full border px-3 py-2 text-[0.7rem] font-semibold leading-tight transition sm:px-4 sm:text-xs',
+            tabIdle,
+          ]}
+          data-hero-tab="1"
+        >
+          ATW Workforce
+        </button>
+      </div>
+
+      <div
+        role="tabpanel"
+        id="home-panel-networks"
+        aria-labelledby="home-tab-networks"
+        class="mt-5 sm:mt-6"
+        data-hero-panel="0"
+      >
+        <div class="mb-4 min-h-[3.5rem] sm:min-h-[4rem]">
+          <picture>
+            <source srcset="/images/logo/atw-networks-security-wordmark-v2.webp" type="image/webp" />
+            <source srcset="/images/logo/atw-networks-security-wordmark-v2.svg" type="image/svg+xml" />
+            <img
+              src={networksMark.wordmark!.png}
+              alt={networksMark.wordmark!.alt}
+              width={networksMark.wordmark!.width}
+              height={networksMark.wordmark!.height}
+              class:list={[HERO_LOGO_CLASS, 'max-w-[min(100%,20rem)] sm:max-w-[22rem]']}
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </picture>
+        </div>
+        <h1 class={h1Class}>Business Network, 24/7 Security, and Managed IT Built for Your Business</h1>
+        <p class={bodyClass}>
+          Business Wi-Fi and structured networking, cameras, door access, firewalls, and managed Microsoft and Apple IT
+          for your locations: assessed, installed, documented, and supported.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3 sm:mt-8">
+          <a href="/networks/" class={primaryBtn}>Explore Networks & Security</a>
+          <a href={livePath('/book')} class={secondaryBtn}>Book a Call</a>
+        </div>
+      </div>
+
+      <div
+        role="tabpanel"
+        id="home-panel-workforce"
+        aria-labelledby="home-tab-workforce"
+        class="mt-5 sm:mt-6"
+        hidden
+        data-hero-panel="1"
+      >
+        <div class="mb-4 flex min-h-[3.5rem] flex-wrap items-center gap-2 sm:min-h-[4rem] sm:gap-3">
+          <picture>
+            {workforceMark.wordmark?.webp ? (
+              <source srcset={workforceMark.wordmark.webp} type="image/webp" />
+            ) : null}
+            <img
+              src={workforceMark.wordmark!.png}
+              alt={workforceMark.wordmark!.alt}
+              width={workforceMark.wordmark!.width}
+              height={workforceMark.wordmark!.height}
+              class:list={[HERO_LOGO_CLASS, 'max-w-[min(100%,20rem)] sm:max-w-[22rem]']}
+              loading="eager"
+              decoding="async"
+            />
+          </picture>
+        </div>
+        <h2 class={h1Class}>AI Agents That Run Real Work for Your Team</h2>
+        <p class={bodyClass}>
+          Named AI agent seats automate follow-up, operations tasks, and daily workflows with clear goals, limits, and
+          human oversight.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3 sm:mt-8">
+          <a href="/workforce/" class={primaryBtn}>Explore ATW Workforce</a>
+          <a href={livePath('/book')} class={secondaryBtn}>Book a Call</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="relative min-w-0">
+      <div
+        class="pointer-events-none absolute -inset-3 rounded-3xl bg-[#5b9bff]/25 blur-3xl"
+        aria-hidden="true"
+      />
+      <figure class="relative m-0" data-hero-slider>
+        <figcaption class="sr-only">Product showcase</figcaption>
+        <div class:list={[sliderFrame, 'm-0']}>
+          <div
+            class="relative aspect-video w-full bg-[#040b16]"
+            data-hero-slider-viewport
+          >
+            <div
+              class="hero-slide is-active absolute inset-0 opacity-100 transition duration-500 ease-out motion-reduce:transition-none"
+              data-hero-slide="0"
+              aria-hidden="false"
+            >
+              <video
+                class="block h-full w-full object-contain"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="auto"
+                poster="/videos/hero/networks-hero-poster-v1.webp"
+                width="1280"
+                height="720"
+                aria-label="ATW Networks & Security operations view: site network topology with gateway, switch, Wi-Fi access point, security camera, and door access, plus managed IT and security status"
+                disablepictureinpicture
+                data-hero-video="0"
+              >
+                <source src="/videos/hero/networks-hero-loop-v1.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div
+              class="hero-slide absolute inset-0 opacity-0 transition duration-500 ease-out motion-reduce:transition-none"
+              data-hero-slide="1"
+              aria-hidden="true"
+            >
+              <video
+                class="block h-full w-full object-contain"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                poster="/videos/hero/workforce-hero-poster-v1.webp"
+                width="1280"
+                height="720"
+                aria-label="ATW Workforce workflow view: an AI agent moves an inbound request through CRM update, follow-up draft, calendar booking, and completion under guardrails"
+                disablepictureinpicture
+                data-hero-video="1"
+              >
+                <source src="/videos/hero/workforce-hero-loop-v1.mp4" type="video/mp4" />
+              </video>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-3 border-t border-white/10 bg-[#06101c]/40 px-3 py-2.5 sm:px-4">
+            <button
+              type="button"
+              class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/20 text-white transition hover:border-[#7ee0ff]/50 hover:bg-white/5"
+              aria-label="Previous slide"
+              data-hero-prev
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <div class="flex flex-1 items-center justify-center gap-2">
+              <button
+                type="button"
+                class="h-2 w-8 rounded-full bg-[#5b9bff] transition"
+                aria-label="Slide 1 of 2"
+                data-hero-indicator="0"
+                aria-current="true"
+              />
+              <button
+                type="button"
+                class="h-2 w-8 rounded-full bg-white/25 transition hover:bg-white/40"
+                aria-label="Slide 2 of 2"
+                data-hero-indicator="1"
+                aria-current="false"
+              />
+              <span class="ml-2 text-xs font-medium tabular-nums text-[#a8b6c9]" data-hero-progress aria-live="polite">
+                01 / 02
+              </span>
+            </div>
+            <button
+              type="button"
+              class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/20 text-white transition hover:border-[#7ee0ff]/50 hover:bg-white/5"
+              aria-label="Next slide"
+              data-hero-next
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </div>
+  </div>
+</section>
+
+<script>
+  function initHomeSplitHero(root: HTMLElement) {
+    if (root.dataset.heroInit === '1') return;
+    root.dataset.heroInit = '1';
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) {
+      root.querySelectorAll<HTMLVideoElement>('[data-hero-video]').forEach((video) => {
+        video.autoplay = false;
+        video.pause();
+      });
+    }
+    const tablist = root.querySelector<HTMLElement>('[data-hero-tablist]');
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-hero-tab]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-hero-panel]'));
+    const slides = Array.from(root.querySelectorAll<HTMLElement>('[data-hero-slide]'));
+    const indicators = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-hero-indicator]'));
+    const progress = root.querySelector<HTMLElement>('[data-hero-progress]');
+    const videos = Array.from(root.querySelectorAll<HTMLVideoElement>('[data-hero-video]'));
+    const prevBtn = root.querySelector<HTMLButtonElement>('[data-hero-prev]');
+    const nextBtn = root.querySelector<HTMLButtonElement>('[data-hero-next]');
+
+    let index = 0;
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    let paused = false;
+
+    function clearTimer() {
+      if (timer) clearTimeout(timer);
+      timer = null;
+    }
+
+    function schedule() {
+      clearTimer();
+      if (reduceMotion || paused) return;
+      timer = setTimeout(() => go(index + 1, { user: false }), 6000);
+    }
+
+    function syncVideos() {
+      videos.forEach((video, i) => {
+        video.muted = true;
+        if (i === index && !reduceMotion) {
+          const playing = video.play();
+          if (playing) playing.catch(() => {});
+        } else {
+          video.pause();
+          if (reduceMotion && video.currentTime !== 0) {
+            try {
+              video.currentTime = 0;
+            } catch {}
+          }
+        }
+      });
+    }
+
+    function styleTabs() {
+      tabs.forEach((tab, i) => {
+        const selected = i === index;
+        tab.setAttribute('aria-selected', selected ? 'true' : 'false');
+        tab.tabIndex = selected ? 0 : -1;
+      });
+    }
+
+    function go(next: number, { user }: { user: boolean }) {
+      index = ((next % slides.length) + slides.length) % slides.length;
+      if (user) paused = true;
+
+      styleTabs();
+
+      panels.forEach((panel, i) => {
+        if (i === index) panel.removeAttribute('hidden');
+        else panel.setAttribute('hidden', '');
+      });
+
+      slides.forEach((slide, i) => {
+        const active = i === index;
+        slide.classList.toggle('is-active', active);
+        slide.setAttribute('aria-hidden', active ? 'false' : 'true');
+        if (reduceMotion) {
+          slide.classList.toggle('opacity-100', active);
+          slide.classList.toggle('opacity-0', !active);
+          slide.classList.toggle('pointer-events-none', !active);
+        } else {
+          slide.classList.toggle('opacity-100', active);
+          slide.classList.toggle('opacity-0', !active);
+          slide.classList.toggle('pointer-events-none', !active);
+        }
+      });
+
+      indicators.forEach((ind, i) => {
+        const on = i === index;
+        ind.setAttribute('aria-current', on ? 'true' : 'false');
+        ind.classList.toggle('bg-[#5b9bff]', on);
+        ind.classList.toggle('bg-white/25', !on);
+      });
+
+      syncVideos();
+
+      if (progress) {
+        progress.textContent = `${String(index + 1).padStart(2, '0')} / 02`;
+      }
+
+      schedule();
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const i = Number(tab.dataset.heroTab);
+        if (!Number.isNaN(i)) go(i, { user: true });
+      });
+    });
+
+    indicators.forEach((ind) => {
+      ind.addEventListener('click', () => {
+        const i = Number(ind.dataset.heroIndicator);
+        if (!Number.isNaN(i)) go(i, { user: true });
+      });
+    });
+
+    prevBtn?.addEventListener('click', () => go(index - 1, { user: true }));
+    nextBtn?.addEventListener('click', () => go(index + 1, { user: true }));
+
+    tablist?.addEventListener('keydown', (e) => {
+      const ke = e as KeyboardEvent;
+      if (ke.key !== 'ArrowLeft' && ke.key !== 'ArrowRight') return;
+      ke.preventDefault();
+      if (ke.key === 'ArrowRight') go(index + 1, { user: true });
+      else go(index - 1, { user: true });
+    });
+
+    root.addEventListener('mouseenter', () => {
+      paused = true;
+      clearTimer();
+    });
+    root.addEventListener('mouseleave', () => {
+      paused = false;
+      schedule();
+    });
+    root.addEventListener('focusin', () => {
+      paused = true;
+      clearTimer();
+    });
+    root.addEventListener('focusout', (e) => {
+      const fe = e as FocusEvent;
+      if (!root.contains(fe.relatedTarget as Node)) {
+        paused = false;
+        schedule();
+      }
+    });
+
+    go(0, { user: false });
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-home-split-hero]').forEach(initHomeSplitHero);
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll<HTMLElement>('[data-home-split-hero]').forEach(initHomeSplitHero);
+  });
+</script>
+
+<style>
+  [data-home-split-hero][data-hero-theme='dark'] [data-hero-tab][aria-selected='true'] {
+    border-color: rgba(91, 155, 255, 0.6);
+    background-color: rgba(91, 155, 255, 0.15);
+    color: #fff;
+    box-shadow:
+      0 0 20px rgba(91, 155, 255, 0.35),
+      0 0 32px rgba(126, 224, 255, 0.15);
+  }
+
+  [data-home-split-hero][data-hero-theme='dark'] [data-hero-tab][aria-selected='false'] {
+    border-color: rgba(255, 255, 255, 0.15);
+    background-color: rgba(13, 26, 46, 0.5);
+    color: #a8b6c9;
+  }
+
+  [data-home-split-hero][data-hero-theme='light'] [data-hero-tab][aria-selected='true'] {
+    border-color: rgba(20, 150, 227, 0.5);
+    background-color: rgba(20, 150, 227, 0.1);
+    color: var(--color-brand-ink, #0f172a);
+    box-shadow: 0 0 16px rgba(20, 150, 227, 0.25);
+  }
+
+  [data-home-split-hero][data-hero-theme='light'] [data-hero-tab][aria-selected='false'] {
+    border-color: #e5e7eb;
+    background-color: #fff;
+    color: inherit;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-home-split-hero] [data-hero-slide] {
+      transition: none !important;
+    }
+  }
+</style>

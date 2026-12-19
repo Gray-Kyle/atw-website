@@ -1,11 +1,12 @@
 ---
 import { Picture } from 'astro:assets';
+import { B_PRIMARY_CTA } from '../../../data/designPreviewB';
 import {
-  B_NAV_PRODUCTS,
-  B_NAV_RESOURCES,
-  B_NAV_WHY,
-  B_PRIMARY_CTA,
-} from '../../../data/designPreviewB';
+  SITE_NAV_NETWORKS,
+  SITE_NAV_PLATFORM,
+  SITE_NAV_RESOURCES,
+  SITE_NAV_WORKFORCE,
+} from '../../../lib/sitePrimaryNav';
 import { livePath } from '../../../lib/site';
 import siteLogoLight from '../../../assets/images/logo/logo_light.png';
 import AccountControl from '../../nav/AccountControl.astro';
@@ -17,6 +18,12 @@ const isActive = (href: string) => {
   if (base === '/') return path === '/' || path === '';
   return path === base || path.startsWith(`${base}/`) || path.startsWith(`${base}#`);
 };
+
+const topLinkClass = (href: string) =>
+  [
+    'rounded-md px-3 py-2 text-sm font-medium transition',
+    isActive(href) ? 'text-white' : 'text-white/70 hover:bg-white/5 hover:text-white',
+  ].join(' ');
 ---
 
 <header class="relative z-50 w-full border-b border-white/10 bg-[#07111f]/96 backdrop-blur-xl" data-b-nav>
@@ -37,6 +44,13 @@ const isActive = (href: string) => {
     </a>
 
     <nav class="hidden items-center gap-1 xl:gap-2 lg:flex" aria-label="Primary">
+      <a href={SITE_NAV_NETWORKS.href} class={topLinkClass(SITE_NAV_NETWORKS.href)}>
+        {SITE_NAV_NETWORKS.title}
+      </a>
+      <a href={SITE_NAV_WORKFORCE.href} class={topLinkClass(SITE_NAV_WORKFORCE.href)}>
+        {SITE_NAV_WORKFORCE.title}
+      </a>
+
       <div class="relative" data-nav-dropdown>
         <button
           type="button"
@@ -45,7 +59,7 @@ const isActive = (href: string) => {
           aria-haspopup="true"
           data-nav-trigger
         >
-          Products
+          Platform
           <svg class="h-3.5 w-3.5 opacity-70" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"
             ><path
               fill-rule="evenodd"
@@ -58,14 +72,11 @@ const isActive = (href: string) => {
           data-nav-panel
           hidden
         >
-          <p class="px-2 pb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#7ee0ff]">ATW systems</p>
+          <p class="px-2 pb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#7ee0ff]">ATW platform</p>
           <div class="grid gap-1 sm:grid-cols-2">
             {
-              B_NAV_PRODUCTS.map((item) => (
-                <a
-                  href={item.href}
-                  class="rounded-lg px-3 py-3 transition hover:bg-white/5"
-                >
+              SITE_NAV_PLATFORM.map((item) => (
+                <a href={item.href} class="rounded-lg px-3 py-3 transition hover:bg-white/5">
                   <span class="flex flex-wrap items-center gap-2.5">
                     {item.wordmark ? (
                       <picture>
@@ -98,11 +109,6 @@ const isActive = (href: string) => {
                       <span class="text-sm font-semibold text-white">{item.title}</span>
                     )}
                     {item.wordmark ? <span class="sr-only">{item.title}</span> : null}
-                    {item.status === 'coming-online' ? (
-                      <span class="rounded border border-[#5b9bff]/35 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7ee0ff]">
-                        Coming online
-                      </span>
-                    ) : null}
                   </span>
                   <span class="mt-1.5 block text-xs leading-relaxed text-[#a8b6c9]">{item.summary}</span>
                 </a>
@@ -112,47 +118,7 @@ const isActive = (href: string) => {
         </div>
       </div>
 
-      <a
-        href={livePath('/pricing')}
-        class:list={[
-          'rounded-md px-3 py-2 text-sm font-medium transition',
-          isActive('/pricing') ? 'text-white' : 'text-white/70 hover:bg-white/5 hover:text-white',
-        ]}
-      >
-        Pricing
-      </a>
-
-      <div class="relative" data-nav-dropdown>
-        <button
-          type="button"
-          class="inline-flex items-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium text-white/70 transition hover:bg-white/5 hover:text-white"
-          aria-expanded="false"
-          aria-haspopup="true"
-          data-nav-trigger
-        >
-          Why ATW
-          <svg class="h-3.5 w-3.5 opacity-70" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"
-            ><path
-              fill-rule="evenodd"
-              d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
-              clip-rule="evenodd"></path></svg
-          >
-        </button>
-        <div
-          class="invisible absolute left-0 top-full z-50 mt-2 w-72 origin-top-left scale-95 rounded-xl border border-white/12 bg-[#0b1628] p-2 opacity-0 shadow-2xl shadow-black/50 transition duration-150"
-          data-nav-panel
-          hidden
-        >
-          {
-            B_NAV_WHY.map((item) => (
-              <a href={item.href} class="block rounded-lg px-3 py-3 transition hover:bg-white/5">
-                <span class="text-sm font-semibold text-white">{item.title}</span>
-                {item.summary ? <span class="mt-1 block text-xs text-[#a8b6c9]">{item.summary}</span> : null}
-              </a>
-            ))
-          }
-        </div>
-      </div>
+      <a href={livePath('/pricing')} class={topLinkClass('/pricing')}>Pricing</a>
 
       <div class="relative" data-nav-dropdown>
         <button
@@ -176,7 +142,7 @@ const isActive = (href: string) => {
           hidden
         >
           {
-            B_NAV_RESOURCES.map((item) => (
+            SITE_NAV_RESOURCES.map((item) => (
               <a href={item.href} class="block rounded-lg px-3 py-3 transition hover:bg-white/5">
                 <span class="text-sm font-semibold text-white">{item.title}</span>
                 {item.summary ? <span class="mt-1 block text-xs text-[#a8b6c9]">{item.summary}</span> : null}
@@ -201,9 +167,15 @@ const isActive = (href: string) => {
 
   <div id="mobile-nav-panel" class="hidden max-h-[min(80vh,40rem)] overflow-y-auto border-t border-white/10 bg-[#0b1729] lg:hidden" aria-hidden="true">
     <div class="xl-container flex flex-col gap-1 py-4">
-      <p class="px-1 pb-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#7ee0ff]">Products</p>
+      <a href={SITE_NAV_NETWORKS.href} class="rounded-md px-2 py-2.5 text-sm font-medium text-white">
+        {SITE_NAV_NETWORKS.title}
+      </a>
+      <a href={SITE_NAV_WORKFORCE.href} class="rounded-md px-2 py-2.5 text-sm font-medium text-white">
+        {SITE_NAV_WORKFORCE.title}
+      </a>
+      <p class="mt-3 px-1 pb-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#7ee0ff]">Platform</p>
       {
-        B_NAV_PRODUCTS.map((item) => (
+        SITE_NAV_PLATFORM.map((item) => (
           <a href={item.href} class="flex items-center gap-2.5 rounded-md px-2 py-2.5 text-sm font-medium text-white">
             {item.wordmark ? (
               <picture>
@@ -229,17 +201,12 @@ const isActive = (href: string) => {
               <span>{item.title}</span>
             )}
             {item.wordmark ? <span class="sr-only">{item.title}</span> : null}
-            {item.status === 'coming-online' ? (
-              <span class="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7ee0ff]">Coming online</span>
-            ) : null}
           </a>
         ))
       }
       <a href={livePath('/pricing')} class="mt-2 rounded-md px-2 py-2.5 text-sm font-medium text-white">Pricing</a>
-      <p class="mt-3 px-1 pb-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#7ee0ff]">Why ATW</p>
-      {B_NAV_WHY.map((item) => <a href={item.href} class="rounded-md px-2 py-2.5 text-sm font-medium text-white">{item.title}</a>)}
       <p class="mt-3 px-1 pb-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#7ee0ff]">Resources</p>
-      {B_NAV_RESOURCES.map((item) => <a href={item.href} class="rounded-md px-2 py-2.5 text-sm font-medium text-white">{item.title}</a>)}
+      {SITE_NAV_RESOURCES.map((item) => <a href={item.href} class="rounded-md px-2 py-2.5 text-sm font-medium text-white">{item.title}</a>)}
       <div class="mt-4 flex flex-col gap-2 border-t border-white/10 pt-4">
         <a href={B_PRIMARY_CTA.href} class="rounded-md bg-[#5b9bff] px-4 py-3 text-center text-sm font-semibold text-[#06101c]">
           {B_PRIMARY_CTA.label}

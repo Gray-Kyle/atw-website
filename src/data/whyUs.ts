@@ -12,22 +12,22 @@ export const WHY_US = {
     "We do not hand your implementation to third parties. Many software vendors rely on outside consultants who are not deeply expert in the product, so teams get bounced around while someone else learns on the clock. With ATW, you work directly with our staff: the same people who build ATW One, operate it daily, and now run the Credits billing model behind it.",
   pillars: [
     {
-      title: "No third-party handoffs",
+      title: "No Third-Party Handoffs",
       description:
         "Implementation, configuration, and support stay in-house. You are not routed through a reseller network or external agency that does not own the platform.",
     },
     {
-      title: "Built-by-us expertise",
+      title: "Built-By-Us Expertise",
       description:
         "Our team ships the product and works in it daily. That means practical answers, faster setup, and guidance grounded in how the system actually behaves, not slide decks from a partner certification course.",
     },
     {
-      title: "One team, start to scale",
+      title: "One Team, Start to Scale",
       description:
         "The people who help you launch are the same people who support improvements as you grow. Continuity beats repeating your story to a new contractor every quarter.",
     },
     {
-      title: "Clear billing accountability",
+      title: "Clear Billing Accountability",
       description:
         "The same team that ships features also explains usage. Credits-based billing gives one monthly pool with category transparency, so your leadership can forecast without reverse-engineering cloud invoices.",
     },

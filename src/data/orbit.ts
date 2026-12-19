@@ -27,7 +27,7 @@ export const ORBIT_WORDMARK = {
 
 export const ORBIT = {
   eyebrow: 'ATW Orbit',
-  title: 'Each app is a planet in your Orbit',
+  title: 'Each App Is a Planet in Your Orbit',
   lead: `${ORBIT_ONE_LINER} ${ORBIT_INCLUSION}`,
   trialNote:
     'Not available during the 14-day Trial. Trial includes ATW One, Workforce, Directory, and ATW AI only.',

@@ -1,5 +1,55 @@
 # Changelog
 
+## 27.2.019 - 2026-12-19
+
+- Home: remove the dedicated ATW Orbit band ("Each App Is a Planet in Your Orbit"). ATW Orbit stays in the "More ATW Software" section, the nav and footer links to `/orbit/`, and the `/orbit/` page itself.
+
+## 27.2.018 - 2026-12-19
+
+- Home: the right side of the split hero now plays the approved motion clips, `networks-hero-loop-v1.mp4` on Slide 1 and `workforce-hero-loop-v1.mp4` on Slide 2, in a 16:9 frame so the full 1280x720 view shows without cropping. Each clip has a WebP poster from its first frame.
+- Home: the slider plays only the active slide's video and pauses the other. With reduced motion, both videos stay paused on their poster frame.
+- Home: removed the caption chips over the showcase images, since they would cover the video content.
+
+## 27.2.017 - 2026-12-19
+
+- Home: remove the "Coming online" badge next to the ATW Workforce logo on hero Slide 2, so the stacked logo stands on its own like the Slide 1 logo.
+
+## 27.2.016 - 2026-12-19
+
+- Logo: new stacked ATW Workforce wordmark `atw-workforce-wordmark-v3.svg`, `.png`, and `.webp`, built on the ATW Networks & Security lockup geometry. The AI Spark Orbit icon sits on the left, the white ATW and constellation are on top, and "Workforce" is set underneath in the same Figtree Bold style and blue-to-cyan gradient.
+- Logos: publish the fixed ATW Networks & Security wordmark as `atw-networks-security-wordmark-v2.{svg,png,webp}` so the corrected files load without waiting on the edge cache.
+- Home: Slide 2 hero now shows the stacked Workforce lockup on its own, with the separate icon removed, at the same height and position as the Slide 1 lockup. The left hero column now stretches to the top of the grid on large screens, so the logo no longer shifts down when switching to Slide 2. `/networks/` uses the versioned Networks & Security wordmark.
+
+## 27.2.015 - 2026-12-19
+
+- Logos: fix the white W in ATW on the ATW Networks & Security wordmark (right arm was clipped with a notch) and on the ATW Workforce wordmark (top-right arm overlapped by the blue W of WORKFORCE). The blue WORKFORCE is shifted right for clean spacing, and the Workforce wordmark width is updated to 1918.
+- Add the official ATW Workforce icon (Concept 3, AI Spark Orbit) as `atw-workforce-icon.svg` and `.png`, and pair it to the left of the Workforce wordmark on home hero Slide 2.
+- Home: Slide 1 hero headline is now "Business Network, 24/7 Security, and Managed IT Built for Your Business".
+
+## 27.2.014 - 2026-12-19
+
+- Home: split hero with product tabs on the left and a synced visual slider on the right for ATW Networks & Security and ATW Workforce. Replaces the flat dual-card flagship row.
+- Add Concept 2 ATW Networks & Security wordmark and icon assets; register `networks` in product marks and show the wordmark on `/networks/` and home slide 1.
+- `/networks/`: Title Case hero headline (Managed IT, Networks, and Physical Security).
+
+## 27.2.013 - 2026-12-19
+
+- Home: Title Case for headings, subheadings, and section titles on the default (Option B) home page.
+- Home: unbundle Networks & Security and Workforce as two standalone products above the fold. Short neutral intro, side-by-side product cards with dedicated CTAs, no blended hero buttons or combined flagship heading.
+- "More ATW Software" section lists One, Orbit, Hub, and AI as separate software without tying them to a Networks or Workforce bundle.
+- Remove stray `previews/preview-hero-v2.png`.
+
+## 27.2.012 - 2026-12-19
+
+- Home hero (Option B and default branch): text-led ATW.Net headline leading with Networks & Security and Workforce; Book a Call and explore CTAs; remove ATW One logo, trial pitch, and dashboard screenshot from the top hero.
+- Workforce flagship card: editorial workflow artwork matching the Networks & Security card treatment; home title and meta description aligned with two-product focus.
+
+## 27.2.011 - 2026-12-19
+
+- Redesign top navigation (Option B header and default `SiteHeader`) for a two-product focus: Networks & Security and Workforce at the top level, Platform and Resources dropdowns, Pricing, and Book a Call CTA.
+- Home page: flagship side-by-side spotlight for Networks & Security and Workforce, plus "Expand with the rest of ATW" for One, Orbit, Hub, and AI. Remove duplicate Networks & Security block from 27.2.010.
+- `/networks/`: add Connected ATW Services section before the final CTA with related IT links and platform growth paths.
+
 ## 27.2.010 - 2026-12-18
 
 - Upgrade `/networks/` visuals: split hero with imagery, highlight chips, icons on audience and service cards, managed IT split layout, Platforms & Ecosystems section with Microsoft, Apple, and Ubiquiti platform cards, and Coming Soon cards.
