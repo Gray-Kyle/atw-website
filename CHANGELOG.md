@@ -1,5 +1,11 @@
 # Changelog
 
+## 27.2.009 - 2026-12-18
+
+- Route `/api/contact` and `/api/public/lead-forms/*` on the Pages worker to `one.atw.net` (CRM). Remove unused `/api/zoho-bookings/*` proxy after `/book/` moves to Zoom Scheduler.
+- Rebuild `/book/` with embedded Zoom Scheduler, topic list, fallback link, and direct contact options. Remove Zoho Bookings client script.
+- Rebuild `/contact/` with updated layout, service topic selector, Turnstile site key fallback for builds, and CI `PUBLIC_TURNSTILE_SITE_KEY` on Pages deploy workflows.
+
 ## 27.2.008 - 2026-12-18
 
 - Add public marketing page for ATW Networks & Security at `/networks/`: managed IT (Microsoft and Apple administration, full IT management, endpoint security), networks and physical security services, how we work, FAQ, contact CTA band, and Service JSON-LD without offers.

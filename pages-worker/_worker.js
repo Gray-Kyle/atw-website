@@ -1,9 +1,10 @@
 /**
  * Pages Advanced Mode (_worker.js copied to dist on build).
  *
- * Marketing APIs on apex use same-origin /api/* proxied to product hosts.
- * Contact/bookings/lead forms go to auth.atw.net. Public blog posts go to one.atw.net
- * (Auth does not serve /api/posts/public). Other /api/* return 404.
+ * Marketing APIs on apex use same-origin /api/* proxied to product hosts:
+ * - /api/auth/* → auth.atw.net
+ * - /api/contact, /api/public/lead-forms/*, /api/posts/public → one.atw.net (ATW One CRM)
+ * Other /api/* return 404.
  */
 const AUTH_API_ORIGIN = "https://auth.atw.net";
 const ONE_API_ORIGIN = "https://one.atw.net";
@@ -20,7 +21,6 @@ const CORS_ALLOWED_ORIGINS = new Set([
 function shouldProxyApi(pathname) {
   if (pathname.startsWith("/api/auth/")) return true;
   if (pathname === "/api/contact") return true;
-  if (pathname.startsWith("/api/zoho-bookings/")) return true;
   if (pathname.startsWith("/api/public/lead-forms/")) return true;
   if (pathname.startsWith("/api/posts/public")) return true;
   return false;
@@ -28,7 +28,10 @@ function shouldProxyApi(pathname) {
 
 /** @param {string} pathname */
 function apiUpstreamOrigin(pathname) {
+  if (pathname.startsWith("/api/auth/")) return AUTH_API_ORIGIN;
   if (pathname.startsWith("/api/posts/public")) return ONE_API_ORIGIN;
+  if (pathname === "/api/contact") return ONE_API_ORIGIN;
+  if (pathname.startsWith("/api/public/lead-forms/")) return ONE_API_ORIGIN;
   return AUTH_API_ORIGIN;
 }
 
