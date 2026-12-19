@@ -57,7 +57,7 @@ export const B_NAV_PRODUCTS: DesignPreviewNavProduct[] = [
     id: 'workforce',
     title: 'ATW Workforce',
     href: '/workforce/',
-    summary: 'Named AI agent seats next to One on the same Credits pool.',
+    summary: 'Autonomous AI agents you hire to run real work, on the same Credits pool.',
     icon: PRODUCT_MARKS.workforce.icon,
     wordmark: {
       src: PRODUCT_MARKS.workforce.wordmark.webp,
@@ -198,7 +198,7 @@ export const B_WHATS_INCLUDED: WhatsIncludedItem[] = [
     id: 'workforce',
     title: 'Workforce',
     group: 'platform',
-    summary: 'Named AI agent seats beside One, Directory, and ATW AI on shared Credits.',
+    summary: 'Autonomous AI agents you hire to run real work, beside One, Directory, and ATW AI on shared Credits.',
     href: '/workforce/',
   },
   {
@@ -290,7 +290,7 @@ export const B_PRODUCT_CARDS: BProductCard[] = [
     id: 'workforce',
     title: 'ATW Workforce',
     href: '/workforce/',
-    summary: 'Named AI agent seats beside One, drawing from the same Credits pool.',
+    summary: 'Autonomous AI agents you hire to run real work beside One, drawing from the same Credits pool.',
     icon: PRODUCT_MARKS.workforce.icon,
     wordmark: {
       src: PRODUCT_MARKS.workforce.wordmark.webp!,

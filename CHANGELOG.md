@@ -1,5 +1,15 @@
 # Changelog
 
+## 27.2.027 - 2026-12-19
+
+- Workforce: rewrite `/workforce/` around hiring autonomous AI agents that run real work for your team, with no time off, no sick days, and consistent execution inside the rules and budgets you set. ATW Workforce is described as live today and included in the 14-Day Free Trial, and every "in build", "early access", "named agent seat", and "designed to" phrase is removed.
+- Workforce: rename the workflow to "How Hiring an AI Agent Works" with the live steps: Hire and Define the Role (Job, Rules, Stop Conditions, Knowledge, Memory), Set Guardrails and Approvals (Off, Approval, or On, plus a daily Credits budget on scheduled Jobs), Autonomous Execution (scheduled Jobs and on-demand runs), and Human Review and Audit Trail (run timeline and the Requests inbox).
+- Workforce: keep the "AI Agents That Run Real Work for Your Team" showcase layout, update its copy to hiring autonomous AI agents, and rename two cards to "Inbox and Operations Triage" and "Recurring Ops and Reporting".
+- Workforce: add Built-In Tools and External Connections (Zoho CRM, HubSpot, Salesforce, PostgreSQL, MySQL, remote MCP servers, custom REST APIs, incoming and outgoing webhooks) to the connections section, and update the FAQ, meta description, and closing call to action.
+- Home: update the Workforce slide in the split hero and the Workforce spotlight card (Unlimited AI Agents, Scheduled Jobs & Memory, Off, Approval, or On, Daily Credits Budgets).
+- One: remove the "In build" pill from the Workforce section on `/one/`, rewrite the Workforce copy there around hiring autonomous AI agents, and update the Workforce FAQ answer that said seats and approval modes are in build.
+- Data: update Workforce summaries in the Option B data and the Workforce entries in the marketing nav data.
+
 ## 27.2.026 - 2026-12-19
 
 - Sitewide: remove every "Coming Online" label, badge, and phrase for ATW Workforce, per Kyle's direction. On `/workforce/`, the hero eyebrow now reads "Flagship Product", the meta, Open Graph, and Twitter descriptions drop "Coming online", and the "Is ATW Workforce Available Today?" FAQ answer (including its FAQ JSON-LD) and the note under "How an AI Agent Seat Works" now say that named agent seats and approval modes for ATW Workforce are in build, with the same early access and free trial pointers.

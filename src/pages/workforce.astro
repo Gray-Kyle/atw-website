@@ -9,19 +9,19 @@ const workforceMark = PRODUCT_MARKS.workforce;
 const faqs = [
   {
     q: 'What Is ATW Workforce?',
-    a: 'ATW Workforce is a flagship ATW product for named AI agent seats that take on routine business work alongside your team. Each seat is designed with a goal, guardrails, and human oversight, and runs draw from your organization Credits pool.',
+    a: 'ATW Workforce is a flagship ATW product where you hire autonomous AI agents that run real work for your team. Each agent gets a Job, Rules, Stop Conditions, Knowledge, and Memory, works inside the rules and budgets you set, and draws from your organization\'s shared Credits pool.',
   },
   {
     q: 'Is ATW Workforce Available Today?',
-    a: 'Named agent seats and approval modes for ATW Workforce are in build. Talk with us about early access, or start the free trial to follow along as it rolls out.',
+    a: 'Yes. ATW Workforce is live today and included in the 14-Day Free Trial, with 150,000 Credits and no credit card required. The trial includes ATW One, Workforce, Directory, and ATW AI.',
   },
   {
     q: 'How Do Guardrails and Approvals Work?',
-    a: 'Each seat is designed with a goal, tone, CTA, daily action limit, monthly budget, and an approval mode: draft and review, approve once then run within limits, or fully automatic within the caps you set. Work that needs a person is meant to be escalated for review.',
+    a: 'You set each action to Off, Approval, or On, and set a daily Credits budget on scheduled Jobs so a run auto-pauses if it reaches the cap. Anything set to Approval, including outbound email drafts by default, waits in the Requests inbox for a person to approve or deny before it goes out.',
   },
   {
     q: 'How Does Workforce Connect to the Rest of ATW?',
-    a: 'Workforce sits beside ATW One, Directory, and ATW AI on shared identity and the same organization Credits pool. ATW Hub is included with every plan and connects ATW Orbit, Google Workspace, Microsoft Teams, and Outlook.',
+    a: 'Workforce sits beside ATW One, Directory, and ATW AI on shared identity and the same organization Credits pool. Agents use built-in tools like ATW One, Web Search, Web Fetch, Knowledge, Memory, and Requests, and can connect to remote MCP servers, custom REST APIs, HMAC-signed webhooks, Zoho CRM, HubSpot, Salesforce, PostgreSQL, and MySQL. ATW Hub is included with every plan and connects ATW Orbit, Google Workspace, Microsoft Teams, and Outlook.',
   },
   {
     q: 'Is Workforce Included in the Free Trial?',
@@ -29,29 +29,29 @@ const faqs = [
   },
   {
     q: 'How Is Workforce Billed?',
-    a: 'Workforce runs are designed to draw from the same shared organization Credits pool as your other ATW software, so there is no separate Workforce meter to manage. Plans are monthly, with no annual plans.',
+    a: 'Workforce runs draw from the same shared organization Credits pool as your other ATW software. There is no separate Workforce plan and no per-agent fee, and every hosting plan includes unlimited AI agents. Plans are monthly, with no annual plans.',
   },
 ] as const;
 
 const steps = [
   {
-    title: 'Assign a Role and Goal',
-    detail: 'Give a named seat a role, a goal, a tone, and a call to action so it knows the work it owns.',
+    title: 'Hire and Define the Role',
+    detail: 'Hire an autonomous AI agent and give it a Job, Rules, Stop Conditions, Knowledge, and Memory so it knows the work it owns and how your business operates.',
     icon: 'role',
   },
   {
     title: 'Set Guardrails and Approvals',
-    detail: 'Choose an approval mode and set daily action limits and a monthly budget before the seat starts.',
+    detail: 'Set per-action permissions (Off, Approval, or On) and a daily Credits budget on scheduled Jobs so runs auto-pause if a cap is reached.',
     icon: 'shield',
   },
   {
     title: 'Autonomous Execution',
-    detail: 'The seat is designed to work through its queue inside those limits, drawing from shared Credits.',
+    detail: "Agents run scheduled Jobs (daily, hourly, and recurring) and on-demand runs with a live step-by-step progress feed, drawing from your organization's shared Credits pool. Consistent execution with no time off or missed follow-ups.",
     icon: 'play',
   },
   {
     title: 'Human Review and Audit Trail',
-    detail: 'Your team reviews drafts and approvals, and work that needs a person is escalated for a decision.',
+    detail: 'Every run logs a full timeline of actions, stops, human decisions, and Credits used. Anything set to Approval, including outbound email drafts by default, lands in the Requests inbox for a person to approve or deny before it goes out.',
     icon: 'review',
   },
 ] as const;
@@ -59,22 +59,22 @@ const steps = [
 const capabilities = [
   {
     title: 'CRM and Pipeline Follow-Ups',
-    detail: 'Keep leads and deals moving with timely follow-ups and updated records in your pipeline.',
+    detail: 'Keep leads and deals moving with timely follow-ups and updated records in ATW One and your connected CRM.',
     icon: 'crm',
   },
   {
-    title: 'Inbox and Scheduling Triage',
-    detail: 'Sort routine requests, prepare replies for review, and line up meetings on the calendar.',
+    title: 'Inbox and Operations Triage',
+    detail: 'Sort routine requests, prepare email drafts for review in Requests, and keep operations work moving.',
     icon: 'inbox',
   },
   {
-    title: 'Operations and Reporting',
-    detail: 'Handle recurring operations tasks and pull together status summaries for your team.',
+    title: 'Recurring Ops and Reporting',
+    detail: 'Run recurring operations tasks on schedule and pull together status summaries for your team.',
     icon: 'report',
   },
   {
     title: 'Human-in-the-Loop Approvals',
-    detail: 'Route drafts and decisions to a person, with approval modes that match how much you want to delegate.',
+    detail: 'Send anything set to Approval, including outbound email drafts by default, to the Requests inbox for a person to approve or deny.',
     icon: 'approve',
   },
 ] as const;
@@ -83,17 +83,17 @@ const connections = [
   {
     title: 'ATW One',
     href: '/one/',
-    detail: 'Workforce seats are designed to work next to your CRM, finance, and operations workspace in ATW One.',
+    detail: 'AI agents work with your CRM leads, records, and operations in ATW One.',
   },
   {
     title: 'Directory',
     href: '/systems/directory/',
-    detail: 'Identity and access for the people and seats in your organization, including who can open Workforce.',
+    detail: 'Identity and access for the people in your organization, including who can open Workforce.',
   },
   {
     title: 'ATW AI',
     href: '/ai/',
-    detail: 'Platform AI and Workforce seats share the same organization Credits pool.',
+    detail: 'ATW AI and Workforce agents share the same organization Credits pool.',
   },
   {
     title: 'ATW Hub',
@@ -119,6 +119,17 @@ const icons: Record<string, string> = {
 
 const connectionIcons = ['one', 'directory', 'ai', 'hub'];
 
+const externalConnections = [
+  'Zoho CRM',
+  'HubSpot',
+  'Salesforce',
+  'PostgreSQL',
+  'MySQL',
+  'Remote MCP Servers',
+  'Custom REST APIs',
+  'Incoming and Outgoing Webhooks',
+] as const;
+
 const primaryBtn =
   'inline-flex items-center justify-center rounded-md bg-[#5b9bff] px-5 py-3 text-sm font-semibold text-[#06101c] transition hover:brightness-110';
 const secondaryBtn =
@@ -132,7 +143,7 @@ const iconTile =
 
 <MarketingLayout
   title="ATW Workforce | Autonomous AI Agents for Your Business"
-  description="ATW Workforce gives your team named AI agent seats with goals, guardrails, and human oversight, working on shared organization Credits. Included in the 14-Day Free Trial."
+  description="Hire autonomous AI agents with ATW Workforce. AI agents run real work for your team inside the rules, approvals, and daily Credits budgets you set. Included in the 14-Day Free Trial."
   canonical="https://atw.net/workforce/"
   jsonLd={faqPageJsonLd('/workforce/', faqs)}
 >
@@ -171,9 +182,9 @@ const iconTile =
               Autonomous AI Agents Working Inside Your Business
             </h1>
             <p class="mt-4 max-w-xl text-base leading-relaxed text-[#c5d0e0] sm:mt-5 sm:text-lg">
-              ATW Workforce gives your team named AI agent seats, each with a goal, guardrails, and human oversight.
-              Seats are designed to handle follow-ups, triage, and daily workflows on the same shared Credits pool as
-              your other ATW software.
+              Hire autonomous AI agents that run real work for your team, with no time off, no sick days, and consistent
+              execution inside the rules and budgets you set. Hire unlimited AI agents, and every run draws from your
+              organization's shared Credits pool.
             </p>
             <div class="mt-7 flex flex-wrap gap-3 sm:mt-8">
               <a href={livePath('/trial/')} class={primaryBtn}>Start 14-Day Free Trial</a>
@@ -195,7 +206,7 @@ const iconTile =
                   poster="/videos/hero/workforce-hero-poster-v1.webp"
                   width="1280"
                   height="720"
-                  aria-label="ATW Workforce workflow view: an AI agent moves an inbound request through CRM update, follow-up draft, calendar booking, and completion under guardrails"
+                  aria-label="ATW Workforce workflow view: an AI agent moves an inbound request through CRM update, follow-up draft, approval request, and completion under guardrails"
                   disablepictureinpicture
                   data-workforce-hero-video
                 >
@@ -214,10 +225,10 @@ const iconTile =
         <div class="mx-auto max-w-3xl text-center">
           <p class={eyebrow}>How It Works</p>
           <h2 class="mt-3 font-heading text-2xl font-semibold tracking-tight text-white sm:text-3xl lg:text-4xl">
-            How an AI Agent Seat Works
+            How Hiring an AI Agent Works
           </h2>
           <p class="mt-4 text-base leading-relaxed text-[#c5d0e0]">
-            Every Workforce seat follows the same simple path, from the role you define to the review your team keeps.
+            Every AI agent you hire follows the same path, from the role you define to the review your team keeps.
           </p>
         </div>
 
@@ -245,9 +256,8 @@ const iconTile =
         </ol>
 
         <p class="mx-auto mt-8 max-w-2xl text-center text-sm leading-relaxed text-[#a8b6c9]">
-          Named agent seats and approval modes for ATW Workforce are in build, and{' '}
-          <a href={livePath('/book/')} class="font-semibold text-[#7ee0ff] hover:underline">booking a call</a>{' '}
-          is the fastest way to talk about early access.
+          ATW Workforce is live today and included in the 14-Day Free Trial, with 150,000 Credits and no credit card
+          required. Hire unlimited AI agents, with no per-agent fee.
         </p>
       </div>
     </section>
@@ -277,8 +287,9 @@ const iconTile =
                 AI Agents That Run Real Work for Your Team
               </h2>
               <p class="mt-4 max-w-xl text-base leading-relaxed text-[#c5d0e0]">
-                Give repeatable work to a named AI agent seat, from pipeline follow-ups to inbox triage and reporting,
-                while your team sets the goals, limits, and approvals.
+                Hire autonomous AI agents that run real work for your team, from pipeline follow-ups to inbox triage and
+                reporting. Hire unlimited agents with no time off and consistent execution, while you set the rules,
+                approvals, and daily Credits budgets.
               </p>
               <div class="mt-7 flex flex-wrap gap-3">
                 <a href={livePath('/trial/')} class={primaryBtn}>Start 14-Day Free Trial</a>
@@ -320,7 +331,34 @@ const iconTile =
             Workforce sits beside ATW One, Directory, and ATW AI on shared identity and one organization Credits pool.
           </p>
         </div>
-        <ul class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div class:list={[glass, 'mt-10 p-5 sm:p-8']} data-workforce-tools>
+          <div class="grid gap-6 lg:grid-cols-2 lg:gap-10">
+            <div>
+              <h3 class="font-heading text-lg font-semibold text-white">Built-In Tools</h3>
+              <p class="mt-2 text-sm leading-relaxed text-[#a8b6c9]">
+                Every agent can work with ATW One CRM leads, records, and operations, live Web Search and Web Fetch,
+                Knowledge bases, Memory, and Requests for human approvals and escalations. Agent email drafts go to
+                Requests for a person to approve before they are sent.
+              </p>
+            </div>
+            <div>
+              <h3 class="font-heading text-lg font-semibold text-white">External Connections</h3>
+              <p class="mt-2 text-sm leading-relaxed text-[#a8b6c9]">
+                Connect agents to the systems your business already runs on.
+              </p>
+              <ul class="mt-3 flex flex-wrap gap-2">
+                {
+                  externalConnections.map((name) => (
+                    <li class="rounded-md border border-[#5b9bff]/30 bg-[#5b9bff]/10 px-2.5 py-1 text-xs font-semibold text-[#cfe3ff]">
+                      {name}
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+          </div>
+        </div>
+        <ul class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {
             connections.map((item, i) => (
               <li class:list={[glass, 'h-full']}>
@@ -379,11 +417,11 @@ const iconTile =
       <div class="xl-container relative px-4">
         <div class:list={[glass, 'mx-auto max-w-4xl px-6 py-10 text-center sm:px-10 sm:py-12']}>
           <h2 class="font-heading text-2xl font-semibold tracking-tight text-white sm:text-3xl lg:text-4xl">
-            Put AI Agent Seats to Work for Your Team
+            Hire Autonomous AI Agents for Your Team
           </h2>
           <p class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-[#c5d0e0]">
-            Start the 14-Day Free Trial with 150,000 Credits and no credit card required, or book a call to talk about
-            early access to ATW Workforce.
+            Start the 14-Day Free Trial with 150,000 Credits and no credit card required, or book a call to see how ATW
+            Workforce can run real work for your team.
           </p>
           <div class="mt-8 flex flex-wrap justify-center gap-3">
             <a href={livePath('/trial/')} class={primaryBtn}>Start 14-Day Free Trial</a>
