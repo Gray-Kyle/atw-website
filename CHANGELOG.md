@@ -1,5 +1,12 @@
 # Changelog
 
+## 27.2.020 - 2026-12-19
+
+- Home: rebuild the page below the hero. Two flagship spotlights, ATW Networks & Security and ATW Workforce, each a two-column dark-glass band with artwork, highlights, and CTAs to its own page and `/book/`.
+- Home: "More ATW Software" cards get inline SVG icons, and "What's Included" becomes three compact grouped columns.
+- Home: replace the long inline pricing table, the Consolidation showcase, the Why ATW band, and the Credits band with a compact Pricing & Credits Overview (14-Day Free Trial, software plans starting at $299/mo, Networks & Security scoped per site). The stale "A detailed Credit rate sheet is coming" lines no longer appear on Home.
+- Home: the hero is unchanged.
+
 ## 27.2.019 - 2026-12-19
 
 - Home: remove the dedicated ATW Orbit band ("Each App Is a Planet in Your Orbit"). ATW Orbit stays in the "More ATW Software" section, the nav and footer links to `/orbit/`, and the `/orbit/` page itself.

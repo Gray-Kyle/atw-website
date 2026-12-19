@@ -1,127 +1,420 @@
 ---
-import { Picture } from 'astro:assets';
-import {
-  ERP_APP_SHOWCASE_ENTRIES,
-  ERP_CREDITS_SYSTEM_UPDATE,
-  ERP_PRIMARY_CTA_LABEL,
-  ERP_PRODUCT_WELCOME,
-  ERP_TRIAL_LABEL,
-} from '../../../data/erpOfferHome';
 import HomeHero from '../../marketing/HomeHero.astro';
-import ExpandWithAtwSection from '../../marketing/ExpandWithAtwSection.astro';
-import { WHY_US } from '../../../data/whyUs';
+import { B_WHATS_INCLUDED } from '../../../data/designPreviewB';
+import { SITE_EXPAND_PLATFORM } from '../../../lib/sitePrimaryNav';
 import { livePath } from '../../../lib/site';
-import dashboardImg from '../../../assets/images/marketing/atw-one-dashboard-clean.png';
-import crmImg from '../../../assets/images/marketing/erp-product-crm.png';
-import financeImg from '../../../assets/images/marketing/erp-product-finance.png';
-import ErpPricing from '../../marketing/ErpPricing.astro';
-import WorkforceSection from './WorkforceSection.astro';
-import WhatsIncludedSection from './WhatsIncludedSection.astro';
+import { ERP_TRIAL_LABEL } from '../../../data/erpOfferHome';
+import { WHY_US } from '../../../data/whyUs';
 
-const showcaseImages = {
-  dashboard: { src: dashboardImg, alt: 'ATW One dashboard home screen with apps launcher and organization overview' },
-  crm: { src: crmImg, alt: 'ATW One CRM lead list with company, contact, and pipeline fields' },
-  finance: { src: financeImg, alt: 'ATW One finance workspace with invoices, AR metrics, and customer counts' },
-} as const;
+const networksHighlights = [
+  {
+    title: 'Wi-Fi 7 & Switching',
+    detail: 'Business Wi-Fi, switching, and structured cabling designed and installed for each location.',
+    icon: 'wifi',
+  },
+  {
+    title: 'Security Cameras & Door Access',
+    detail: 'Cameras and access control planned, installed, and documented with your network.',
+    icon: 'camera',
+  },
+  {
+    title: 'Managed Microsoft & Apple IT',
+    detail: 'Microsoft 365, Windows, Mac, iPhone, and iPad administration, updates, and support.',
+    icon: 'devices',
+  },
+  {
+    title: 'Continuous Monitoring',
+    detail: 'Optional ongoing monitoring with alerts after handoff, scoped to what you want watched.',
+    icon: 'pulse',
+  },
+] as const;
+
+const workforceHighlights = [
+  {
+    title: 'Named AI Agent Seats',
+    detail: 'Each seat gets a goal, limits, and guardrails, so agents work inside boundaries you set.',
+    icon: 'agent',
+  },
+  {
+    title: 'Human Approval Controls',
+    detail: 'Choose draft and review, approve once, or run within caps, with a person in the loop.',
+    icon: 'check',
+  },
+  {
+    title: 'Shared Credits',
+    detail: 'Workforce runs draw from the same organization Credits pool as your other ATW software.',
+    icon: 'credits',
+  },
+  {
+    title: 'Coming Online',
+    detail: 'Named agent seats and approval modes are in build. Talk with us about early access.',
+    icon: 'clock',
+  },
+] as const;
+
+const softwareCopy: Record<string, string> = {
+  one: 'ERP and CRM for customers, sales, finance, and operations on shared Credits.',
+  orbit: 'Mail, Calendar, and Meetings in one orbit, with Messaging, Docs, Spreadsheets, and Presentations coming soon.',
+  hub: 'One inbox tied to Orbit, Google Workspace, Microsoft Teams, and Outlook. Included with every plan.',
+  ai: 'Platform AI across One, Orbit, and Workforce on your Credits pool.',
+};
+
+const includedGroups = [
+  { id: 'one', label: 'ATW One Modules' },
+  { id: 'platform', label: 'Platform Systems' },
+  { id: 'billing', label: 'Billing' },
+] as const;
+
+const includedTitle: Record<string, string> = {
+  credits: 'Credits Billing',
+};
+
+const includedSummary: Record<string, string> = {
+  credits: 'One unified Credits pool is shared across apps, mail inboxes, storage, automations, AI, and Workforce.',
+};
+
+const iconPaths: Record<string, string> = {
+  wifi: 'M2 8.5a15 15 0 0 1 20 0M5 12a10.5 10.5 0 0 1 14 0M8.5 15.5a6 6 0 0 1 7 0M12 19h.01',
+  camera: 'M3 7h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H3zM16 10l5-3v10l-5-3',
+  devices: 'M3 5h13v10H3zM6 19h7M9.5 15v4M18 9h3v11h-3z',
+  pulse: 'M3 12h4l2.5-6 4 12 2.5-6h5',
+  agent: 'M12 3v3M7 8h10a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zM9 13h.01M15 13h.01M9.5 16h5',
+  check: 'M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6zM9 12l2 2 4-4',
+  credits: 'M12 3c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3zM4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6',
+  clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',
+  one: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
+  orbit: 'M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0M4 12c0-3 3.6-5.5 8-5.5s8 2.5 8 5.5-3.6 5.5-8 5.5S4 15 4 12zM18.5 7.5h.01',
+  hub: 'M4 5h16v11H8l-4 4zM8 9h8M8 12h5',
+  ai: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z',
+  trial: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z',
+  plan: 'M4 6h16v12H4zM4 10h16M8 14h4',
+  site: 'M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10zM12 11m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0',
+};
+
+const primaryBtn =
+  'inline-flex items-center justify-center rounded-md bg-[#5b9bff] px-5 py-3 text-sm font-semibold text-[#06101c] transition hover:brightness-110';
+const secondaryBtn =
+  'inline-flex items-center justify-center rounded-md border border-white/25 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/5';
+const eyebrow = 'text-xs font-semibold uppercase tracking-[0.24em] text-[#7ee0ff]';
+const glass =
+  'rounded-2xl border border-white/12 bg-[#0d1a2e]/70 shadow-[0_0_50px_rgba(91,155,255,0.10)] backdrop-blur-sm';
 ---
 
 <HomeHero theme="dark" />
-<ExpandWithAtwSection theme="dark" />
 
-<section class="border-b border-white/10 bg-[#0d1a2e]/70 py-20 sm:py-24" data-preview-animate>
+<!-- Flagship 1: ATW Networks & Security -->
+<section id="networks-security" class="border-b border-white/10 py-14 sm:py-16 lg:py-20" data-preview-animate>
   <div class="xl-container px-4">
-    <div class="grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+    <div class:list={[glass, 'grid items-center gap-8 p-5 sm:p-8 lg:grid-cols-2 lg:gap-12 lg:p-10']}>
       <div>
-        <p class="text-xs font-semibold uppercase tracking-[0.24em] text-[#7ee0ff]">Consolidation</p>
-        <h2 class="mt-4 font-heading text-3xl font-semibold tracking-tight text-white sm:text-4xl">Stop Chasing Updates Across Disconnected Tools</h2>
+        <div class="flex flex-wrap items-center gap-3">
+          <img
+            src="/images/logo/atw-networks-security-wordmark-v2.png"
+            alt="ATW Networks & Security logo"
+            width="2051"
+            height="804"
+            class="h-12 w-auto object-contain sm:h-14"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <p class:list={[eyebrow, 'mt-6']}>Flagship Product</p>
+        <h2 class="mt-3 font-heading text-2xl font-semibold tracking-tight text-white sm:text-3xl lg:text-4xl">
+          Business Networks and Security, Built for Your Sites
+        </h2>
+        <p class="mt-4 max-w-xl text-base leading-relaxed text-[#c5d0e0]">
+          ATW Networks & Security designs, installs, and manages the network, cameras, door access, and IT your
+          locations depend on. It is sold on its own and scoped per site.
+        </p>
+        <ul class="mt-6 grid gap-3 sm:grid-cols-2">
+          {
+            networksHighlights.map((item) => (
+              <li class="rounded-xl border border-white/10 bg-[#0a1526]/80 p-4">
+                <div class="flex items-center gap-2.5">
+                  <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#5b9bff]/30 bg-[#5b9bff]/10 text-[#7ee0ff]">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d={iconPaths[item.icon]} />
+                    </svg>
+                  </span>
+                  <h3 class="font-heading text-sm font-semibold text-white">{item.title}</h3>
+                </div>
+                <p class="mt-2.5 text-sm leading-relaxed text-[#a8b6c9]">{item.detail}</p>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href="/networks/" class={primaryBtn}>Explore Networks & Security</a>
+          <a href={livePath('/book')} class={secondaryBtn}>Book a Call</a>
+        </div>
       </div>
-      <p class="text-base leading-relaxed text-[#c5d0e0] sm:text-lg">{ERP_PRODUCT_WELCOME.paragraph}</p>
+      <div class="relative overflow-hidden rounded-xl border border-white/12 bg-[#040b16]">
+        <picture>
+          <source srcset="/images/networks/hero-networks-security.webp" type="image/webp" />
+          <img
+            src="/images/networks/hero-networks-security.png"
+            alt="Business network rack, Wi-Fi access point, and security camera connected in a modern workspace"
+            width="1280"
+            height="720"
+            class="aspect-video h-auto w-full object-cover"
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
+      </div>
     </div>
-    <div class="mt-14 grid gap-8 border-t border-white/10 pt-10 md:grid-cols-3 md:gap-10">
+  </div>
+</section>
+
+<!-- Flagship 2: ATW Workforce -->
+<section id="workforce" class="scroll-mt-28 border-b border-white/10 bg-[#0a1220]/40 py-14 sm:py-16 lg:py-20" data-preview-animate>
+  <div class="xl-container px-4">
+    <div class:list={[glass, 'grid items-center gap-8 p-5 sm:p-8 lg:grid-cols-2 lg:gap-12 lg:p-10']}>
+      <div class="relative order-2 overflow-hidden rounded-xl border border-white/12 bg-[#040b16] lg:order-1">
+        <picture>
+          <source srcset="/images/workforce/workforce-flagship.webp" type="image/webp" />
+          <img
+            src="/images/workforce/workforce-flagship.png"
+            alt="Connected AI workflow nodes across a dark operations canvas"
+            width="1280"
+            height="720"
+            class="aspect-video h-auto w-full object-cover"
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
+      </div>
+      <div class="order-1 lg:order-2">
+        <div class="flex flex-wrap items-center gap-3">
+          <img
+            src="/images/logo/atw-workforce-wordmark-v3.png"
+            alt="ATW Workforce logo"
+            width="1493"
+            height="804"
+            class="h-12 w-auto object-contain sm:h-14"
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="rounded border border-[#5b9bff]/35 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7ee0ff]">
+            Coming Online
+          </span>
+        </div>
+        <p class:list={[eyebrow, 'mt-6']}>Flagship Product</p>
+        <h2 class="mt-3 font-heading text-2xl font-semibold tracking-tight text-white sm:text-3xl lg:text-4xl">
+          AI Agents That Run Real Work for Your Team
+        </h2>
+        <p class="mt-4 max-w-xl text-base leading-relaxed text-[#c5d0e0]">
+          ATW Workforce gives your team named AI agent seats that handle follow-up, operations tasks, and daily
+          workflows with clear goals, limits, and human oversight.
+        </p>
+        <ul class="mt-6 grid gap-3 sm:grid-cols-2">
+          {
+            workforceHighlights.map((item) => (
+              <li class="rounded-xl border border-white/10 bg-[#0a1526]/80 p-4">
+                <div class="flex items-center gap-2.5">
+                  <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#5b9bff]/30 bg-[#5b9bff]/10 text-[#7ee0ff]">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d={iconPaths[item.icon]} />
+                    </svg>
+                  </span>
+                  <h3 class="font-heading text-sm font-semibold text-white">{item.title}</h3>
+                </div>
+                <p class="mt-2.5 text-sm leading-relaxed text-[#a8b6c9]">{item.detail}</p>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href="/workforce/" class={primaryBtn}>Explore ATW Workforce</a>
+          <a href={livePath('/book')} class={secondaryBtn}>Book a Call</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Supporting software: More ATW Software -->
+<section id="expand-with-atw" class="border-b border-white/10 py-14 sm:py-16" data-preview-animate>
+  <div class="xl-container px-4">
+    <div class="max-w-2xl">
+      <p class={eyebrow}>Software</p>
+      <h2 class="mt-3 font-heading text-2xl font-semibold tracking-tight text-white sm:text-3xl">More ATW Software</h2>
+      <p class="mt-3 text-sm leading-relaxed text-[#c5d0e0] sm:text-base">
+        ATW One, Orbit, Hub, and AI are supporting software products you can add when your team needs them.
+      </p>
+    </div>
+    <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {
-        ERP_APP_SHOWCASE_ENTRIES.map((entry) => {
-          const image = showcaseImages[entry.slug as keyof typeof showcaseImages];
-          return (
-            <a href={livePath(`/erp/apps/${entry.slug}`)} class="group block">
-              <div class="overflow-hidden rounded-xl border border-white/12 bg-[#0a1526]">
-                <Picture
-                  src={image.src}
-                  alt={image.alt}
-                  formats={['avif', 'webp']}
-                  widths={[480, 720]}
-                  sizes="(max-width: 768px) 92vw, 30vw"
-                  width={1024}
-                  height={523}
-                  class="h-auto w-full max-w-full opacity-95 transition duration-500 group-hover:opacity-100"
-                  loading="lazy"
-                  decoding="async"
-                />
+        SITE_EXPAND_PLATFORM.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class="group flex h-full flex-col rounded-xl border border-white/10 bg-[#0d1a2e]/60 p-5 transition hover:border-[#5b9bff]/40 hover:bg-[#122036]/70"
+            >
+              <div class="flex items-center gap-3">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#5b9bff]/30 bg-[#5b9bff]/10 text-[#7ee0ff]">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d={iconPaths[item.id] ?? iconPaths.one} />
+                  </svg>
+                </span>
+                {item.wordmark?.webp ? (
+                  <picture>
+                    <source srcset={item.wordmark.webp} type="image/webp" />
+                    <img
+                      src={item.wordmark.png}
+                      alt={item.wordmark.alt}
+                      width={item.wordmark.width}
+                      height={item.wordmark.height}
+                      class="h-6 w-auto max-w-[8.5rem] object-contain object-left"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </picture>
+                ) : (
+                  <span class="text-sm font-semibold text-white">{item.title}</span>
+                )}
               </div>
-              <h3 class="mt-4 font-heading text-xl font-semibold text-white">{entry.cardTitle}</h3>
-              <p class="mt-2 text-sm leading-relaxed text-[#a8b6c9]">{entry.cardCaption}</p>
+              <span class="sr-only">{item.title}</span>
+              <p class="mt-4 text-sm leading-relaxed text-[#a8b6c9]">{softwareCopy[item.id] ?? item.summary}</p>
+              <span class="mt-auto pt-4 text-xs font-semibold uppercase tracking-[0.12em] text-[#7ee0ff] group-hover:underline">
+                Explore
+              </span>
             </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<!-- What's Included -->
+<section id="whats-included" class="scroll-mt-28 border-b border-white/10 bg-[#0a1220]/40 py-14 sm:py-16" data-preview-animate>
+  <div class="xl-container px-4">
+    <div class="max-w-2xl">
+      <p class={eyebrow}>What's Included</p>
+      <h2 class="mt-3 font-heading text-2xl font-semibold tracking-tight text-white sm:text-3xl">What's Included with ATW</h2>
+      <p class="mt-3 text-sm leading-relaxed text-[#c5d0e0] sm:text-base">
+        ATW One modules, platform systems, and a shared Credits pool under one organization, with unlimited named seats.
+      </p>
+    </div>
+    <div class="mt-8 grid gap-4 lg:grid-cols-3">
+      {
+        includedGroups.map((group) => {
+          const items = B_WHATS_INCLUDED.filter((item) => item.group === group.id);
+          return (
+            <div class="rounded-xl border border-white/10 bg-[#0d1a2e]/60 p-5">
+              <h3 class="text-xs font-semibold uppercase tracking-[0.2em] text-[#a8b6c9]">{group.label}</h3>
+              <ul class="mt-3 divide-y divide-white/8">
+                {items.map((item) => (
+                  <li>
+                    <a href={item.href} class="group flex flex-col py-3">
+                      <span class="flex flex-wrap items-center gap-2">
+                        <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#5b9bff]" aria-hidden="true" />
+                        <span class="font-heading text-sm font-semibold text-white group-hover:text-[#7ee0ff]">{includedTitle[item.id] ?? item.title}</span>
+                        {item.status === 'coming-online' ? (
+                          <span class="rounded border border-[#5b9bff]/35 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7ee0ff]">
+                            Coming Online
+                          </span>
+                        ) : null}
+                        {item.notInTrial ? (
+                          <span class="rounded border border-white/15 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#a8b6c9]">
+                            Not in Trial
+                          </span>
+                        ) : null}
+                      </span>
+                      <span class="mt-1 pl-3.5 text-sm leading-relaxed text-[#a8b6c9]">
+                        {includedSummary[item.id] ?? item.summary}
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           );
         })
       }
     </div>
+    <p class="mt-6 text-sm leading-relaxed text-[#a8b6c9]">
+      The 14-Day Free Trial includes ATW One, Workforce, Directory, and ATW AI. Hosted mail and Sandbox are not part of the trial.
+    </p>
   </div>
 </section>
 
-<WhatsIncludedSection />
-
-<WorkforceSection />
-
-<section class="py-20 sm:py-24" data-preview-animate>
+<!-- Pricing & Credits Overview -->
+<section id="pricing-overview" class="border-b border-white/10 py-14 sm:py-16" data-preview-animate>
   <div class="xl-container px-4">
-    <div class="grid gap-12 lg:grid-cols-12 lg:gap-16">
-      <div class="lg:col-span-5">
-        <p class="text-xs font-semibold uppercase tracking-[0.24em] text-[#7ee0ff]">{WHY_US.eyebrow}</p>
-        <h2 class="mt-4 font-heading text-3xl font-semibold leading-tight tracking-tight text-white sm:text-4xl md:text-5xl">{WHY_US.title}</h2>
-        <p class="mt-6 text-base leading-relaxed text-[#c5d0e0]">{WHY_US.paragraph}</p>
-        <a href={livePath('/why-us')} class="mt-8 inline-flex text-sm font-semibold text-[#7ee0ff] hover:underline">{WHY_US.learnMoreLabel}</a>
+    <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      <div class="max-w-2xl">
+        <p class={eyebrow}>Pricing</p>
+        <h2 class="mt-3 font-heading text-2xl font-semibold tracking-tight text-white sm:text-3xl">Pricing & Credits Overview</h2>
+        <p class="mt-3 text-sm leading-relaxed text-[#c5d0e0] sm:text-base">
+          Start with a free trial, choose a software plan with unlimited named seats, or scope Networks & Security per site.
+        </p>
       </div>
-      <div class="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:col-span-7">
-        {
-          WHY_US.pillars.map((pillar) => (
-            <div class="border-t border-white/15 pt-5">
-              <h3 class="font-heading text-lg font-semibold text-white">{pillar.title}</h3>
-              <p class="mt-3 text-sm leading-relaxed text-[#a8b6c9]">{pillar.description}</p>
-            </div>
-          ))
-        }
+      <div class="flex flex-wrap gap-3">
+        <a href="/pricing/" class={primaryBtn}>See Pricing</a>
+        <a href={livePath('/book')} class={secondaryBtn}>Book a Call</a>
+      </div>
+    </div>
+    <div class="mt-8 grid gap-4 md:grid-cols-3">
+      <div class="flex flex-col rounded-xl border border-[#5b9bff]/35 bg-[#5b9bff]/10 p-6">
+        <div class="flex items-center gap-3">
+          <span class="flex h-9 w-9 items-center justify-center rounded-lg border border-[#5b9bff]/30 bg-[#5b9bff]/10 text-[#7ee0ff]">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={iconPaths.trial} /></svg>
+          </span>
+          <h3 class="font-heading text-base font-semibold text-white">14-Day Free Trial</h3>
+        </div>
+        <p class="mt-4 font-heading text-3xl font-semibold text-white">$0</p>
+        <ul class="mt-3 space-y-2 text-sm leading-relaxed text-[#c5d0e0]">
+          <li>150,000 Credits included</li>
+          <li>No credit card required</li>
+          <li>Includes ATW One, Workforce, Directory, and ATW AI</li>
+          <li class="text-[#a8b6c9]">Excludes hosted mail and Sandbox</li>
+        </ul>
+      </div>
+      <div class="flex flex-col rounded-xl border border-white/10 bg-[#0d1a2e]/60 p-6">
+        <div class="flex items-center gap-3">
+          <span class="flex h-9 w-9 items-center justify-center rounded-lg border border-[#5b9bff]/30 bg-[#5b9bff]/10 text-[#7ee0ff]">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={iconPaths.plan} /></svg>
+          </span>
+          <h3 class="font-heading text-base font-semibold text-white">Software Plans</h3>
+        </div>
+        <p class="mt-4 font-heading text-3xl font-semibold text-white">
+          <span class="text-base font-normal text-[#a8b6c9]">Starting at </span>$299<span class="text-base font-normal text-[#a8b6c9]">/mo</span>
+        </p>
+        <ul class="mt-3 space-y-2 text-sm leading-relaxed text-[#c5d0e0]">
+          <li>Unlimited named seats</li>
+          <li>ATW Hub included</li>
+          <li>Monthly Credits included with each plan</li>
+        </ul>
+      </div>
+      <div class="flex flex-col rounded-xl border border-white/10 bg-[#0d1a2e]/60 p-6">
+        <div class="flex items-center gap-3">
+          <span class="flex h-9 w-9 items-center justify-center rounded-lg border border-[#5b9bff]/30 bg-[#5b9bff]/10 text-[#7ee0ff]">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={iconPaths.site} /></svg>
+          </span>
+          <h3 class="font-heading text-base font-semibold text-white">ATW Networks & Security</h3>
+        </div>
+        <p class="mt-4 font-heading text-3xl font-semibold text-white">Scoped per Site</p>
+        <ul class="mt-3 space-y-2 text-sm leading-relaxed text-[#c5d0e0]">
+          <li>Priced for each location after a site assessment</li>
+          <li>Sold separately from ATW software plans</li>
+        </ul>
+        <a href="/networks/" class="mt-auto pt-4 text-xs font-semibold uppercase tracking-[0.12em] text-[#7ee0ff] hover:underline">
+          Explore Networks & Security
+        </a>
       </div>
     </div>
   </div>
 </section>
 
-<section class="border-y border-white/10 py-20" data-preview-animate>
-  <div class="xl-container px-4">
-    <p class="text-xs font-semibold uppercase tracking-[0.24em] text-[#7ee0ff]">{ERP_CREDITS_SYSTEM_UPDATE.eyebrow}</p>
-    <h2 class="mt-4 max-w-3xl font-heading text-3xl font-semibold text-white sm:text-4xl">{ERP_CREDITS_SYSTEM_UPDATE.title}</h2>
-    <p class="mt-5 max-w-3xl text-[#c5d0e0]">{ERP_CREDITS_SYSTEM_UPDATE.paragraph}</p>
-    <div class="mt-8 grid gap-3 md:grid-cols-2">
-      {
-        ERP_CREDITS_SYSTEM_UPDATE.bullets.map((b) => (
-          <div class="rounded-xl border border-[#5b9bff]/30 bg-[#5b9bff]/10 px-5 py-4 text-sm text-[#c5d0e0]">{b}</div>
-        ))
-      }
-    </div>
-  </div>
-</section>
-
-<section class="pb-6" data-preview-animate>
-  <div class="preview-b-pricing">
-    <ErpPricing />
-  </div>
-</section>
-
-<section class="px-4 pb-20 sm:pb-24">
-  <div class="xl-container border border-white/12 bg-[#0d1a2e]/80 px-8 py-14 text-center sm:px-12 sm:py-16">
-    <h2 class="font-heading text-3xl font-semibold tracking-tight text-white sm:text-4xl">Build with the Team Behind the Platform</h2>
+<section class="px-4 py-14 sm:py-16">
+  <div class="xl-container border border-white/12 bg-[#0d1a2e]/80 px-6 py-12 text-center sm:px-12 sm:py-14">
+    <h2 class="font-heading text-2xl font-semibold tracking-tight text-white sm:text-3xl">Build with the Team Behind the Platform</h2>
     <p class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-[#c5d0e0]">{WHY_US.closing}</p>
     <div class="mt-8 flex flex-wrap justify-center gap-3">
-      <a href={livePath('/book')} class="rounded-md bg-[#5b9bff] px-7 py-3.5 text-sm font-semibold text-[#06101c]">{ERP_PRIMARY_CTA_LABEL}</a>
-      <a href={livePath('/trial')} class="rounded-md border border-white/25 px-7 py-3.5 text-sm font-semibold text-white">Start {ERP_TRIAL_LABEL}</a>
+      <a href={livePath('/book')} class={primaryBtn}>Book a Call</a>
+      <a href={livePath('/trial')} class={secondaryBtn}>Start {ERP_TRIAL_LABEL}</a>
     </div>
   </div>
 </section>
