@@ -20,8 +20,8 @@ const faqs = [
     a: 'You set each action to Off, Approval, or On, and set a daily Credits budget on scheduled Jobs so a run auto-pauses if it reaches the cap. Anything set to Approval, including outbound email drafts by default, waits in the Requests inbox for a person to approve or deny before it goes out.',
   },
   {
-    q: 'How Does Workforce Connect to the Rest of ATW?',
-    a: 'Workforce sits beside ATW One, Directory, and ATW AI on shared identity and the same organization Credits pool. Agents use built-in tools like ATW One, Web Search, Web Fetch, Knowledge, Memory, and Requests, and can connect to remote MCP servers, custom REST APIs, HMAC-signed webhooks, Zoho CRM, HubSpot, Salesforce, PostgreSQL, and MySQL. ATW Hub is included with every plan and connects ATW Orbit, Google Workspace, Microsoft Teams, and Outlook.',
+    q: 'Does Workforce Work With Systems Other Than ATW?',
+    a: 'Yes. ATW Workforce works on its own with the systems your business already runs on, connecting to the CRMs, ERPs, databases, and APIs you use through built-in connectors, remote MCP servers, custom REST APIs, and HMAC-signed webhooks. If you also use ATW software, Workforce connects natively with ATW One, Directory, and ATW AI on shared identity and the same organization Credits pool. Agents use built-in tools like Web Search, Web Fetch, Knowledge, Memory, and Requests. ATW Hub is included with every plan and connects ATW Orbit, Google Workspace, Microsoft Teams, and Outlook.',
   },
   {
     q: 'Is Workforce Included in the Free Trial?',
@@ -83,7 +83,7 @@ const connections = [
   {
     title: 'ATW One',
     href: '/one/',
-    detail: 'AI agents work with your CRM leads, records, and operations in ATW One.',
+    detail: 'When you use ATW One, AI agents work with your CRM leads, records, and operations there.',
   },
   {
     title: 'Directory',
@@ -472,12 +472,13 @@ const iconTile =
     <section class="border-b border-white/10 py-14 sm:py-16 lg:py-20" data-preview-animate>
       <div class="xl-container px-4">
         <div class="mx-auto max-w-3xl text-center">
-          <p class={eyebrow}>Connected ATW Software</p>
+          <p class={eyebrow}>Connections</p>
           <h2 class="mt-3 font-heading text-2xl font-semibold tracking-tight text-white sm:text-3xl lg:text-4xl">
-            How Workforce Connects to ATW
+            How Workforce Connects
           </h2>
           <p class="mt-4 text-base leading-relaxed text-[#c5d0e0]">
-            Workforce sits beside ATW One, Directory, and ATW AI on shared identity and one organization Credits pool.
+            ATW Workforce works on its own with the CRMs, ERPs, databases, and APIs your business already runs on, and it
+            also connects natively with ATW One and ATW software when you use them.
           </p>
         </div>
         <div class:list={[glass, 'mt-10 p-5 sm:p-8']} data-workforce-tools>
@@ -485,8 +486,8 @@ const iconTile =
             <div>
               <h3 class="font-heading text-lg font-semibold text-white">Built-In Tools</h3>
               <p class="mt-2 text-sm leading-relaxed text-[#a8b6c9]">
-                Every agent can work with ATW One CRM leads, records, and operations, live Web Search and Web Fetch,
-                Knowledge bases, Memory, and Requests for human approvals and escalations. Agent email drafts go to
+                Every agent can use live Web Search and Web Fetch, Knowledge bases, Memory, and Requests for human
+                approvals and escalations, plus ATW One CRM leads, records, and operations when your team uses ATW One. Agent email drafts go to
                 Requests for a person to approve before they are sent.
               </p>
             </div>
