@@ -110,8 +110,8 @@ export const PRODUCT_MARKS = {
     id: 'networks',
     icon: '/images/logo/atw-networks-security-icon.svg',
     wordmark: {
-      webp: '/images/logo/atw-networks-security-wordmark.webp',
-      png: '/images/logo/atw-networks-security-wordmark.png',
+      webp: '/images/logo/atw-networks-security-wordmark-v2.webp',
+      png: '/images/logo/atw-networks-security-wordmark-v2.png',
       alt: 'ATW Networks & Security logo',
       width: 2051,
       height: 804,
@@ -122,11 +122,11 @@ export const PRODUCT_MARKS = {
     icon: ATW_DOTS_ICON,
     wordmark: {
       // -v2: transparent canvas; plain filenames were edge-cached immutable
-      webp: '/images/logo/atw-workforce-wordmark-v2.webp',
-      png: '/images/logo/atw-workforce-wordmark-v2.png',
+      webp: '/images/logo/atw-workforce-wordmark-v3.webp',
+      png: '/images/logo/atw-workforce-wordmark-v3.png',
       alt: 'ATW Workforce logo',
-      width: 1918,
-      height: 402,
+      width: 1493,
+      height: 804,
     },
   },
   ai: {
