@@ -1,5 +1,11 @@
 # Changelog
 
+## 27.2.015 - 2026-12-19
+
+- Logos: fix the white W in ATW on the ATW Networks & Security wordmark (right arm was clipped with a notch) and on the ATW Workforce wordmark (top-right arm overlapped by the blue W of WORKFORCE). The blue WORKFORCE is shifted right for clean spacing, and the Workforce wordmark width is updated to 1918.
+- Add the official ATW Workforce icon (Concept 3, AI Spark Orbit) as `atw-workforce-icon.svg` and `.png`, and pair it to the left of the Workforce wordmark on home hero Slide 2.
+- Home: Slide 1 hero headline is now "Business Network, 24/7 Security, and Managed IT Built for Your Business".
+
 ## 27.2.014 - 2026-12-19
 
 - Home: split hero with product tabs on the left and a synced visual slider on the right for ATW Networks & Security and ATW Workforce. Replaces the flat dual-card flagship row.

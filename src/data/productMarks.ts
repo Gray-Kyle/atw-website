@@ -125,7 +125,7 @@ export const PRODUCT_MARKS = {
       webp: '/images/logo/atw-workforce-wordmark-v2.webp',
       png: '/images/logo/atw-workforce-wordmark-v2.png',
       alt: 'ATW Workforce logo',
-      width: 1838,
+      width: 1918,
       height: 402,
     },
   },
