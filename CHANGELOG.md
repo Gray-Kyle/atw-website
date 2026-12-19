@@ -1,5 +1,11 @@
 # Changelog
 
+## 27.2.014 - 2026-12-19
+
+- Home: split hero with product tabs on the left and a synced visual slider on the right for ATW Networks & Security and ATW Workforce. Replaces the flat dual-card flagship row.
+- Add Concept 2 ATW Networks & Security wordmark and icon assets; register `networks` in product marks and show the wordmark on `/networks/` and home slide 1.
+- `/networks/`: Title Case hero headline (Managed IT, Networks, and Physical Security).
+
 ## 27.2.013 - 2026-12-19
 
 - Home: Title Case for headings, subheadings, and section titles on the default (Option B) home page.

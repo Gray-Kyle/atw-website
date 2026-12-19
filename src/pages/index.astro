@@ -1,7 +1,6 @@
 ---
 import MarketingLayout from '../layouts/MarketingLayout.astro';
 import HomeHero from '../components/marketing/HomeHero.astro';
-import TwoProductFlagship from '../components/marketing/TwoProductFlagship.astro';
 import ExpandWithAtwSection from '../components/marketing/ExpandWithAtwSection.astro';
 import OfferLanes from '../components/marketing/OfferLanes.astro';
 import HomeSections from '../components/marketing/HomeSections.astro';
@@ -25,7 +24,6 @@ import { designVariant } from '../lib/designVariant';
     ) : (
       <>
         <HomeHero />
-        <TwoProductFlagship theme="light" showSectionIntro={false} compact />
         <ExpandWithAtwSection theme="light" />
         <OfferLanes />
         <HomeSections />
