@@ -1,47 +1,54 @@
 ---
-import { livePath } from '../../lib/site';
+type Props = {
+  theme?: 'dark' | 'light';
+};
+
+const { theme = 'light' } = Astro.props;
+const isDark = theme === 'dark';
+
+const eyebrowClass = isDark
+  ? 'text-xs font-semibold uppercase tracking-[0.28em] text-[#7ee0ff]'
+  : 'text-xs font-semibold uppercase tracking-[0.24em] text-brand-blue';
+const titleClass = isDark
+  ? 'mt-3 font-heading text-[2rem] font-semibold leading-[1.08] tracking-tight text-white sm:mt-4 sm:text-4xl md:text-[2.35rem]'
+  : 'mt-3 font-heading text-[2rem] font-semibold tracking-tight text-brand-ink sm:text-4xl md:text-[2.35rem] md:leading-[1.08]';
+const bodyClass = isDark
+  ? 'mt-4 max-w-2xl text-base leading-relaxed text-[#c5d0e0] sm:mt-5 sm:text-lg'
+  : 'mt-4 text-base leading-relaxed text-dark-text sm:text-lg lg:max-w-2xl';
 ---
 
-<section id="home" class="relative overflow-hidden pt-4 pb-8 md:pb-10">
-  <div
-    class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_100%_70%_at_50%_-10%,rgba(20,150,227,0.16),transparent_55%)]"
-    aria-hidden="true"
-  >
-  </div>
+<section
+  id="home"
+  class:list={[
+    'relative overflow-hidden',
+    isDark ? 'pb-2 pt-4 sm:pb-3 lg:pb-4' : 'pt-4 pb-2 md:pb-3',
+  ]}
+>
+  {
+    isDark ? (
+      <>
+        <div
+          class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_0%,rgba(91,155,255,0.2),transparent_50%),radial-gradient(ellipse_at_80%_5%,rgba(126,224,255,0.1),transparent_45%)]"
+          aria-hidden="true"
+        />
+        <div
+          class="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(126,224,255,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(126,224,255,0.04)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:linear-gradient(to_bottom,black_0%,transparent_72%)]"
+          aria-hidden="true"
+        />
+      </>
+    ) : (
+      <div
+        class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_100%_70%_at_50%_-10%,rgba(20,150,227,0.16),transparent_55%)]"
+        aria-hidden="true"
+      />
+    )
+  }
 
-  <div class="relative px-4 xl-container">
+  <div class:list={['relative px-4 xl-container', isDark ? 'preview-reveal relative z-10' : '']}>
     <div class="mx-auto max-w-3xl text-center lg:mx-0 lg:text-left">
-      <p class="text-xs font-semibold uppercase tracking-[0.24em] text-brand-blue">ATW.Net</p>
-      <h1
-        class="mt-3 font-heading text-[2rem] font-semibold tracking-tight text-brand-ink sm:text-4xl md:text-5xl md:leading-[1.08]"
-      >
-        Your site, your security, and your AI workforce on one platform.
-      </h1>
-      <p class="mt-4 text-left text-base leading-relaxed text-dark-text sm:text-lg lg:max-w-2xl">
-        Start with ATW Networks &amp; Security for on-site IT, networks, and physical security, and ATW Workforce for
-        named agent seats beside your team. Grow into One, Orbit, Hub, and AI on the same organization and Credits
-        pool.
-      </p>
-      <div class="mt-6 flex flex-wrap justify-center gap-3 lg:justify-start">
-        <a
-          href={livePath('/book')}
-          class="inline-flex items-center justify-center rounded-lg bg-brand-navy px-5 py-3 text-sm font-semibold text-white hover:bg-brand-navy/90"
-        >
-          Book a Call
-        </a>
-        <a
-          href="/networks/"
-          class="inline-flex items-center justify-center rounded-lg border-2 border-brand-navy px-5 py-3 text-sm font-semibold text-brand-ink hover:bg-brand-navy/10"
-        >
-          Explore Networks &amp; Security
-        </a>
-        <a
-          href="/workforce/"
-          class="inline-flex items-center justify-center rounded-lg border-2 border-brand-navy px-5 py-3 text-sm font-semibold text-brand-ink hover:bg-brand-navy/10"
-        >
-          Explore ATW Workforce
-        </a>
-      </div>
+      <p class={eyebrowClass}>ATW.Net</p>
+      <h1 class={titleClass}>Two Distinct Products, Built to Stand on Their Own</h1>
+      <p class:list={[bodyClass, !isDark && 'text-left']}>Buy either one on its own, no bundle required.</p>
     </div>
   </div>
 </section>
