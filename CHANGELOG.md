@@ -1,5 +1,9 @@
 # Changelog
 
+## 27.2.019 - 2026-12-19
+
+- Home: remove the dedicated ATW Orbit band ("Each App Is a Planet in Your Orbit"). ATW Orbit stays in the "More ATW Software" section, the nav and footer links to `/orbit/`, and the `/orbit/` page itself.
+
 ## 27.2.018 - 2026-12-19
 
 - Home: the right side of the split hero now plays the approved motion clips, `networks-hero-loop-v1.mp4` on Slide 1 and `workforce-hero-loop-v1.mp4` on Slide 2, in a 16:9 frame so the full 1280x720 view shows without cropping. Each clip has a WebP poster from its first frame.
