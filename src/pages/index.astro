@@ -1,5 +1,4 @@
 ---
-import { getImage } from 'astro:assets';
 import MarketingLayout from '../layouts/MarketingLayout.astro';
 import HomeHero from '../components/marketing/HomeHero.astro';
 import TwoProductFlagship from '../components/marketing/TwoProductFlagship.astro';
@@ -10,24 +9,13 @@ import ErpPricing from '../components/marketing/ErpPricing.astro';
 import HomeViewA from '../components/design-preview/a/HomeView.astro';
 import HomeViewB from '../components/design-preview/b/HomeView.astro';
 import { designVariant } from '../lib/designVariant';
-import dashboardPreview from '../assets/images/marketing/atw-one-dashboard-clean.png';
-
-/** Mobile LCP candidate: hero dashboard (AVIF ~640w). */
-const lcpImage = await getImage({
-  src: dashboardPreview,
-  format: 'avif',
-  width: 640,
-});
 ---
 
 <MarketingLayout
-  title="ATW One | one workspace with Credits-based billing | ATW.Net"
-  description="ATW One runs customers, sales, finance, and operations in one workspace with hosting plus a unified Credits pool, unlimited named seats, and a 14-day Trial."
+  title="ATW.Net | Networks, Security, Workforce, and the ATW platform"
+  description="ATW Networks and Security delivers on-site IT, networks, and physical security. ATW Workforce brings named AI agent seats beside your team. Grow into One, Orbit, Hub, and AI on one organization."
   canonical="https://atw.net/"
   includeSoftwareApplication
-  lcpImageHref={lcpImage.src}
-  lcpImageType="image/avif"
-  lcpImageMedia="(min-width: 1024px)"
 >
   {
     designVariant === 'a' ? (

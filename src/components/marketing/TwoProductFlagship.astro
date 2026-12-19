@@ -77,22 +77,15 @@ const badgeClass =
       <li>
         <article class={cardClass}>
           <figure class="m-0">
-            <div
-              class:list={[
-                'flex min-h-[12rem] items-center justify-center px-6 py-10 sm:min-h-[14rem]',
-                isDark
-                  ? 'border-b border-white/10 bg-[radial-gradient(ellipse_at_50%_40%,rgba(91,155,255,0.2),transparent_55%),#0a1526]'
-                  : 'border-b border-gray-100 bg-gradient-to-br from-slate-900 via-[#0d1a2e] to-slate-900',
-              ]}
-            >
+            <div class:list={[isDark ? 'border-b border-white/10 bg-[#0a1526]' : 'border-b border-gray-100']}>
               <picture>
-                <source srcset="/images/logo/atw-workforce-wordmark-v2.webp" type="image/webp" />
+                <source srcset="/images/workforce/workforce-flagship.webp" type="image/webp" />
                 <img
-                  src="/images/logo/atw-workforce-wordmark-v2.png"
-                  alt="ATW Workforce"
-                  width={280}
-                  height={64}
-                  class="h-10 w-auto max-w-[min(100%,280px)] object-contain sm:h-12"
+                  src="/images/workforce/workforce-flagship.png"
+                  alt="Connected AI workflow nodes across a dark operations canvas"
+                  width={1280}
+                  height={720}
+                  class="block h-auto w-full"
                   loading="lazy"
                   decoding="async"
                 />

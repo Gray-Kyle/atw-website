@@ -1,5 +1,10 @@
 # Changelog
 
+## 27.2.012 - 2026-12-19
+
+- Home hero (Option B and default branch): text-led ATW.Net headline leading with Networks & Security and Workforce; Book a Call and explore CTAs; remove ATW One logo, trial pitch, and dashboard screenshot from the top hero.
+- Workforce flagship card: editorial workflow artwork matching the Networks & Security card treatment; home title and meta description aligned with two-product focus.
+
 ## 27.2.011 - 2026-12-19
 
 - Redesign top navigation (Option B header and default `SiteHeader`) for a two-product focus: Networks & Security and Workforce at the top level, Platform and Resources dropdowns, Pricing, and Book a Call CTA.
