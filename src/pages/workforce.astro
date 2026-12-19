@@ -123,17 +123,17 @@ type ExternalConnection = {
   label: string;
   sub?: string;
   accent: string;
-  kind?: 'wordmark';
+  kind?: 'wordmark' | 'microsoft';
   scatter?: string;
   paths?: readonly string[];
 };
 
 const externalConnections: readonly ExternalConnection[] = [
   { label: 'Zoho CRM',
-    scatter: 'xl:ml-3 xl:translate-y-1', accent: '#ff6b6b', kind: 'wordmark' },
+    scatter: 'lg:translate-y-1', accent: '#ff6b6b', kind: 'wordmark' },
   {
     label: 'HubSpot',
-    scatter: 'xl:ml-8 xl:-translate-y-1.5',
+    scatter: 'lg:-translate-y-1.5',
     accent: '#ff8a4c',
     paths: [
       'M7 20a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z',
@@ -145,13 +145,81 @@ const externalConnections: readonly ExternalConnection[] = [
   },
   {
     label: 'Salesforce',
-    scatter: 'xl:ml-2 xl:translate-y-2',
+    scatter: 'lg:translate-y-2',
     accent: '#38bdf8',
     paths: ['M7 18.5h10.5a3.5 3.5 0 0 0 .6-6.95A5 5 0 0 0 8.6 9.6 4 4 0 0 0 7 18.5z'],
   },
   {
+    label: 'SAP',
+    scatter: 'lg:-translate-y-1',
+    accent: '#4aa3ff',
+    paths: [
+      'M3 7h13M3 12h17M3 17h10',
+      'M19.5 7H21M21.5 17h-2',
+    ],
+  },
+  {
+    label: 'Oracle',
+    scatter: 'lg:translate-y-1',
+    accent: '#f87171',
+    paths: [
+      'M8.5 6.5h7a5.5 5.5 0 0 1 0 11h-7a5.5 5.5 0 0 1 0-11z',
+    ],
+  },
+  { label: 'Microsoft', scatter: 'lg:-translate-y-0.5', accent: '#00a4ef', kind: 'microsoft' },
+  {
+    label: 'Sage',
+    scatter: 'lg:translate-y-1.5',
+    accent: '#34d399',
+    paths: [
+      'M5 19c0-8 5-14 14-14 0 9-5 14-14 14z',
+      'M5 19c3-4 6-7 10-9',
+    ],
+  },
+  {
+    label: 'Infor',
+    scatter: 'lg:-translate-y-1.5',
+    accent: '#fb7185',
+    paths: [
+      'M12 3.5l8 4-8 4-8-4z',
+      'M4 12l8 4 8-4',
+      'M4 16.5l8 4 8-4',
+    ],
+  },
+  {
+    label: 'Acumatica',
+    scatter: 'lg:translate-y-0.5',
+    accent: '#38bdf8',
+    paths: [
+      'M12 3l8 4.5v9L12 21l-8-4.5v-9z',
+      'M4 7.5l8 4.5 8-4.5M12 12v9',
+    ],
+  },
+  {
+    label: 'Odoo',
+    scatter: 'lg:-translate-y-1',
+    accent: '#c084fc',
+    paths: [
+      'M6 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+      'M12 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+      'M18 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+      'M12 13.5h.01',
+    ],
+  },
+  {
+    label: 'ERPNext',
+    scatter: 'lg:translate-y-1',
+    accent: '#60a5fa',
+    paths: [
+      'M5 3.5h4a1.5 1.5 0 0 1 1.5 1.5v4A1.5 1.5 0 0 1 9 10.5H5A1.5 1.5 0 0 1 3.5 9V5A1.5 1.5 0 0 1 5 3.5z',
+      'M15 3.5h4a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1-1.5 1.5h-4A1.5 1.5 0 0 1 13.5 9V5A1.5 1.5 0 0 1 15 3.5z',
+      'M5 13.5h4a1.5 1.5 0 0 1 1.5 1.5v4A1.5 1.5 0 0 1 9 20.5H5A1.5 1.5 0 0 1 3.5 19v-4A1.5 1.5 0 0 1 5 13.5z',
+      'M17 13.5v7M13.5 17h7',
+    ],
+  },
+  {
     label: 'PostgreSQL',
-    scatter: 'xl:ml-14 xl:-translate-y-0.5',
+    scatter: 'lg:-translate-y-0.5',
     accent: '#6aa9ff',
     paths: [
       'M12.2 4.2c-3.6 0-6 2.4-6 6 0 2.2.8 4.2 2.2 5.6v4.4c0 1 .9 1.4 1.6.8l.8-.7c.6.6 1.5.6 2.1 0 .9-.9.7-2.4.9-3.7',
@@ -162,7 +230,7 @@ const externalConnections: readonly ExternalConnection[] = [
   },
   {
     label: 'MySQL',
-    scatter: 'xl:ml-6 xl:translate-y-1.5',
+    scatter: 'lg:translate-y-1.5',
     accent: '#f5b942',
     paths: [
       'M4.5 7c0-1.7 3.4-3 7.5-3s7.5 1.3 7.5 3-3.4 3-7.5 3-7.5-1.3-7.5-3z',
@@ -172,7 +240,7 @@ const externalConnections: readonly ExternalConnection[] = [
   },
   {
     label: 'Remote MCP',
-    scatter: 'xl:ml-4 xl:-translate-y-1',
+    scatter: 'lg:-translate-y-1',
     sub: 'Streamable HTTP',
     accent: '#7ee0ff',
     paths: [
@@ -185,14 +253,14 @@ const externalConnections: readonly ExternalConnection[] = [
   },
   {
     label: 'REST APIs',
-    scatter: 'xl:ml-10 xl:translate-y-1',
+    scatter: 'lg:translate-y-1',
     sub: 'OAuth2 & Keys',
     accent: '#a78bfa',
     paths: ['M8.5 6.5L3.5 12l5 5.5M15.5 6.5l5 5.5-5 5.5M13.5 4.5l-3 15'],
   },
   {
     label: 'Webhooks',
-    scatter: 'xl:ml-3 xl:-translate-y-1.5',
+    scatter: 'lg:-translate-y-1.5',
     sub: 'HMAC-Signed',
     accent: '#34d399',
     paths: [
@@ -204,7 +272,7 @@ const externalConnections: readonly ExternalConnection[] = [
   },
   {
     label: 'And More',
-    scatter: 'xl:ml-7 xl:translate-y-0.5',
+    scatter: 'lg:translate-y-0.5',
     sub: 'Custom Integrations',
     accent: '#c4b5fd',
     paths: ['M12 6.5v11M6.5 12h11', 'M19.5 3.5l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z', 'M4.5 17.5l.5 1.3 1.3.5-1.3.5-.5 1.3-.5-1.3-1.3-.5 1.3-.5z'],
@@ -413,7 +481,7 @@ const iconTile =
           </p>
         </div>
         <div class:list={[glass, 'mt-10 p-5 sm:p-8']} data-workforce-tools>
-          <div class="grid gap-8 lg:grid-cols-2 lg:gap-10">
+          <div class="grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-10">
             <div>
               <h3 class="font-heading text-lg font-semibold text-white">Built-In Tools</h3>
               <p class="mt-2 text-sm leading-relaxed text-[#a8b6c9]">
@@ -425,108 +493,46 @@ const iconTile =
             <div class="lg:border-l lg:border-white/10 lg:pl-10" data-workforce-external>
               <h3 class="font-heading text-lg font-semibold text-white">External Connections</h3>
               <p class="mt-2 text-sm leading-relaxed text-[#a8b6c9]">
-                Connect agents to the systems your business already runs on.
+                Connect agents to the CRMs, ERPs, databases, and APIs your business runs on via built-in connectors, REST
+                APIs, MCP, and webhooks.
               </p>
-              <ul class="mt-5 flex flex-wrap items-center gap-2.5 sm:gap-3 xl:flex-col xl:items-stretch xl:gap-y-6 xl:py-1" aria-label="External Connections">
-                <li class="contents xl:flex xl:w-full xl:items-center xl:justify-start">
-                  <ul class="contents xl:flex xl:w-full xl:items-center xl:gap-x-3 xl:justify-start" role="presentation">
-                    {
-                      externalConnections.slice(0, 3).map((item) => (
-                        <li
-                            class:list={[
-                              'group inline-flex max-w-full items-center gap-2 rounded-xl border border-white/12 bg-[linear-gradient(180deg,rgba(20,36,62,0.9),rgba(10,20,36,0.9))] py-1.5 pl-1.5 pr-3 shadow-[0_6px_20px_rgba(0,0,0,0.25)] transition duration-200 hover:-translate-y-0.5 hover:border-[#7ee0ff]/45 hover:shadow-[0_0_28px_rgba(91,155,255,0.22)]',
-                              item.scatter,
-                            ]}
-                            style={`--accent:${item.accent}`}
-                          >
-                            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-[color:var(--accent)]">
-                              {item.kind === 'wordmark' ? (
-                                <span class="flex items-end gap-[2px]" aria-hidden="true">
-                                  <span class="h-3 w-[5px] -skew-x-12 rounded-[1.5px] bg-[#e42527]" />
-                                  <span class="h-4 w-[5px] -skew-x-12 rounded-[1.5px] bg-[#089949]" />
-                                  <span class="h-3 w-[5px] -skew-x-12 rounded-[1.5px] bg-[#226db4]" />
-                                  <span class="h-4 w-[5px] -skew-x-12 rounded-[1.5px] bg-[#f9b21d]" />
-                                </span>
-                              ) : (
-                                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                  {item.paths!.map((d) => (
-                                    <path d={d} />
-                                  ))}
-                                </svg>
-                              )}
-                            </span>
-                            <span class="whitespace-nowrap font-heading text-sm font-bold tracking-tight text-white">{item.label}</span>
-                          </li>
-                      ))
-                    }
-                  </ul>
-                </li>
-                <li class="contents xl:flex xl:w-full xl:items-center xl:justify-end xl:pr-3">
-                  <ul class="contents xl:flex xl:w-full xl:items-center xl:gap-x-3 xl:justify-end xl:pr-3" role="presentation">
-                    {
-                      externalConnections.slice(3, 6).map((item) => (
-                        <li
-                            class:list={[
-                              'group inline-flex max-w-full items-center gap-2 rounded-xl border border-white/12 bg-[linear-gradient(180deg,rgba(20,36,62,0.9),rgba(10,20,36,0.9))] py-1.5 pl-1.5 pr-3 shadow-[0_6px_20px_rgba(0,0,0,0.25)] transition duration-200 hover:-translate-y-0.5 hover:border-[#7ee0ff]/45 hover:shadow-[0_0_28px_rgba(91,155,255,0.22)]',
-                              item.scatter,
-                            ]}
-                            style={`--accent:${item.accent}`}
-                          >
-                            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-[color:var(--accent)]">
-                              {item.kind === 'wordmark' ? (
-                                <span class="flex items-end gap-[2px]" aria-hidden="true">
-                                  <span class="h-3 w-[5px] -skew-x-12 rounded-[1.5px] bg-[#e42527]" />
-                                  <span class="h-4 w-[5px] -skew-x-12 rounded-[1.5px] bg-[#089949]" />
-                                  <span class="h-3 w-[5px] -skew-x-12 rounded-[1.5px] bg-[#226db4]" />
-                                  <span class="h-4 w-[5px] -skew-x-12 rounded-[1.5px] bg-[#f9b21d]" />
-                                </span>
-                              ) : (
-                                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                  {item.paths!.map((d) => (
-                                    <path d={d} />
-                                  ))}
-                                </svg>
-                              )}
-                            </span>
-                            <span class="whitespace-nowrap font-heading text-sm font-bold tracking-tight text-white">{item.label}</span>
-                          </li>
-                      ))
-                    }
-                  </ul>
-                </li>
-                <li class="contents xl:flex xl:w-full xl:items-center xl:justify-center">
-                  <ul class="contents xl:flex xl:w-full xl:items-center xl:gap-x-3 xl:justify-center" role="presentation">
-                    {
-                      externalConnections.slice(6, 9).map((item) => (
-                        <li
-                            class:list={[
-                              'group inline-flex max-w-full items-center gap-2 rounded-xl border border-white/12 bg-[linear-gradient(180deg,rgba(20,36,62,0.9),rgba(10,20,36,0.9))] py-1.5 pl-1.5 pr-3 shadow-[0_6px_20px_rgba(0,0,0,0.25)] transition duration-200 hover:-translate-y-0.5 hover:border-[#7ee0ff]/45 hover:shadow-[0_0_28px_rgba(91,155,255,0.22)]',
-                              item.scatter,
-                            ]}
-                            style={`--accent:${item.accent}`}
-                          >
-                            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-[color:var(--accent)]">
-                              {item.kind === 'wordmark' ? (
-                                <span class="flex items-end gap-[2px]" aria-hidden="true">
-                                  <span class="h-3 w-[5px] -skew-x-12 rounded-[1.5px] bg-[#e42527]" />
-                                  <span class="h-4 w-[5px] -skew-x-12 rounded-[1.5px] bg-[#089949]" />
-                                  <span class="h-3 w-[5px] -skew-x-12 rounded-[1.5px] bg-[#226db4]" />
-                                  <span class="h-4 w-[5px] -skew-x-12 rounded-[1.5px] bg-[#f9b21d]" />
-                                </span>
-                              ) : (
-                                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                  {item.paths!.map((d) => (
-                                    <path d={d} />
-                                  ))}
-                                </svg>
-                              )}
-                            </span>
-                            <span class="whitespace-nowrap font-heading text-sm font-bold tracking-tight text-white">{item.label}</span>
-                          </li>
-                      ))
-                    }
-                  </ul>
-                </li>
+              <ul class="mt-5 flex flex-wrap items-center justify-start gap-2.5 sm:gap-3 lg:justify-center lg:gap-x-3 lg:gap-y-4 lg:px-1 lg:py-2" aria-label="External Connections">
+                {
+                  externalConnections.map((item) => (
+                    <li
+                      class:list={[
+                        'group inline-flex max-w-full items-center gap-2 rounded-xl border border-white/12 bg-[linear-gradient(180deg,rgba(20,36,62,0.9),rgba(10,20,36,0.9))] py-1 pl-1 pr-3 shadow-[0_6px_20px_rgba(0,0,0,0.25)] transition duration-200 hover:border-[#7ee0ff]/45 hover:shadow-[0_0_28px_rgba(91,155,255,0.22)]',
+                        item.scatter,
+                      ]}
+                      style={`--accent:${item.accent}`}
+                    >
+                      <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-[color:var(--accent)]">
+                        {item.kind === 'wordmark' ? (
+                          <span class="flex items-end gap-[2px]" aria-hidden="true">
+                            <span class="h-2.5 w-[4px] -skew-x-12 rounded-[1px] bg-[#e42527]" />
+                            <span class="h-3.5 w-[4px] -skew-x-12 rounded-[1px] bg-[#089949]" />
+                            <span class="h-2.5 w-[4px] -skew-x-12 rounded-[1px] bg-[#226db4]" />
+                            <span class="h-3.5 w-[4px] -skew-x-12 rounded-[1px] bg-[#f9b21d]" />
+                          </span>
+                        ) : item.kind === 'microsoft' ? (
+                          <span class="grid grid-cols-2 gap-[2px]" aria-hidden="true">
+                            <span class="h-[7px] w-[7px] rounded-[1px] bg-[#f25022]" />
+                            <span class="h-[7px] w-[7px] rounded-[1px] bg-[#7fba00]" />
+                            <span class="h-[7px] w-[7px] rounded-[1px] bg-[#00a4ef]" />
+                            <span class="h-[7px] w-[7px] rounded-[1px] bg-[#ffb900]" />
+                          </span>
+                        ) : (
+                          <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            {item.paths!.map((d) => (
+                              <path d={d} />
+                            ))}
+                          </svg>
+                        )}
+                      </span>
+                      <span class="whitespace-nowrap font-heading text-[0.8125rem] font-bold tracking-tight text-white">{item.label}</span>
+                    </li>
+                  ))
+                }
               </ul>
             </div>
           </div>
