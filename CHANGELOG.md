@@ -1,5 +1,9 @@
 # Changelog
 
+## 27.2.025 - 2026-12-19
+
+- Networks: upgrade the `/networks/` hero to the split video hero used on `/workforce/`. The left side keeps the stacked ATW Networks & Security logo, headline, copy, and CTAs, and the right side plays the looping Networks & Security video in a clean 16:9 frame with no caption overlay. The video pauses and shows its poster when reduced motion is preferred.
+
 ## 27.2.024 - 2026-12-19
 
 - Networks: add an "On-Site Installation Services" section to `/networks/` with five cards: Structured Network Cable Runs, Network and Server Rack Installs, Security Camera Installation, Wi-Fi Access Point Mounting, and Door Access Hardware Installation.
