@@ -38,7 +38,8 @@ Agent hub: https://atw.net/for-agents
 ## Services (delivery)
 
 - ATW Services hub: https://atw.net/services
-- ATW Networks & Security (home and business networks, cameras, access, monitored alerts): https://atw.net/networks
+- ATW Networks & Security (managed IT, Microsoft and Apple device management, endpoint security, networks, cameras, access, monitored alerts): https://atw.net/networks
+- IT services hub (routes to Networks & Security and ATW Services): https://atw.net/it-services/
 - Custom ERP on One: https://atw.net/solutions/custom-erp-software-development
 - Custom vs One vs partners: https://atw.net/solutions/custom-vs-prebuilt
 

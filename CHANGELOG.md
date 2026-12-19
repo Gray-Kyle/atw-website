@@ -2,8 +2,8 @@
 
 ## 27.2.008 - 2026-12-18
 
-- Add public marketing page for ATW Networks & Security at `/networks/`: service areas, how we work, FAQ, contact, and Service JSON-LD without offers.
-- Link the new department from `/services/` and the site footer; update `llms.txt`, `llms-full.txt`, and agent routing facts.
+- Add public marketing page for ATW Networks & Security at `/networks/`: managed IT (Microsoft and Apple administration, full IT management, endpoint security), networks and physical security services, how we work, FAQ, contact CTA band, and Service JSON-LD without offers.
+- Expand `/it-services/` to route visitors to `/networks/` and `/services/`; update `/services/` Networks & Security copy, `llms.txt`, `llms-full.txt`, `AEO_NETWORKS` and routing in `aeoOffers.ts`, `/for-agents/`, and `for-agents/networks.md`.
 
 ## 27.2.007 - 2026-12-15
 

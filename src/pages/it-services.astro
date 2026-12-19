@@ -1,18 +1,49 @@
 ---
 import MarketingLayout from '../layouts/MarketingLayout.astro';
+import PageHero from '../components/marketing/PageHero.astro';
 ---
 
 <MarketingLayout
-  title="IT Services"
-  description="ATW Services covers implementation, migration, and ongoing support for ATW One and partner stacks when your team needs hands-on delivery help."
+  title="IT services | ATW Networks & Security and ATW Services"
+  description="Hands-on IT from ATW Networks & Security (managed Microsoft and Apple, endpoint security, networks, and physical security) and software delivery from ATW Services."
   canonical="https://atw.net/it-services/"
 >
-  <section class="container max-w-3xl py-16">
-    <h1 class="text-3xl font-bold">IT services</h1>
-    <p class="mt-4 text-muted-foreground">
-      ATW Services covers implementation, migration, and ongoing support for ATW One and partner stacks. See{' '}
-      <a href="/services" class="text-primary underline">ATW Services</a> for delivery tracks and FAQs.
-    </p>
-    <a href="/contact" class="mt-8 inline-flex rounded-lg bg-brand-navy px-6 py-3 text-sm font-semibold text-white">Contact us</a>
+  <PageHero
+    eyebrow="IT services"
+    title="Hands-on IT and software delivery"
+    description="ATW covers operational IT on site and professional software delivery. Pick the path that matches what your organization needs today."
+  />
+
+  <section class="container py-16">
+    <div class="grid gap-6 md:grid-cols-2">
+      <article class="flex flex-col rounded-xl border border-border p-6 shadow-sm">
+        <p class="text-xs font-semibold uppercase tracking-wide text-primary">On-site IT</p>
+        <h2 class="mt-2 text-xl font-semibold">ATW Networks &amp; Security</h2>
+        <p class="mt-2 flex-1 text-sm text-muted-foreground">
+          Managed IT for companies: Microsoft and Apple device management, computer and endpoint security, full IT
+          management, plus network design, cameras, access control, environmental sensors, and monitored alerts.
+        </p>
+        <a href="/networks" class="mt-5 text-sm font-medium text-primary hover:underline">
+          Explore ATW Networks &amp; Security →
+        </a>
+      </article>
+      <article class="flex flex-col rounded-xl border border-border p-6 shadow-sm">
+        <p class="text-xs font-semibold uppercase tracking-wide text-primary">Software delivery</p>
+        <h2 class="mt-2 text-xl font-semibold">ATW Services</h2>
+        <p class="mt-2 flex-1 text-sm text-muted-foreground">
+          Implementation, migration, and ongoing support for ATW One and partner stacks: custom ERP on One, Zoho,
+          Salesforce, Odoo, AWS, and related platforms.
+        </p>
+        <a href="/services" class="mt-5 text-sm font-medium text-primary hover:underline">
+          Explore ATW Services →
+        </a>
+      </article>
+    </div>
+    <div class="mt-10 flex flex-wrap gap-3">
+      <a href="/contact" class="rounded-lg bg-brand-navy px-6 py-3 text-sm font-semibold text-white">Contact us</a>
+      <a href="/book" class="rounded-lg border-2 border-brand-navy px-6 py-3 text-sm font-semibold text-brand-ink">
+        Book a call
+      </a>
+    </div>
   </section>
 </MarketingLayout>
