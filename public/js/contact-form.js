@@ -1,12 +1,20 @@
 /**
- * Contact form for /contact (same-origin POST /api/contact via Pages worker → auth).
+ * Contact form for /contact (same-origin POST /api/contact via Pages worker → one.atw.net CRM).
  */
 (function () {
   const SMS_CONSENT_VERSION = "sms-2026-11-01";
+  const DEFAULT_TURNSTILE_SITE_KEY = "0x4AAAAAACVpyeewOWwHWQ1w";
+  const SERVICE_OPTIONS = [
+    { value: "General Inquiry", label: "General Inquiry" },
+    { value: "ATW One ERP & CRM", label: "ATW One ERP & CRM" },
+    { value: "ATW Networks & Security / Managed IT", label: "ATW Networks & Security / Managed IT" },
+    { value: "ATW Orbit & Hub", label: "ATW Orbit & Hub" },
+  ];
+
   const root = document.getElementById("atw-contact-form-root");
   if (!root) return;
 
-  // Design / CF preview sandboxes must never POST to live auth.atw.net.
+  // Design / CF preview sandboxes must never POST to live CRM APIs.
   if (document.documentElement.dataset.designPreview === "true" || document.body?.dataset?.designPreview === "true") {
     root.innerHTML = `
       <div class="rounded-xl border border-amber-200 bg-amber-50 p-6 text-sm text-amber-950" role="status">
@@ -16,20 +24,25 @@
     return;
   }
 
-  const turnstileSiteKey = root.dataset.turnstileSiteKey || "";
+  const turnstileSiteKey = root.dataset.turnstileSiteKey || DEFAULT_TURNSTILE_SITE_KEY;
   let formStartTime = Date.now();
   let lastSubmissionTime = 0;
   let turnstileToken = "";
   let turnstileWidgetId = null;
+
+  const serviceOptionsHtml = SERVICE_OPTIONS.map(
+    (opt) =>
+      `<option value="${opt.value.replace(/"/g, "&quot;")}"${opt.value === "General Inquiry" ? " selected" : ""}>${opt.label}</option>`,
+  ).join("");
 
   root.innerHTML = `
     <form id="atw-contact-form" class="space-y-5">
       <div id="atw-contact-errors" class="hidden rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700"></div>
       <div id="atw-contact-success" class="hidden rounded-xl border border-emerald-200 bg-emerald-50 p-6 text-center">
         <h3 class="text-xl font-semibold text-emerald-900">Message sent</h3>
-        <p class="mt-2 text-sm text-emerald-800">Thank you for reaching out. We will get back to you shortly.</p>
+        <p class="mt-2 text-sm text-emerald-800">Thank you for reaching out. We will get back to you within one business day.</p>
         <div class="mt-4 flex flex-col gap-2 sm:flex-row sm:justify-center">
-          <a href="/book" class="inline-flex justify-center rounded bg-brand-navy px-6 py-3 text-sm font-semibold text-white">Book a consultation</a>
+          <a href="/book/" class="inline-flex justify-center rounded bg-brand-navy px-6 py-3 text-sm font-semibold text-white">Book a call</a>
           <button type="button" id="atw-contact-another" class="inline-flex justify-center rounded border-2 border-brand-navy px-6 py-3 text-sm font-semibold">Send another message</button>
         </div>
       </div>
@@ -43,7 +56,11 @@
           <div class="space-y-2"><label class="text-sm font-medium" for="cf-phone">Mobile phone (optional)</label><input id="cf-phone" name="phone" type="tel" maxlength="30" autocomplete="tel" class="h-11 w-full rounded-md border border-border px-3 text-sm" /></div>
         </div>
         <div class="mt-4 space-y-2"><label class="text-sm font-medium" for="cf-company">Company *</label><input id="cf-company" name="company" required maxlength="200" autocomplete="organization" class="h-11 w-full rounded-md border border-border px-3 text-sm" /></div>
-        <div class="mt-4 space-y-2"><label class="text-sm font-medium" for="cf-desc">How can we help you? (optional)</label><textarea id="cf-desc" name="description" rows="3" class="min-h-[100px] w-full rounded-md border border-border px-3 py-2 text-sm" placeholder="Tell us about your project or question…"></textarea></div>
+        <div class="mt-4 space-y-2">
+          <label class="text-sm font-medium" for="cf-service">What can we help with?</label>
+          <select id="cf-service" name="service" class="h-11 w-full rounded-md border border-border bg-white px-3 text-sm">${serviceOptionsHtml}</select>
+        </div>
+        <div class="mt-4 space-y-2"><label class="text-sm font-medium" for="cf-desc">How can we help you? (optional)</label><textarea id="cf-desc" name="description" rows="3" class="min-h-[100px] w-full rounded-md border border-border px-3 py-2 text-sm" placeholder="Tell us about your project or question."></textarea></div>
         <div id="cf-turnstile" class="mt-4 min-h-[65px] w-full"></div>
         <div class="mt-4 space-y-2">
           <label class="flex cursor-pointer items-start gap-3 text-sm text-muted-foreground">
@@ -68,6 +85,13 @@
   const smsError = document.getElementById("cf-sms-error");
   const submitBtn = document.getElementById("cf-submit");
 
+  function resetTurnstile() {
+    turnstileToken = "";
+    if (window.turnstile && turnstileWidgetId != null) {
+      window.turnstile.reset(turnstileWidgetId);
+    }
+  }
+
   function showErrors(messages) {
     errorsEl.textContent = messages.join(" ");
     errorsEl.classList.remove("hidden");
@@ -90,7 +114,6 @@
   }
 
   function loadTurnstile() {
-    if (!turnstileSiteKey) return;
     const render = () => {
       const container = document.getElementById("cf-turnstile");
       if (!container || !window.turnstile || container.childNodes.length) return;
@@ -125,8 +148,13 @@
     fieldsEl.classList.remove("hidden");
     form.reset();
     formStartTime = Date.now();
-    turnstileToken = "";
-    if (window.turnstile && turnstileWidgetId) window.turnstile.reset(turnstileWidgetId);
+    resetTurnstile();
+  });
+
+  form.addEventListener("reset", () => {
+    clearErrors();
+    resetTurnstile();
+    formStartTime = Date.now();
   });
 
   form.addEventListener("submit", async (e) => {
@@ -139,6 +167,7 @@
     const phone = document.getElementById("cf-phone").value.trim();
     const company = document.getElementById("cf-company").value.trim();
     const description = document.getElementById("cf-desc").value.trim();
+    const service = document.getElementById("cf-service").value.trim() || "General Inquiry";
     const smsConsent = smsCheckbox.checked;
 
     const now = Date.now();
@@ -163,13 +192,13 @@
       smsError.classList.remove("hidden");
       return;
     }
-    if (turnstileSiteKey && !turnstileToken) {
+    if (!turnstileToken) {
       showErrors(["Please complete the verification."]);
       return;
     }
 
     submitBtn.disabled = true;
-    submitBtn.textContent = "Submitting…";
+    submitBtn.textContent = "Submitting...";
     lastSubmissionTime = now;
 
     const consent = buildSmsConsentPayload(smsConsent);
@@ -181,9 +210,10 @@
       phone,
       company,
       description,
-      service: "General Inquiry",
+      service,
       smsConsent: consent.smsConsent,
       smsConsentVersion: consent.smsConsentVersion || SMS_CONSENT_VERSION,
+      turnstileToken,
       pageUrl: window.location.href,
       utm_source: params.get("utm_source") || "",
       utm_medium: params.get("utm_medium") || "",
@@ -191,7 +221,6 @@
       utm_term: params.get("utm_term") || "",
       utm_content: params.get("utm_content") || "",
     };
-    if (turnstileSiteKey && turnstileToken) body.turnstileToken = turnstileToken;
 
     try {
       const res = await fetch("/api/contact", {
@@ -206,6 +235,7 @@
             ? "Too many submissions. Please try again later."
             : data.error || "Something went wrong. Please try again.";
         showErrors([message]);
+        resetTurnstile();
         return;
       }
       try {
@@ -220,10 +250,10 @@
       successEl.classList.remove("hidden");
       form.reset();
       formStartTime = Date.now();
-      turnstileToken = "";
-      if (window.turnstile && turnstileWidgetId) window.turnstile.reset(turnstileWidgetId);
+      resetTurnstile();
     } catch {
       showErrors(["Unable to send. Please check your connection and try again."]);
+      resetTurnstile();
     } finally {
       submitBtn.disabled = false;
       submitBtn.textContent = "Submit";

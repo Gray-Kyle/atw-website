@@ -29,6 +29,8 @@ jobs:
           cache: npm
 
       - name: Install and build
+        env:
+          PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.PUBLIC_TURNSTILE_SITE_KEY }}
         run: |
           npm ci
           npm run build

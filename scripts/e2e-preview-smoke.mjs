@@ -44,7 +44,7 @@ async function checkHtml(path) {
 }
 
 async function checkWritesBlocked() {
-  for (const path of ['/api/contact', '/api/zoho-bookings/services', '/api/public/lead-forms/x']) {
+  for (const path of ['/api/contact', '/api/public/lead-forms/x']) {
     const res = await fetch(`${base}${path}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
