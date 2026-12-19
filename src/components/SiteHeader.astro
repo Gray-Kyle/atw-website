@@ -1,10 +1,13 @@
 ---
 import { Picture } from 'astro:assets';
 import { livePath } from '../lib/site';
-import { marketingPartnerLinks, marketingServiceLinks } from '../lib/marketingNav';
-import SystemsMegaMenu from './nav/SystemsMegaMenu.astro';
+import {
+  SITE_NAV_NETWORKS,
+  SITE_NAV_PLATFORM_LINKS,
+  SITE_NAV_RESOURCES_LINKS,
+  SITE_NAV_WORKFORCE,
+} from '../lib/sitePrimaryNav';
 import MarketingDropdown from './nav/MarketingDropdown.astro';
-import SystemsMobileSection from './nav/SystemsMobileSection.astro';
 import AccountControl from './nav/AccountControl.astro';
 import MobileNavToggle from './nav/MobileNavToggle.astro';
 import siteLogo from '../assets/images/logo/logo.png';
@@ -17,6 +20,12 @@ const navLinkClass = (active: boolean) =>
     'text-sm font-medium transition-colors hover:text-primary',
     active ? 'text-brand-ink' : 'text-muted-foreground',
   ].join(' ');
+
+const isActive = (href: string) => {
+  const base = href.replace(/\/$/, '') || '/';
+  if (base === '/') return currentPath === '/' || currentPath === '';
+  return currentPath === base || currentPath.startsWith(`${base}/`);
+};
 
 /** Preview builds wrap banner+header in a sticky stack; production keeps fixed header. */
 const headerPositionClass = isDesignPreview ? 'relative top-auto' : 'fixed top-0';
@@ -42,23 +51,27 @@ const headerPositionClass = isDesignPreview ? 'relative top-auto' : 'fixed top-0
       />
     </a>
 
-    <nav class="hidden items-center gap-6 lg:flex" aria-label="Primary">
-      <SystemsMegaMenu />
-      <MarketingDropdown label="Services" links={marketingServiceLinks} />
-      <MarketingDropdown label="Partners" links={marketingPartnerLinks} />
-      <a href="/pricing" class={navLinkClass(currentPath === '/pricing')}>Pricing</a>
-      <a href={livePath('/why-us')} class={navLinkClass(currentPath === '/why-us')}>Why Us</a>
-      <a
-        href={livePath('/book')}
-        class="rounded-full bg-primary px-5 py-2 text-sm font-semibold text-white shadow-md hover:brightness-110"
-      >
-        Book a Call
+    <nav class="hidden items-center gap-5 lg:flex" aria-label="Primary">
+      <a href={SITE_NAV_NETWORKS.href} class={navLinkClass(isActive(SITE_NAV_NETWORKS.href))}>
+        {SITE_NAV_NETWORKS.title}
       </a>
+      <a href={SITE_NAV_WORKFORCE.href} class={navLinkClass(isActive(SITE_NAV_WORKFORCE.href))}>
+        {SITE_NAV_WORKFORCE.title}
+      </a>
+      <MarketingDropdown label="Platform" links={SITE_NAV_PLATFORM_LINKS} />
+      <a href={livePath('/pricing')} class={navLinkClass(isActive('/pricing'))}>Pricing</a>
+      <MarketingDropdown label="Resources" links={SITE_NAV_RESOURCES_LINKS} />
     </nav>
 
     <div class="flex items-center gap-2">
       <MobileNavToggle tone="light" />
       <AccountControl tone="light" />
+      <a
+        href={livePath('/book')}
+        class="hidden rounded-full bg-primary px-5 py-2 text-sm font-semibold text-white shadow-md hover:brightness-110 lg:inline-flex"
+      >
+        Book a Call
+      </a>
     </div>
   </div>
 
@@ -67,12 +80,19 @@ const headerPositionClass = isDesignPreview ? 'relative top-auto' : 'fixed top-0
     class="invisible max-h-0 overflow-hidden border-b border-border bg-white/95 opacity-0 backdrop-blur-sm transition-all duration-300 lg:hidden"
     aria-hidden="true"
   >
-    <div class="xl-container flex flex-col gap-4 py-4">
-      <details class="group/mobile-systems">
-        <summary class="flex cursor-pointer list-none items-center justify-between py-2 text-sm font-medium marker:content-none [&::-webkit-details-marker]:hidden">
-          Systems
+    <div class="xl-container flex flex-col gap-1 py-4">
+      <a href={SITE_NAV_NETWORKS.href} class="py-2.5 text-sm font-medium text-brand-ink">
+        {SITE_NAV_NETWORKS.title}
+      </a>
+      <a href={SITE_NAV_WORKFORCE.href} class="py-2.5 text-sm font-medium text-brand-ink">
+        {SITE_NAV_WORKFORCE.title}
+      </a>
+
+      <details class="group/mobile-platform">
+        <summary class="flex cursor-pointer list-none items-center justify-between py-2.5 text-sm font-medium marker:content-none [&::-webkit-details-marker]:hidden">
+          Platform
           <svg
-            class="h-4 w-4 transition group-open/mobile-systems:rotate-180"
+            class="h-4 w-4 transition group-open/mobile-platform:rotate-180"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -81,41 +101,46 @@ const headerPositionClass = isDesignPreview ? 'relative top-auto' : 'fixed top-0
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
           </svg>
         </summary>
-        <SystemsMobileSection />
+        <div class="space-y-1 pl-3">
+          {
+            SITE_NAV_PLATFORM_LINKS.map((link) => (
+              <a href={link.href} class="block py-1.5 text-sm text-muted-foreground hover:text-brand-ink">
+                {link.title}
+              </a>
+            ))
+          }
+        </div>
       </details>
 
-      {
-        [
-          { title: 'Services', href: '/services', links: marketingServiceLinks },
-          { title: 'Partners', href: '/partners', links: marketingPartnerLinks },
-        ].map((section) => (
-          <details class="group/mobile-section">
-            <summary class="flex cursor-pointer list-none items-center justify-between py-2 text-sm font-medium marker:content-none [&::-webkit-details-marker]:hidden">
-              {section.title}
-              <svg
-                class="h-4 w-4 transition group-open/mobile-section:rotate-180"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                aria-hidden="true"
-              >
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-              </svg>
-            </summary>
-            <div class="space-y-1 pl-3">
-              {section.links.map((link) => (
-                <a href={link.href} class="block py-1.5 text-sm text-muted-foreground hover:text-brand-ink">
-                  {link.title}
-                </a>
-              ))}
-            </div>
-          </details>
-        ))
-      }
+      <a href={livePath('/pricing')} class="py-2.5 text-sm font-medium text-brand-ink">Pricing</a>
 
-      <a href="/pricing" class="py-2 text-sm font-medium text-brand-ink">Pricing</a>
-      <a href={livePath('/why-us')} class="py-2 text-sm font-medium text-brand-ink">Why Us</a>
-      <a href={livePath('/book')} class="py-2 text-sm font-semibold text-primary">Book a Call</a>
+      <details class="group/mobile-resources">
+        <summary class="flex cursor-pointer list-none items-center justify-between py-2.5 text-sm font-medium marker:content-none [&::-webkit-details-marker]:hidden">
+          Resources
+          <svg
+            class="h-4 w-4 transition group-open/mobile-resources:rotate-180"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+          </svg>
+        </summary>
+        <div class="space-y-1 pl-3">
+          {
+            SITE_NAV_RESOURCES_LINKS.map((link) => (
+              <a href={link.href} class="block py-1.5 text-sm text-muted-foreground hover:text-brand-ink">
+                {link.title}
+              </a>
+            ))
+          }
+        </div>
+      </details>
+
+      <a href={livePath('/book')} class="mt-3 rounded-full bg-primary px-5 py-3 text-center text-sm font-semibold text-white">
+        Book a Call
+      </a>
     </div>
   </div>
 </header>
