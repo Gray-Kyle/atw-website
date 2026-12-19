@@ -105,7 +105,8 @@ const glass =
 <!-- Flagship 1: ATW Networks & Security -->
 <section id="networks-security" class="border-b border-white/10 py-14 sm:py-16 lg:py-20" data-preview-animate>
   <div class="xl-container px-4">
-    <div class:list={[glass, 'grid items-center gap-8 p-5 sm:p-8 lg:grid-cols-2 lg:gap-12 lg:p-10']}>
+    <div class:list={[glass, 'p-5 sm:p-8 lg:p-10']}>
+      <div class="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
       <div>
         <div class="flex flex-wrap items-center gap-3">
           <img
@@ -126,23 +127,6 @@ const glass =
           ATW Networks & Security designs, installs, and manages the network, cameras, door access, and IT your
           locations depend on. It is sold on its own and scoped per site.
         </p>
-        <ul class="mt-6 grid gap-3 sm:grid-cols-2">
-          {
-            networksHighlights.map((item) => (
-              <li class="rounded-xl border border-white/10 bg-[#0a1526]/80 p-4">
-                <div class="flex items-center gap-2.5">
-                  <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#5b9bff]/30 bg-[#5b9bff]/10 text-[#7ee0ff]">
-                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d={iconPaths[item.icon]} />
-                    </svg>
-                  </span>
-                  <h3 class="font-heading text-sm font-semibold text-white">{item.title}</h3>
-                </div>
-                <p class="mt-2.5 text-sm leading-relaxed text-[#a8b6c9]">{item.detail}</p>
-              </li>
-            ))
-          }
-        </ul>
         <div class="mt-7 flex flex-wrap gap-3">
           <a href="/networks/" class={primaryBtn}>Explore Networks & Security</a>
           <a href={livePath('/book')} class={secondaryBtn}>Book a Call</a>
@@ -162,6 +146,25 @@ const glass =
           />
         </picture>
       </div>
+      </div>
+
+        <ul class="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {
+            networksHighlights.map((item) => (
+              <li class="rounded-xl border border-white/10 bg-[#0a1526]/80 p-4">
+                <div class="flex items-center gap-2.5">
+                  <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#5b9bff]/30 bg-[#5b9bff]/10 text-[#7ee0ff]">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d={iconPaths[item.icon]} />
+                    </svg>
+                  </span>
+                  <h3 class="font-heading text-sm font-semibold text-white">{item.title}</h3>
+                </div>
+                <p class="mt-2.5 text-sm leading-relaxed text-[#a8b6c9]">{item.detail}</p>
+              </li>
+            ))
+          }
+        </ul>
     </div>
   </div>
 </section>
@@ -169,7 +172,8 @@ const glass =
 <!-- Flagship 2: ATW Workforce -->
 <section id="workforce" class="scroll-mt-28 border-b border-white/10 bg-[#0a1220]/40 py-14 sm:py-16 lg:py-20" data-preview-animate>
   <div class="xl-container px-4">
-    <div class:list={[glass, 'grid items-center gap-8 p-5 sm:p-8 lg:grid-cols-2 lg:gap-12 lg:p-10']}>
+    <div class:list={[glass, 'p-5 sm:p-8 lg:p-10']}>
+      <div class="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
       <div class="relative order-2 overflow-hidden rounded-xl border border-white/12 bg-[#040b16] lg:order-1">
         <picture>
           <source srcset="/images/workforce/workforce-flagship.webp" type="image/webp" />
@@ -195,9 +199,6 @@ const glass =
             loading="lazy"
             decoding="async"
           />
-          <span class="rounded border border-[#5b9bff]/35 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7ee0ff]">
-            Coming Online
-          </span>
         </div>
         <p class:list={[eyebrow, 'mt-6']}>Flagship Product</p>
         <h2 class="mt-3 font-heading text-2xl font-semibold tracking-tight text-white sm:text-3xl lg:text-4xl">
@@ -207,7 +208,14 @@ const glass =
           ATW Workforce gives your team named AI agent seats that handle follow-up, operations tasks, and daily
           workflows with clear goals, limits, and human oversight.
         </p>
-        <ul class="mt-6 grid gap-3 sm:grid-cols-2">
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href="/workforce/" class={primaryBtn}>Explore ATW Workforce</a>
+          <a href={livePath('/book')} class={secondaryBtn}>Book a Call</a>
+        </div>
+      </div>
+      </div>
+
+        <ul class="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {
             workforceHighlights.map((item) => (
               <li class="rounded-xl border border-white/10 bg-[#0a1526]/80 p-4">
@@ -224,11 +232,6 @@ const glass =
             ))
           }
         </ul>
-        <div class="mt-7 flex flex-wrap gap-3">
-          <a href="/workforce/" class={primaryBtn}>Explore ATW Workforce</a>
-          <a href={livePath('/book')} class={secondaryBtn}>Book a Call</a>
-        </div>
-      </div>
     </div>
   </div>
 </section>
