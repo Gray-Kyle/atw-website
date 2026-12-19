@@ -34,11 +34,6 @@ const groups = [
                     >
                       <span class="flex flex-wrap items-center gap-2">
                         <span class="font-heading text-base font-semibold text-white">{item.title}</span>
-                        {item.status === 'coming-online' ? (
-                          <span class="rounded border border-[#5b9bff]/35 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7ee0ff]">
-                            Coming online
-                          </span>
-                        ) : null}
                         {item.notInTrial ? (
                           <span class="rounded border border-white/15 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#a8b6c9]">
                             Not in trial

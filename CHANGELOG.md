@@ -1,5 +1,56 @@
 # Changelog
 
+## 27.2.027 - 2026-12-19
+
+- Workforce: rewrite `/workforce/` around hiring autonomous AI agents that run real work for your team, with no time off, no sick days, and consistent execution inside the rules and budgets you set. ATW Workforce is described as live today and included in the 14-Day Free Trial, and every "in build", "early access", "named agent seat", and "designed to" phrase is removed.
+- Workforce: rename the workflow to "How Hiring an AI Agent Works" with the live steps: Hire and Define the Role (Job, Rules, Stop Conditions, Knowledge, Memory), Set Guardrails and Approvals (Off, Approval, or On, plus a daily Credits budget on scheduled Jobs), Autonomous Execution (scheduled Jobs and on-demand runs), and Human Review and Audit Trail (run timeline and the Requests inbox).
+- Workforce: keep the "AI Agents That Run Real Work for Your Team" showcase layout, update its copy to hiring autonomous AI agents, and rename two cards to "Inbox and Operations Triage" and "Recurring Ops and Reporting".
+- Workforce: add Built-In Tools and External Connections (Zoho CRM, HubSpot, Salesforce, PostgreSQL, MySQL, remote MCP servers, custom REST APIs, incoming and outgoing webhooks) to the connections section, and update the FAQ, meta description, and closing call to action.
+- Home: update the Workforce slide in the split hero and the Workforce spotlight card (Unlimited AI Agents, Scheduled Jobs & Memory, Off, Approval, or On, Daily Credits Budgets).
+- One: remove the "In build" pill from the Workforce section on `/one/`, rewrite the Workforce copy there around hiring autonomous AI agents, and update the Workforce FAQ answer that said seats and approval modes are in build.
+- Data: update Workforce summaries in the Option B data and the Workforce entries in the marketing nav data.
+
+## 27.2.026 - 2026-12-19
+
+- Sitewide: remove every "Coming Online" label, badge, and phrase for ATW Workforce, per Kyle's direction. On `/workforce/`, the hero eyebrow now reads "Flagship Product", the meta, Open Graph, and Twitter descriptions drop "Coming online", and the "Is ATW Workforce Available Today?" FAQ answer (including its FAQ JSON-LD) and the note under "How an AI Agent Seat Works" now say that named agent seats and approval modes for ATW Workforce are in build, with the same early access and free trial pointers.
+- Home: rename the fourth Workforce highlight card from "Coming Online" to "Early Access" (its detail text is unchanged).
+- One: remove the "Coming online" badge beside the ATW Workforce one-liner on `/one/`, and remove the "Coming online" pill and the "coming online" note from the Workforce section on `/one/` (the "In build" pill stays).
+- Cleanup: remove the unused "coming-online" status fields and badge markup in the Option B data and components, and the unused Workforce badge in the unused TwoProductFlagship component. Orbit "Coming Soon" labels for Messaging, Docs, Spreadsheets, and Presentations are unchanged.
+
+## 27.2.025 - 2026-12-19
+
+- Networks: upgrade the `/networks/` hero to the split video hero used on `/workforce/`. The left side keeps the stacked ATW Networks & Security logo, headline, copy, and CTAs, and the right side plays the looping Networks & Security video in a clean 16:9 frame with no caption overlay. The video pauses and shows its poster when reduced motion is preferred.
+
+## 27.2.024 - 2026-12-19
+
+- Networks: add an "On-Site Installation Services" section to `/networks/` with five cards: Structured Network Cable Runs, Network and Server Rack Installs, Security Camera Installation, Wi-Fi Access Point Mounting, and Door Access Hardware Installation.
+- Networks: the "Day-to-Day IT for Your Team" section now names device management, Mobile Device Management (MDM), Unified Endpoint Management (UEM), and remote support across Microsoft, Apple, and company devices. The balanced layout is unchanged.
+- Footer: replace the "ATW One: one workspace for sales, finance, and operations." tagline with a two-flagship line covering ATW Networks & Security and ATW Workforce plus ATW software. The Products column now starts with ATW Networks & Security and ATW Workforce, followed by ATW One, ATW Orbit, ATW Hub, ATW AI, Directory, and Systems.
+
+## 27.2.023 - 2026-12-19
+
+- Workforce: rebuild `/workforce/` to match the dark-navy flagship standard. The page opens with a split hero: the stacked ATW Workforce logo (no badge), a "Flagship Product, Coming Online" eyebrow, the heading "Autonomous AI Agents Working Inside Your Business", and trial and booking buttons on the left, with the approved 8-second Workforce looping video in a 16:9 dark-glass frame on the right (poster fallback, paused on the poster with reduced motion).
+- Workforce: add a four-step "How an AI Agent Seat Works" band (Assign a Role and Goal, Set Guardrails and Approvals, Autonomous Execution, Human Review and Audit Trail) with one note that Workforce is coming online, replacing the repeated "In Build" and "Coming Soon" badges.
+- Workforce: add a balanced showcase band with the Workforce flagship artwork beside the heading and intro, and four capability cards in a full-width row underneath.
+- Workforce: add four connection cards (ATW One, Directory, ATW AI, ATW Hub, included with every plan), an accordion FAQ with the 14-Day Free Trial facts, and a closing trial CTA.
+- Workforce: remove the old `agents.atw.net` references (FAQ and meta description) and the "Orbit Mail, Calendar, and Meetings are live" line. All headings are in Title Case.
+
+## 27.2.022 - 2026-12-19
+
+- Networks: rebalance the "Day-to-Day IT for Your Team" section on `/networks/`. The eyebrow, heading, and intro now sit beside the 16:9 managed IT photo in a top two-column row, and the three service cards sit side by side in one full-width row underneath.
+
+## 27.2.021 - 2026-12-19
+
+- Home: rebalance the ATW Networks & Security and ATW Workforce spotlight cards. Each card now has a top row with the logo, heading, intro, and CTAs beside the 16:9 image, and the four feature cards sit in one full-width row underneath, which removes the empty space beside the image on desktop.
+- Home: remove the "Coming Online" badge next to the ATW Workforce logo in the Workforce spotlight.
+
+## 27.2.020 - 2026-12-19
+
+- Home: rebuild the page below the hero. Two flagship spotlights, ATW Networks & Security and ATW Workforce, each a two-column dark-glass band with artwork, highlights, and CTAs to its own page and `/book/`.
+- Home: "More ATW Software" cards get inline SVG icons, and "What's Included" becomes three compact grouped columns.
+- Home: replace the long inline pricing table, the Consolidation showcase, the Why ATW band, and the Credits band with a compact Pricing & Credits Overview (14-Day Free Trial, software plans starting at $299/mo, Networks & Security scoped per site). The stale "A detailed Credit rate sheet is coming" lines no longer appear on Home.
+- Home: the hero is unchanged.
+
 ## 27.2.019 - 2026-12-19
 
 - Home: remove the dedicated ATW Orbit band ("Each App Is a Planet in Your Orbit"). ATW Orbit stays in the "More ATW Software" section, the nav and footer links to `/orbit/`, and the `/orbit/` page itself.

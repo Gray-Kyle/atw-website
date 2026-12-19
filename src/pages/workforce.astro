@@ -1,104 +1,462 @@
 ---
 import MarketingLayout from '../layouts/MarketingLayout.astro';
-import ProductSystemPage from '../components/marketing/ProductSystemPage.astro';
-import { WORKFORCE } from '../data/workforce';
-import { PRODUCT } from '../lib/site';
+import { PRODUCT_MARKS, HERO_LOGO_CLASS } from '../data/productMarks';
+import { livePath } from '../lib/site';
 import { faqPageJsonLd } from '../lib/seo';
-import { PRODUCT_MARKS } from '../data/productMarks';
+
+const workforceMark = PRODUCT_MARKS.workforce;
 
 const faqs = [
   {
-    q: 'What is ATW Workforce?',
-    a: 'ATW Workforce is a sibling product next to ATW One: AI agents that take on routine business work alongside your team. Named seats are designed with goals, limits, and human oversight, billed from the same organization Credits pool.',
+    q: 'What Is ATW Workforce?',
+    a: 'ATW Workforce is a flagship ATW product where you hire autonomous AI agents that run real work for your team. Each agent gets a Job, Rules, Stop Conditions, Knowledge, and Memory, works inside the rules and budgets you set, and draws from your organization\'s shared Credits pool.',
   },
   {
-    q: 'Is Workforce the same as agents.atw.net?',
-    a: 'Yes. workforce.atw.net is the same app as agents.atw.net. The product name is ATW Workforce.',
+    q: 'Is ATW Workforce Available Today?',
+    a: 'Yes. ATW Workforce is live today and included in the 14-Day Free Trial, with 150,000 Credits and no credit card required. The trial includes ATW One, Workforce, Directory, and ATW AI.',
   },
   {
-    q: 'What is live today?',
-    a: 'Named agent seats and approval modes are in build. Live agent runtime and production Workforce runs are not claimed yet. We mark those capabilities Coming Soon until they are ready.',
+    q: 'How Do Guardrails and Approvals Work?',
+    a: 'You set each action to Off, Approval, or On, and set a daily Credits budget on scheduled Jobs so a run auto-pauses if it reaches the cap. Anything set to Approval, including outbound email drafts by default, waits in the Requests inbox for a person to approve or deny before it goes out.',
   },
   {
-    q: 'How does Workforce connect to the rest of ATW?',
-    a: 'Workforce sits beside One, Directory, and ATW AI on shared identity and Credits. Hub is included with every plan and connects Orbit, Google Workspace, Microsoft Teams, and Outlook.',
+    q: 'How Does Workforce Connect to the Rest of ATW?',
+    a: 'Workforce sits beside ATW One, Directory, and ATW AI on shared identity and the same organization Credits pool. Agents use built-in tools like ATW One, Web Search, Web Fetch, Knowledge, Memory, and Requests, and can connect to remote MCP servers, custom REST APIs, HMAC-signed webhooks, Zoho CRM, HubSpot, Salesforce, PostgreSQL, and MySQL. ATW Hub is included with every plan and connects ATW Orbit, Google Workspace, Microsoft Teams, and Outlook.',
   },
   {
-    q: 'Is Workforce included in the trial?',
-    a: 'Yes. The 14-day Trial includes ATW One, Workforce, Directory, and ATW AI. Mail, Orbit mailboxes, and Sandbox are not part of the trial.',
+    q: 'Is Workforce Included in the Free Trial?',
+    a: 'Yes. The 14-Day Free Trial includes 150,000 Credits with no credit card required. The trial includes ATW One, Workforce, Directory, and ATW AI. Hosted mail and Sandbox are not part of the trial. ATW Hub is included with every plan.',
+  },
+  {
+    q: 'How Is Workforce Billed?',
+    a: 'Workforce runs draw from the same shared organization Credits pool as your other ATW software. There is no separate Workforce plan and no per-agent fee, and every hosting plan includes unlimited AI agents. Plans are monthly, with no annual plans.',
+  },
+] as const;
+
+const steps = [
+  {
+    title: 'Hire and Define the Role',
+    detail: 'Hire an autonomous AI agent and give it a Job, Rules, Stop Conditions, Knowledge, and Memory so it knows the work it owns and how your business operates.',
+    icon: 'role',
+  },
+  {
+    title: 'Set Guardrails and Approvals',
+    detail: 'Set per-action permissions (Off, Approval, or On) and a daily Credits budget on scheduled Jobs so runs auto-pause if a cap is reached.',
+    icon: 'shield',
+  },
+  {
+    title: 'Autonomous Execution',
+    detail: "Agents run scheduled Jobs (daily, hourly, and recurring) and on-demand runs with a live step-by-step progress feed, drawing from your organization's shared Credits pool. Consistent execution with no time off or missed follow-ups.",
+    icon: 'play',
+  },
+  {
+    title: 'Human Review and Audit Trail',
+    detail: 'Every run logs a full timeline of actions, stops, human decisions, and Credits used. Anything set to Approval, including outbound email drafts by default, lands in the Requests inbox for a person to approve or deny before it goes out.',
+    icon: 'review',
   },
 ] as const;
 
 const capabilities = [
   {
-    title: 'Named AI agent seats',
-    detail:
-      'Give a role a seat with goal, tone, CTA, daily action limit, monthly budget, and approval mode.',
-    status: WORKFORCE.inBuildLabel,
+    title: 'CRM and Pipeline Follow-Ups',
+    detail: 'Keep leads and deals moving with timely follow-ups and updated records in ATW One and your connected CRM.',
+    icon: 'crm',
   },
   {
-    title: 'Approval modes',
-    detail:
-      'Draft and review, approve once then run within limits, or fully automatic within the caps you set.',
-    status: WORKFORCE.inBuildLabel,
+    title: 'Inbox and Operations Triage',
+    detail: 'Sort routine requests, prepare email drafts for review in Requests, and keep operations work moving.',
+    icon: 'inbox',
   },
   {
-    title: 'Human escalation',
-    detail: 'Paths for work that needs a person, with Overseer planned for catching anything outside limits.',
-    status: 'Coming Soon',
+    title: 'Recurring Ops and Reporting',
+    detail: 'Run recurring operations tasks on schedule and pull together status summaries for your team.',
+    icon: 'report',
   },
   {
-    title: 'Shared Credits metering',
-    detail:
-      'Runs are intended to meter as Workforce agent runs in Credits, plus AI tokens from the same organization pool.',
-    status: WORKFORCE.inBuildLabel,
+    title: 'Human-in-the-Loop Approvals',
+    detail: 'Send anything set to Approval, including outbound email drafts by default, to the Requests inbox for a person to approve or deny.',
+    icon: 'approve',
   },
-];
+] as const;
 
 const connections = [
   {
     title: 'ATW One',
     href: '/one/',
-    detail: 'Workforce agents are meant to work next to your CRM, finance, and operations workspace.',
-  },
-  {
-    title: 'ATW AI',
-    href: '/ai/',
-    detail: 'Platform AI and Workforce seats share the organization Credits pool.',
+    detail: 'AI agents work with your CRM leads, records, and operations in ATW One.',
   },
   {
     title: 'Directory',
     href: '/systems/directory/',
-    detail: 'Identity and access for who can open Workforce and related systems.',
+    detail: 'Identity and access for the people in your organization, including who can open Workforce.',
   },
   {
-    title: 'Hub and Orbit',
-    href: '/hub/',
-    detail:
-      'Hub is included with every plan and connects Orbit, Google Workspace, Microsoft Teams, and Outlook. Orbit Mail, Calendar, and Meetings are live.',
+    title: 'ATW AI',
+    href: '/ai/',
+    detail: 'ATW AI and Workforce agents share the same organization Credits pool.',
   },
-];
+  {
+    title: 'ATW Hub',
+    href: '/hub/',
+    detail: 'One inbox that connects ATW Orbit, Google Workspace, Microsoft Teams, and Outlook. Included with every plan.',
+  },
+] as const;
+
+const icons: Record<string, string> = {
+  role: 'M12 3v3M7 8h10a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zM9 13h.01M15 13h.01M9.5 16h5',
+  shield: 'M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6zM9 12l2 2 4-4',
+  play: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM10 8.5l5.5 3.5-5.5 3.5z',
+  review: 'M9 4h6v3H9zM7 5H5v16h14V5h-2M8.5 13l2.5 2.5 4.5-5',
+  crm: 'M4 19V9M10 19V5M16 19v-7M3 19h18M15 5l3-2 3 2',
+  inbox: 'M3 13l3-8h12l3 8v6H3zM3 13h5l1.5 2.5h5L16 13h5',
+  report: 'M5 3h10l4 4v14H5zM15 3v4h4M8 17v-4M12 17V9M16 17v-6',
+  approve: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM16 11l2 2 4-4',
+  one: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
+  directory: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6.5 18.5a6 6 0 0 1 11 0',
+  ai: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z',
+  hub: 'M4 5h16v11H8l-4 4zM8 9h8M8 12h5',
+};
+
+const connectionIcons = ['one', 'directory', 'ai', 'hub'];
+
+const externalConnections = [
+  'Zoho CRM',
+  'HubSpot',
+  'Salesforce',
+  'PostgreSQL',
+  'MySQL',
+  'Remote MCP Servers',
+  'Custom REST APIs',
+  'Incoming and Outgoing Webhooks',
+] as const;
+
+const primaryBtn =
+  'inline-flex items-center justify-center rounded-md bg-[#5b9bff] px-5 py-3 text-sm font-semibold text-[#06101c] transition hover:brightness-110';
+const secondaryBtn =
+  'inline-flex items-center justify-center rounded-md border border-white/25 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/5';
+const eyebrow = 'text-xs font-semibold uppercase tracking-[0.24em] text-[#7ee0ff]';
+const glass =
+  'rounded-2xl border border-white/12 bg-[#0d1a2e]/70 shadow-[0_0_50px_rgba(91,155,255,0.10)] backdrop-blur-sm';
+const iconTile =
+  'flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#5b9bff]/30 bg-[#5b9bff]/10 text-[#7ee0ff]';
 ---
 
 <MarketingLayout
-  title="ATW Workforce | AI agents next to ATW One"
-  description="ATW Workforce is where AI agents take on routine business work alongside your team. Sibling product to ATW One on the same Credits pool. workforce.atw.net is the same app as agents.atw.net."
+  title="ATW Workforce | Autonomous AI Agents for Your Business"
+  description="Hire autonomous AI agents with ATW Workforce. AI agents run real work for your team inside the rules, approvals, and daily Credits budgets you set. Included in the 14-Day Free Trial."
   canonical="https://atw.net/workforce/"
   jsonLd={faqPageJsonLd('/workforce/', faqs)}
 >
-  <ProductSystemPage
-    headline="AI agents that take on routine work alongside your team"
-    lead={WORKFORCE.oneLiner}
-    brandWordmark={PRODUCT_MARKS.workforce.wordmark!}
-    primaryCta={{ label: WORKFORCE.consoleLabel, href: PRODUCT.workforce }}
-    secondaryCta={{ label: 'Explore ATW One', href: '/one/' }}
-    statusChip={WORKFORCE.comingOnlineLabel}
-    statusNote={WORKFORCE.comingOnlineNote}
-    capabilitiesIntro={WORKFORCE.siblingNote}
-    capabilities={capabilities}
-    connections={connections}
-    faqs={faqs}
-    trialNote={WORKFORCE.trialNote}
-    showTrialCta={true}
-  />
+  <div class="workforce-page" data-workforce-page>
+    <!-- Hero: split video hero -->
+    <section class="relative overflow-hidden border-b border-white/10 pb-10 pt-8 sm:pb-12 sm:pt-10 lg:pb-12 lg:pt-10">
+      <div
+        class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_15%_0%,rgba(91,155,255,0.22),transparent_52%),radial-gradient(ellipse_at_90%_10%,rgba(126,224,255,0.12),transparent_48%)]"
+        aria-hidden="true"
+      />
+      <div
+        class="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(126,224,255,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(126,224,255,0.04)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:linear-gradient(to_bottom,black_0%,transparent_78%)]"
+        aria-hidden="true"
+      />
+      <div class="xl-container relative z-10 px-4">
+        <div class="mx-auto grid max-w-[90rem] items-center gap-8 lg:grid-cols-2 lg:gap-10 xl:gap-14">
+          <div class="min-w-0">
+            <div class="mb-5 flex items-center">
+              <picture>
+                <source srcset="/images/logo/atw-workforce-wordmark-v3.webp" type="image/webp" />
+                <source srcset="/images/logo/atw-workforce-wordmark-v3.svg" type="image/svg+xml" />
+                <img
+                  src={workforceMark.wordmark!.png}
+                  alt={workforceMark.wordmark!.alt}
+                  width={workforceMark.wordmark!.width}
+                  height={workforceMark.wordmark!.height}
+                  class:list={[HERO_LOGO_CLASS, 'max-w-[min(100%,20rem)] sm:max-w-[22rem]']}
+                  loading="eager"
+                  fetchpriority="high"
+                  decoding="async"
+                />
+              </picture>
+            </div>
+            <p class={eyebrow}>Flagship Product</p>
+            <h1 class="mt-3 font-heading text-[1.85rem] font-semibold leading-[1.1] tracking-tight text-white sm:text-4xl lg:text-[2.5rem] xl:text-[2.75rem]">
+              Autonomous AI Agents Working Inside Your Business
+            </h1>
+            <p class="mt-4 max-w-xl text-base leading-relaxed text-[#c5d0e0] sm:mt-5 sm:text-lg">
+              Hire autonomous AI agents that run real work for your team, with no time off, no sick days, and consistent
+              execution inside the rules and budgets you set. Hire unlimited AI agents, and every run draws from your
+              organization's shared Credits pool.
+            </p>
+            <div class="mt-7 flex flex-wrap gap-3 sm:mt-8">
+              <a href={livePath('/trial/')} class={primaryBtn}>Start 14-Day Free Trial</a>
+              <a href={livePath('/book/')} class={secondaryBtn}>Book a Call</a>
+            </div>
+          </div>
+
+          <div class="relative min-w-0">
+            <div class="pointer-events-none absolute -inset-3 rounded-3xl bg-[#5b9bff]/25 blur-3xl" aria-hidden="true" />
+            <figure class="relative m-0 overflow-hidden rounded-2xl border border-white/12 bg-[#0a1526]/90 shadow-[0_0_60px_rgba(91,155,255,0.12)]">
+              <div class="relative aspect-video w-full bg-[#040b16]">
+                <video
+                  class="block h-full w-full object-contain"
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  preload="auto"
+                  poster="/videos/hero/workforce-hero-poster-v1.webp"
+                  width="1280"
+                  height="720"
+                  aria-label="ATW Workforce workflow view: an AI agent moves an inbound request through CRM update, follow-up draft, approval request, and completion under guardrails"
+                  disablepictureinpicture
+                  data-workforce-hero-video
+                >
+                  <source src="/videos/hero/workforce-hero-loop-v1.mp4" type="video/mp4" />
+                </video>
+              </div>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-step workflow -->
+    <section class="border-b border-white/10 py-14 sm:py-16 lg:py-20" data-preview-animate>
+      <div class="xl-container px-4">
+        <div class="mx-auto max-w-3xl text-center">
+          <p class={eyebrow}>How It Works</p>
+          <h2 class="mt-3 font-heading text-2xl font-semibold tracking-tight text-white sm:text-3xl lg:text-4xl">
+            How Hiring an AI Agent Works
+          </h2>
+          <p class="mt-4 text-base leading-relaxed text-[#c5d0e0]">
+            Every AI agent you hire follows the same path, from the role you define to the review your team keeps.
+          </p>
+        </div>
+
+        <ol class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+          {
+            steps.map((step, i) => (
+              <li class:list={[glass, 'relative flex h-full flex-col p-5 sm:p-6']}>
+                <div class="flex items-center justify-between">
+                  <span class={iconTile}>
+                    <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d={icons[step.icon]} />
+                    </svg>
+                  </span>
+                  <span class="font-heading text-3xl font-semibold tabular-nums text-[#5b9bff]/60" aria-hidden="true">
+                    0{i + 1}
+                  </span>
+                </div>
+                <h3 class="mt-5 font-heading text-lg font-semibold text-white">
+                  <span class="sr-only">Step {i + 1}: </span>{step.title}
+                </h3>
+                <p class="mt-2 text-sm leading-relaxed text-[#a8b6c9]">{step.detail}</p>
+              </li>
+            ))
+          }
+        </ol>
+
+        <p class="mx-auto mt-8 max-w-2xl text-center text-sm leading-relaxed text-[#a8b6c9]">
+          ATW Workforce is live today and included in the 14-Day Free Trial, with 150,000 Credits and no credit card
+          required. Hire unlimited AI agents, with no per-agent fee.
+        </p>
+      </div>
+    </section>
+
+    <!-- Balanced flagship showcase -->
+    <section id="workforce-showcase" class="scroll-mt-28 border-b border-white/10 bg-[#0a1220]/40 py-14 sm:py-16 lg:py-20" data-preview-animate>
+      <div class="xl-container px-4">
+        <div class:list={[glass, 'p-5 sm:p-8 lg:p-10']}>
+          <div class="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
+            <div class="relative order-2 overflow-hidden rounded-xl border border-white/12 bg-[#040b16] lg:order-1">
+              <picture>
+                <source srcset="/images/workforce/workforce-flagship.webp" type="image/webp" />
+                <img
+                  src="/images/workforce/workforce-flagship.png"
+                  alt="Connected AI workflow nodes across a dark operations canvas"
+                  width="1280"
+                  height="720"
+                  class="aspect-video h-auto w-full object-cover"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+            </div>
+            <div class="order-1 lg:order-2">
+              <p class={eyebrow}>Built for Everyday Business Work</p>
+              <h2 class="mt-3 font-heading text-2xl font-semibold tracking-tight text-white sm:text-3xl lg:text-4xl">
+                AI Agents That Run Real Work for Your Team
+              </h2>
+              <p class="mt-4 max-w-xl text-base leading-relaxed text-[#c5d0e0]">
+                Hire autonomous AI agents that run real work for your team, from pipeline follow-ups to inbox triage and
+                reporting. Hire unlimited agents with no time off and consistent execution, while you set the rules,
+                approvals, and daily Credits budgets.
+              </p>
+              <div class="mt-7 flex flex-wrap gap-3">
+                <a href={livePath('/trial/')} class={primaryBtn}>Start 14-Day Free Trial</a>
+                <a href={livePath('/book/')} class={secondaryBtn}>Book a Call</a>
+              </div>
+            </div>
+          </div>
+
+          <ul class="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {
+              capabilities.map((item) => (
+                <li class="rounded-xl border border-white/10 bg-[#0a1526]/80 p-4">
+                  <div class="flex items-center gap-2.5">
+                    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#5b9bff]/30 bg-[#5b9bff]/10 text-[#7ee0ff]">
+                      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d={icons[item.icon]} />
+                      </svg>
+                    </span>
+                    <h3 class="font-heading text-sm font-semibold text-white">{item.title}</h3>
+                  </div>
+                  <p class="mt-2.5 text-sm leading-relaxed text-[#a8b6c9]">{item.detail}</p>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Connections -->
+    <section class="border-b border-white/10 py-14 sm:py-16 lg:py-20" data-preview-animate>
+      <div class="xl-container px-4">
+        <div class="mx-auto max-w-3xl text-center">
+          <p class={eyebrow}>Connected ATW Software</p>
+          <h2 class="mt-3 font-heading text-2xl font-semibold tracking-tight text-white sm:text-3xl lg:text-4xl">
+            How Workforce Connects to ATW
+          </h2>
+          <p class="mt-4 text-base leading-relaxed text-[#c5d0e0]">
+            Workforce sits beside ATW One, Directory, and ATW AI on shared identity and one organization Credits pool.
+          </p>
+        </div>
+        <div class:list={[glass, 'mt-10 p-5 sm:p-8']} data-workforce-tools>
+          <div class="grid gap-6 lg:grid-cols-2 lg:gap-10">
+            <div>
+              <h3 class="font-heading text-lg font-semibold text-white">Built-In Tools</h3>
+              <p class="mt-2 text-sm leading-relaxed text-[#a8b6c9]">
+                Every agent can work with ATW One CRM leads, records, and operations, live Web Search and Web Fetch,
+                Knowledge bases, Memory, and Requests for human approvals and escalations. Agent email drafts go to
+                Requests for a person to approve before they are sent.
+              </p>
+            </div>
+            <div>
+              <h3 class="font-heading text-lg font-semibold text-white">External Connections</h3>
+              <p class="mt-2 text-sm leading-relaxed text-[#a8b6c9]">
+                Connect agents to the systems your business already runs on.
+              </p>
+              <ul class="mt-3 flex flex-wrap gap-2">
+                {
+                  externalConnections.map((name) => (
+                    <li class="rounded-md border border-[#5b9bff]/30 bg-[#5b9bff]/10 px-2.5 py-1 text-xs font-semibold text-[#cfe3ff]">
+                      {name}
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+          </div>
+        </div>
+        <ul class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {
+            connections.map((item, i) => (
+              <li class:list={[glass, 'h-full']}>
+                <a href={item.href} class="group flex h-full flex-col p-5 transition hover:bg-white/[0.03] sm:p-6">
+                  <span class={iconTile}>
+                    <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d={icons[connectionIcons[i]]} />
+                    </svg>
+                  </span>
+                  <h3 class="mt-4 font-heading text-lg font-semibold text-white group-hover:text-[#7ee0ff]">{item.title}</h3>
+                  <p class="mt-2 text-sm leading-relaxed text-[#a8b6c9]">{item.detail}</p>
+                  <span class="mt-auto pt-4 text-sm font-semibold text-[#7ee0ff]">Learn More &rarr;</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="border-b border-white/10 bg-[#0a1220]/40 py-14 sm:py-16 lg:py-20" data-preview-animate>
+      <div class="xl-container px-4">
+        <div class="mx-auto max-w-3xl text-center">
+          <p class={eyebrow}>Questions</p>
+          <h2 class="mt-3 font-heading text-2xl font-semibold tracking-tight text-white sm:text-3xl lg:text-4xl">
+            ATW Workforce FAQ
+          </h2>
+        </div>
+        <div class="mx-auto mt-10 grid max-w-6xl grid-cols-1 gap-4 md:grid-cols-2">
+          {
+            faqs.map((faq) => (
+              <details class:list={[glass, 'group p-5 sm:p-6']}>
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-heading text-base font-semibold text-white sm:text-lg">
+                  <h3 class="font-heading text-base font-semibold text-white sm:text-lg">{faq.q}</h3>
+                  <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/20 text-[#7ee0ff] transition group-open:rotate-45" aria-hidden="true">
+                    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                      <path d="M12 5v14M5 12h14" />
+                    </svg>
+                  </span>
+                </summary>
+                <p class="mt-3 text-sm leading-relaxed text-[#a8b6c9]">{faq.a}</p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing CTA -->
+    <section class="relative overflow-hidden py-16 sm:py-20" data-preview-animate>
+      <div
+        class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(91,155,255,0.18),transparent_60%)]"
+        aria-hidden="true"
+      />
+      <div class="xl-container relative px-4">
+        <div class:list={[glass, 'mx-auto max-w-4xl px-6 py-10 text-center sm:px-10 sm:py-12']}>
+          <h2 class="font-heading text-2xl font-semibold tracking-tight text-white sm:text-3xl lg:text-4xl">
+            Hire Autonomous AI Agents for Your Team
+          </h2>
+          <p class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-[#c5d0e0]">
+            Start the 14-Day Free Trial with 150,000 Credits and no credit card required, or book a call to see how ATW
+            Workforce can run real work for your team.
+          </p>
+          <div class="mt-8 flex flex-wrap justify-center gap-3">
+            <a href={livePath('/trial/')} class={primaryBtn}>Start 14-Day Free Trial</a>
+            <a href={livePath('/book/')} class={secondaryBtn}>Book a Call</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
 </MarketingLayout>
+
+<script>
+  function initWorkforceHeroVideo() {
+    const video = document.querySelector<HTMLVideoElement>('[data-workforce-hero-video]');
+    if (!video) return;
+    video.muted = true;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) {
+      video.autoplay = false;
+      video.pause();
+      try {
+        video.currentTime = 0;
+      } catch {}
+      return;
+    }
+    const playing = video.play();
+    if (playing) playing.catch(() => {});
+  }
+
+  initWorkforceHeroVideo();
+  document.addEventListener('astro:page-load', initWorkforceHeroVideo);
+</script>
+
+<style>
+  .workforce-page details > summary::-webkit-details-marker {
+    display: none;
+  }
+</style>

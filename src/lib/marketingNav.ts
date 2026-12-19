@@ -249,9 +249,9 @@ export const marketingSystems: MarketingSystem[] = [
     apps: [
       {
         id: 'workforce-seats',
-        title: 'Agent seats',
+        title: 'AI Agents',
         href: '/workforce/',
-        summary: 'Named seats with goals, limits, and approval modes (in build).',
+        summary: 'Hire autonomous AI agents with Jobs, Rules, and per-action approvals.',
         modules: [
           { title: 'Overview', href: '/workforce/' },
           {
@@ -295,7 +295,7 @@ export const marketingSystems: MarketingSystem[] = [
         id: 'with-workforce',
         title: 'With Workforce',
         href: '/workforce/',
-        summary: 'Named agent seats that share the same Credits pool as ATW AI.',
+        summary: 'Autonomous AI agents that share the same Credits pool as ATW AI.',
         modules: [
           { title: 'Workforce', href: '/workforce/' },
           { title: 'CRM', href: '/erp/apps/crm' },

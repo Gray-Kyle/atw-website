@@ -25,7 +25,7 @@ export const ONE_FAQS = [
   },
   {
     q: 'How does ATW Workforce relate to One?',
-    a: 'ATW Workforce is a first-class ATW system beside One, Directory, and ATW AI (not a CRM or Finance submodule inside One). Named AI agent seats share the same organization Credits and base-tier model. Seats and approval modes are in build; live agent runtime is not claimed yet.',
+    a: 'ATW Workforce is a first-class ATW system beside One, Directory, and ATW AI (not a CRM or Finance submodule inside One). You hire autonomous AI agents that run real work for your team, and they share the same organization Credits pool. Workforce is live today and included in the 14-Day Free Trial.',
   },
   {
     q: 'Who builds and supports ATW One?',

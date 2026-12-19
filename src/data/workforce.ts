@@ -1,55 +1,50 @@
 /**
  * ATW Workforce marketing facts for design-preview Option B.
- * Product-truth from @ATW (authoritative). Workforce is a sibling system
- * beside One, Directory, and ATW AI (not a One CRM/Finance submodule).
- * Console: workforce.atw.net (same app as agents.atw.net, renamed from Agents).
+ * Product truth from @ATW Workforce (workforce.atw.net, live in production).
+ * Workforce is a sibling system beside One, Directory, and ATW AI
+ * (not a One CRM/Finance submodule). Console: workforce.atw.net.
  *
- * Do NOT claim live today: no agent runtime in production; seats/org still
- * demo/seed; checkout/billing/connections stubs; no verified autonomous
- * email/SMS/send or record-write from Workforce; runtime enforcement of
- * approval/caps/budget not verified.
+ * Live today: unlimited autonomous AI agents per organization, Jobs, Rules,
+ * Stop Conditions, Knowledge, Memory, per-action permissions (Off, Approval,
+ * On), daily Credits budgets on scheduled Jobs, Requests inbox, run timelines.
+ * Included in the 14-Day Free Trial. Never quote a per-Credit rate here.
  */
 
 export const WORKFORCE = {
   eyebrow: 'ATW Workforce',
   /** Approved one-liner */
   oneLiner:
-    "ATW Workforce is where your team's AI agents live next to One: named seats with goals, limits, and human oversight, billed in the same Credits pool.",
-  /** Punchier aspiration for hero-adjacent framing; pair with coming-online language */
-  aspiration:
-    'Put a Role on Autopilot Inside ATW: Agents Work Next to One, Under Your Limits',
+    "ATW Workforce is where you hire autonomous AI agents that run real work for your team, with no time off and consistent execution inside the rules and budgets you set, billed from the same Credits pool.",
+  /** Punchier framing for hero-adjacent heading */
+  aspiration: 'Hire Autonomous AI Agents That Run Real Work for Your Team',
   autopilotHonest:
-    "Set a role's goal and limits, then choose how much it can do without you: draft only, approve once, or auto within caps. Overseer (planned) catches anything that needs a person.",
-  comingOnlineLabel: 'Coming online',
-  inBuildLabel: 'In build',
-  comingOnlineNote:
-    'Named agent seats and approval modes are in build. Live agent runtime and production Workforce runs are not claimed yet.',
+    'Give each agent a Job, Rules, Stop Conditions, Knowledge, and Memory, then set each action to Off, Approval, or On. Scheduled Jobs use a daily Credits budget and auto-pause if the cap is reached.',
   siblingNote:
-    'Workforce sits beside One, Directory, and ATW AI as a first-class ATW system on the same organization Credits and base-tier model.',
-  trialNote: 'The 14-day Trial includes ATW One, Workforce, Directory, and ATW AI.',
+    'Workforce sits beside One, Directory, and ATW AI as a first-class ATW system on the same organization Credits and base-tier model. Hire unlimited AI agents, with no per-agent fee.',
+  trialNote: 'ATW Workforce is live today, and the 14-Day Free Trial includes ATW One, Workforce, Directory, and ATW AI.',
   approvalModes: [
     {
-      title: 'Draft and Review',
-      detail: 'Agents prepare work; a person approves before anything goes out.',
+      title: 'Off',
+      detail: 'The agent cannot take this action at all.',
     },
     {
-      title: 'Approve Once, Then Run Within Limits',
-      detail: 'Clear the plan once, then the seat continues inside daily and monthly caps.',
+      title: 'Approval',
+      detail: 'The action waits in the Requests inbox for a person to approve or deny. Outbound email drafts default to Approval.',
     },
     {
-      title: 'Fully Automatic Within Limits',
-      detail: 'Run inside goal, tone, CTA, action, and budget caps you set.',
+      title: 'On',
+      detail: 'The agent takes this action on its own, inside the Rules and daily Credits budget you set.',
     },
   ],
   safeBullets: [
-    'Named AI agent seats with goal, tone, CTA, daily action limit, monthly budget, and approval mode',
-    'Approval modes: draft and review, approve once then run within limits, or fully automatic within limits',
-    'Escalation paths when work needs a person',
-    'Planned Overseer for catching anything outside limits',
-    'Runs are intended to meter as Workforce agent runs in Credits (plus AI tokens)',
+    'Unlimited autonomous AI agents per organization, with no per-agent fee',
+    'A Job, Rules, Stop Conditions, Knowledge, and Memory for each agent',
+    'Per-action permissions: Off, Approval, or On',
+    'A daily Credits budget on scheduled Jobs, with runs that auto-pause at the cap',
+    'A full timeline for every run, plus the Requests inbox for human approvals and escalations',
   ],
   consoleHref: 'https://workforce.atw.net/',
-  consoleLabel: 'Open Workforce console',
+  consoleLabel: 'Open Workforce Console',
   learnHref: '/workforce/',
-  learnLabel: 'Workforce overview',
+  learnLabel: 'Workforce Overview',
 } as const;

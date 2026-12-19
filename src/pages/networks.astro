@@ -39,16 +39,16 @@ const SERVICE_GROUPS = [
     eyebrow: 'Managed IT & endpoints',
     title: 'Day-to-Day IT for Your Team',
     intro:
-      'We administer Microsoft 365, Windows, Mac, iPhone, iPad, and other business platforms your company runs, with the same practical approach we bring to networks and security.',
+      'We administer Microsoft 365, Windows, Mac, iPhone, iPad, and other business platforms your company runs, including device management, Mobile Device Management (MDM) and Unified Endpoint Management (UEM), and remote support across Microsoft, Apple, and company devices.',
     services: [
       {
         title: 'Managed Microsoft and Apple Environments',
-        body: 'Administration and device management for Microsoft (Microsoft 365, Windows) and Apple (Mac, iPhone, iPad), plus other business products your teams rely on.',
+        body: 'Administration and device management for Microsoft (Microsoft 365, Windows) and Apple (Mac, iPhone, iPad), plus other business products your teams rely on, including Mobile Device Management (MDM) for phones and tablets.',
         icon: 'devices',
       },
       {
         title: 'Full IT Management System',
-        body: 'Centralized device management, updates, software deployment, asset inventory, user onboarding and offboarding, and day-to-day IT support.',
+        body: 'Centralized device management and Unified Endpoint Management (UEM), updates, software deployment, asset inventory, user onboarding and offboarding, and remote support for day-to-day IT.',
         icon: 'settings',
       },
       {
@@ -100,6 +100,34 @@ const SERVICE_GROUPS = [
         icon: 'air',
       },
     ],
+  },
+] as const;
+
+const INSTALL_SERVICES = [
+  {
+    title: 'Structured Network Cable Runs',
+    body: 'Cat6 and Cat6A drops, patch panel termination, labeling, and testing for clean, reliable connections at every desk and device.',
+    icon: 'cable',
+  },
+  {
+    title: 'Network and Server Rack Installs',
+    body: 'New rack builds, switch and gateway mounting, cable cleanup, and UPS and power organization.',
+    icon: 'rack',
+  },
+  {
+    title: 'Security Camera Installation',
+    body: 'Interior and exterior mounting, aiming, PoE cabling, and NVR setup.',
+    icon: 'camera',
+  },
+  {
+    title: 'Wi-Fi Access Point Mounting',
+    body: 'Ceiling and wall placement, site coverage tuning, and PoE handoff.',
+    icon: 'wifi',
+  },
+  {
+    title: 'Door Access Hardware Installation',
+    body: 'Readers, hubs, intercoms, and entry credentials installed and configured for your entrances.',
+    icon: 'door',
   },
 ] as const;
 
@@ -192,15 +220,19 @@ const jsonLd = [
   canonical="https://atw.net/networks"
   jsonLd={jsonLd}
 >
-  <section class="relative overflow-hidden border-b border-border">
+  <section class="relative overflow-hidden border-b border-white/10 pb-10 pt-8 sm:pb-12 sm:pt-10 lg:pb-12 lg:pt-10">
     <div
-      class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_15%_0%,rgba(91,155,255,0.2),transparent_52%),radial-gradient(ellipse_at_85%_20%,rgba(126,224,255,0.1),transparent_48%)]"
+      class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_15%_0%,rgba(91,155,255,0.22),transparent_52%),radial-gradient(ellipse_at_90%_10%,rgba(126,224,255,0.12),transparent_48%)]"
       aria-hidden="true"
     />
-    <div class="container relative py-12 md:py-16 lg:py-20">
-      <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
-        <div>
-          <div class="mb-4">
+    <div
+      class="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(126,224,255,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(126,224,255,0.04)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:linear-gradient(to_bottom,black_0%,transparent_78%)]"
+      aria-hidden="true"
+    />
+    <div class="xl-container relative z-10 px-4">
+      <div class="mx-auto grid max-w-[90rem] items-center gap-8 lg:grid-cols-2 lg:gap-10 xl:gap-14">
+        <div class="min-w-0">
+          <div class="mb-5 flex items-center">
             <picture>
               <source srcset="/images/logo/atw-networks-security-wordmark-v2.webp" type="image/webp" />
               <source srcset="/images/logo/atw-networks-security-wordmark-v2.svg" type="image/svg+xml" />
@@ -216,33 +248,34 @@ const jsonLd = [
               />
             </picture>
           </div>
-          <h1 class="mt-1 font-heading text-3xl font-semibold tracking-tight sm:text-4xl lg:text-[2.5rem]">
+          <p class="text-xs font-semibold uppercase tracking-[0.24em] text-[#7ee0ff]">Flagship Product</p>
+          <h1 class="mt-3 font-heading text-[1.85rem] font-semibold leading-[1.1] tracking-tight text-white sm:text-4xl lg:text-[2.5rem] xl:text-[2.75rem]">
             Managed IT, Networks, and Physical Security
           </h1>
-          <p class="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">
+          <p class="mt-4 max-w-xl text-base leading-relaxed text-[#c5d0e0] sm:mt-5 sm:text-lg">
             Homes and businesses get managed devices, reliable networks, security hardware, and monitored infrastructure. We
             assess your site, design on UniFi where it fits, administer Microsoft and Apple where you need it, install, hand
             off, and offer ongoing monitoring with alerts.
           </p>
-          <div class="mt-8 flex flex-wrap gap-3">
+          <div class="mt-7 flex flex-wrap gap-3 sm:mt-8">
             <a
               href="/book"
-              class="rounded-lg bg-[#5b9bff] px-6 py-3 text-sm font-semibold text-[#06101c] transition hover:brightness-110"
+              class="inline-flex items-center justify-center rounded-md bg-[#5b9bff] px-5 py-3 text-sm font-semibold text-[#06101c] transition hover:brightness-110"
             >
-              Book a site conversation
+              Book a Site Conversation
             </a>
             <a
               href="/contact"
-              class="rounded-lg border-2 border-border px-6 py-3 text-sm font-semibold text-foreground transition hover:bg-muted/30"
+              class="inline-flex items-center justify-center rounded-md border border-white/25 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/5"
             >
-              Contact us
+              Contact Us
             </a>
           </div>
           <ul class="mt-6 flex flex-wrap gap-2">
             {
               HERO_CHIPS.map((chip) => (
                 <li class="list-none">
-                  <span class="inline-block rounded-full border border-border bg-muted/30 px-3 py-1 text-xs font-medium text-muted-foreground">
+                  <span class="inline-block rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-[#c5d0e0]">
                     {chip}
                   </span>
                 </li>
@@ -250,27 +283,30 @@ const jsonLd = [
             }
           </ul>
         </div>
-        <figure class="relative m-0">
-          <div
-            class="pointer-events-none absolute -inset-2 rounded-2xl bg-[#5b9bff]/20 blur-2xl"
-            aria-hidden="true"
-          />
-          <div class="relative overflow-hidden rounded-2xl border border-white/15 bg-[#0d1a2e] shadow-xl shadow-black/30">
-            <picture>
-              <source srcset="/images/networks/hero-networks-security.webp" type="image/webp" />
-              <img
-                src="/images/networks/hero-networks-security.png"
-                alt="Business network rack, Wi-Fi access point, and security camera with blue network light trails in a modern space"
-                width={1280}
-                height={720}
-                class="block h-auto w-full"
-                loading="eager"
-                fetchpriority="high"
-                decoding="async"
-              />
-            </picture>
-          </div>
-        </figure>
+
+        <div class="relative min-w-0">
+          <div class="pointer-events-none absolute -inset-3 rounded-3xl bg-[#5b9bff]/25 blur-3xl" aria-hidden="true" />
+          <figure class="relative m-0 overflow-hidden rounded-2xl border border-white/12 bg-[#0a1526]/90 shadow-[0_0_60px_rgba(91,155,255,0.12)]">
+            <div class="relative aspect-video w-full bg-[#040b16]">
+              <video
+                class="block h-full w-full object-contain"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                poster="/videos/hero/networks-hero-poster-v1.webp"
+                width="1280"
+                height="720"
+                aria-label="ATW Networks & Security view: a business network rack, Wi-Fi access point, and security camera connected in a modern workspace"
+                disablepictureinpicture
+                data-networks-hero-video
+              >
+                <source src="/videos/hero/networks-hero-loop-v1.mp4" type="video/mp4" />
+              </video>
+            </div>
+          </figure>
+        </div>
       </div>
     </div>
   </section>
@@ -312,38 +348,13 @@ const jsonLd = [
 
   <section class="border-t border-border bg-muted/30 py-14 md:py-16">
     <div class="container">
-      <p class="text-xs font-semibold uppercase tracking-wide text-primary">{SERVICE_GROUPS[0].eyebrow}</p>
-      <h2 class="mt-2 text-2xl font-semibold sm:text-3xl">{SERVICE_GROUPS[0].title}</h2>
-      <p class="mt-2 max-w-2xl text-sm text-muted-foreground">{SERVICE_GROUPS[0].intro}</p>
-      <div class="mt-10 grid gap-10 lg:grid-cols-[1fr_1.05fr] lg:items-start">
-        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-1">
-          {
-            SERVICE_GROUPS[0].services.map((block) => (
-              <article class="rounded-xl border border-border bg-background p-5 shadow-sm">
-                <div class="mb-3 text-primary" aria-hidden="true">
-                  <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-                    {block.icon === 'devices' ? (
-                      <>
-                        <rect x="3" y="5" width="14" height="10" rx="1" />
-                        <path d="M7 19h6M10 15v4" />
-                      </>
-                    ) : block.icon === 'settings' ? (
-                      <>
-                        <circle cx="12" cy="12" r="3" />
-                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
-                      </>
-                    ) : (
-                      <path d="M12 3 4 7v6c0 5 3.5 8 8 8s8-3 8-8V7l-8-4Z" stroke-linejoin="round" />
-                    )}
-                  </svg>
-                </div>
-                <h3 class="text-lg font-semibold">{block.title}</h3>
-                <p class="mt-2 text-sm text-muted-foreground">{block.body}</p>
-              </article>
-            ))
-          }
+      <div class="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wide text-primary">{SERVICE_GROUPS[0].eyebrow}</p>
+          <h2 class="mt-2 text-2xl font-semibold sm:text-3xl">{SERVICE_GROUPS[0].title}</h2>
+          <p class="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">{SERVICE_GROUPS[0].intro}</p>
         </div>
-        <figure class="relative m-0 lg:order-first">
+        <figure class="relative m-0">
           <div class="overflow-hidden rounded-2xl border border-border bg-background shadow-md">
             <picture>
               <source srcset="/images/networks/managed-it-workspace.webp" type="image/webp" />
@@ -359,6 +370,33 @@ const jsonLd = [
             </picture>
           </div>
         </figure>
+      </div>
+      <div class="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+        {
+          SERVICE_GROUPS[0].services.map((block) => (
+            <article class="rounded-xl border border-border bg-background p-5 shadow-sm">
+              <div class="mb-3 text-primary" aria-hidden="true">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                  {block.icon === 'devices' ? (
+                    <>
+                      <rect x="3" y="5" width="14" height="10" rx="1" />
+                      <path d="M7 19h6M10 15v4" />
+                    </>
+                  ) : block.icon === 'settings' ? (
+                    <>
+                      <circle cx="12" cy="12" r="3" />
+                      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+                    </>
+                  ) : (
+                    <path d="M12 3 4 7v6c0 5 3.5 8 8 8s8-3 8-8V7l-8-4Z" stroke-linejoin="round" />
+                  )}
+                </svg>
+              </div>
+              <h3 class="text-lg font-semibold">{block.title}</h3>
+              <p class="mt-2 text-sm text-muted-foreground">{block.body}</p>
+            </article>
+          ))
+        }
       </div>
     </div>
   </section>
@@ -417,6 +455,71 @@ const jsonLd = [
           </article>
         ))
       }
+    </div>
+  </section>
+
+  <section id="on-site-installation" class="scroll-mt-28 border-t border-border py-14 md:py-16">
+    <div class="container">
+      <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wide text-primary">Installation & Cabling</p>
+          <h2 class="mt-2 text-2xl font-semibold sm:text-3xl">On-Site Installation Services</h2>
+          <p class="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+            We do the hands-on install, not just the management. Our team runs cable, builds racks, and mounts cameras, Wi-Fi access points, and door access hardware on site, then tests and documents the work.
+          </p>
+        </div>
+        <a href="/book" class="inline-flex shrink-0 items-center justify-center rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition hover:opacity-90">
+          Book a Site Assessment
+        </a>
+      </div>
+      <div class="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-6">
+        {
+          INSTALL_SERVICES.map((item, i) => (
+            <article class:list={['flex h-full flex-col rounded-xl border border-border bg-background p-5 shadow-sm lg:col-span-2', i >= 3 && 'lg:col-span-3', i === 4 && 'sm:col-span-2']}>
+              <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-lg border border-primary/30 bg-primary/10 text-primary" aria-hidden="true">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  {item.icon === 'cable' ? (
+                    <>
+                      <path d="M4 7h6a4 4 0 0 1 4 4v2a4 4 0 0 0 4 4h2" />
+                      <path d="M4 4v6M20 14v6" />
+                      <path d="M2 5h2M2 9h2M20 15h2M20 19h2" />
+                    </>
+                  ) : item.icon === 'rack' ? (
+                    <>
+                      <rect x="5" y="3" width="14" height="18" rx="1.5" />
+                      <path d="M8 7h8M8 11h8M8 15h8" />
+                      <path d="M14.5 7h.01M14.5 11h.01M14.5 15h.01" />
+                    </>
+                  ) : item.icon === 'camera' ? (
+                    <>
+                      <path d="M3 7h12l2 3v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" />
+                      <circle cx="10" cy="12" r="2.5" />
+                      <path d="M17 11l4-2v7l-4-2" />
+                      <path d="M5 7V5h5v2" />
+                    </>
+                  ) : item.icon === 'wifi' ? (
+                    <>
+                      <rect x="8" y="14" width="8" height="6" rx="1.5" />
+                      <path d="M12 17h.01" />
+                      <path d="M8.5 11a5 5 0 0 1 7 0" />
+                      <path d="M5.5 8a9 9 0 0 1 13 0" />
+                      <path d="M3 5a13 13 0 0 1 18 0" />
+                    </>
+                  ) : (
+                    <>
+                      <rect x="6" y="3" width="12" height="18" rx="2" />
+                      <path d="M9 8h6M9 11h6" />
+                      <circle cx="12" cy="16" r="1.5" />
+                    </>
+                  )}
+                </svg>
+              </div>
+              <h3 class="text-lg font-semibold">{item.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted-foreground">{item.body}</p>
+            </article>
+          ))
+        }
+      </div>
     </div>
   </section>
 
@@ -578,3 +681,25 @@ const jsonLd = [
     </p>
   </section>
 </MarketingLayout>
+
+<script>
+  function initNetworksHeroVideo() {
+    const video = document.querySelector<HTMLVideoElement>('[data-networks-hero-video]');
+    if (!video) return;
+    video.muted = true;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) {
+      video.autoplay = false;
+      video.pause();
+      try {
+        video.currentTime = 0;
+      } catch {}
+      return;
+    }
+    const playing = video.play();
+    if (playing) playing.catch(() => {});
+  }
+
+  initNetworksHeroVideo();
+  document.addEventListener('astro:page-load', initNetworksHeroVideo);
+</script>
