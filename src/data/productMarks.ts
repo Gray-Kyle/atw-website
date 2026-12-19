@@ -5,7 +5,7 @@
 
 export type ProductMark = {
   id: string;
-  /** Small UI mark for nav / cards (SVG) — suite 3-dot constellation */
+  /** Small UI mark for nav / cards (SVG), suite 3-dot constellation */
   icon?: string;
   /** Hero / card wordmark */
   wordmark?: {
@@ -104,6 +104,17 @@ export const PRODUCT_MARKS = {
       alt: 'ATW Agents logo',
       width: 1416,
       height: 411,
+    },
+  },
+  networks: {
+    id: 'networks',
+    icon: '/images/logo/atw-networks-security-icon.svg',
+    wordmark: {
+      webp: '/images/logo/atw-networks-security-wordmark.webp',
+      png: '/images/logo/atw-networks-security-wordmark.png',
+      alt: 'ATW Networks & Security logo',
+      width: 2051,
+      height: 804,
     },
   },
   workforce: {

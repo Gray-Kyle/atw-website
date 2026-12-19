@@ -1,8 +1,11 @@
 ---
 import MarketingLayout from '../layouts/MarketingLayout.astro';
 import CtaBand from '../components/marketing/CtaBand.astro';
+import { PRODUCT_MARKS, HERO_LOGO_CLASS } from '../data/productMarks';
 import { NETWORKS_CONNECTED_GROW, NETWORKS_CONNECTED_IT } from '../lib/sitePrimaryNav';
 import { faqPageJsonLd, serviceJsonLd } from '../lib/seo';
+
+const networksMark = PRODUCT_MARKS.networks;
 
 const PAGE_PATH = '/networks';
 
@@ -197,9 +200,24 @@ const jsonLd = [
     <div class="container relative py-12 md:py-16 lg:py-20">
       <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
         <div>
-          <p class="text-xs font-semibold uppercase tracking-[0.24em] text-primary">ATW Networks & Security</p>
-          <h1 class="mt-3 font-heading text-3xl font-semibold tracking-tight sm:text-4xl lg:text-[2.5rem]">
-            Managed IT, networks, and physical security
+          <div class="mb-4">
+            <picture>
+              <source srcset="/images/logo/atw-networks-security-wordmark.webp" type="image/webp" />
+              <source srcset="/images/logo/atw-networks-security-wordmark.svg" type="image/svg+xml" />
+              <img
+                src={networksMark.wordmark!.png}
+                alt={networksMark.wordmark!.alt}
+                width={networksMark.wordmark!.width}
+                height={networksMark.wordmark!.height}
+                class:list={[HERO_LOGO_CLASS, 'max-w-[min(100%,20rem)] sm:max-w-[22rem]']}
+                loading="eager"
+                fetchpriority="high"
+                decoding="async"
+              />
+            </picture>
+          </div>
+          <h1 class="mt-1 font-heading text-3xl font-semibold tracking-tight sm:text-4xl lg:text-[2.5rem]">
+            Managed IT, Networks, and Physical Security
           </h1>
           <p class="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">
             Homes and businesses get managed devices, reliable networks, security hardware, and monitored infrastructure. We
