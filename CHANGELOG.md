@@ -1,5 +1,10 @@
 # Changelog
 
+## 27.2.028 - 2026-12-19
+
+- Workforce: replace the small External Connections pills on `/workforce/` with a spread-out logo and icon grid of the live connections: Zoho CRM, HubSpot, Salesforce, PostgreSQL, MySQL, Remote MCP (Streamable HTTP), REST APIs (OAuth2 & Keys), Webhooks (HMAC-Signed), and And More (Custom Integrations). Icons are inline SVGs with no external image requests.
+- Workforce: move Built-In Tools (ATW One, Web Search & Fetch, Knowledge, Memory, Requests) into its own strip above External Connections so built-in tools and external platforms are clearly separated.
+
 ## 27.2.027 - 2026-12-19
 
 - Workforce: rewrite `/workforce/` around hiring autonomous AI agents that run real work for your team, with no time off, no sick days, and consistent execution inside the rules and budgets you set. ATW Workforce is described as live today and included in the 14-Day Free Trial, and every "in build", "early access", "named agent seat", and "designed to" phrase is removed.
