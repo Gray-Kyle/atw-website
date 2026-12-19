@@ -1,5 +1,12 @@
 # Changelog
 
+## 27.2.026 - 2026-12-19
+
+- Sitewide: remove every "Coming Online" label, badge, and phrase for ATW Workforce, per Kyle's direction. On `/workforce/`, the hero eyebrow now reads "Flagship Product", the meta, Open Graph, and Twitter descriptions drop "Coming online", and the "Is ATW Workforce Available Today?" FAQ answer (including its FAQ JSON-LD) and the note under "How an AI Agent Seat Works" now say that named agent seats and approval modes for ATW Workforce are in build, with the same early access and free trial pointers.
+- Home: rename the fourth Workforce highlight card from "Coming Online" to "Early Access" (its detail text is unchanged).
+- One: remove the "Coming online" badge beside the ATW Workforce one-liner on `/one/`, and remove the "Coming online" pill and the "coming online" note from the Workforce section on `/one/` (the "In build" pill stays).
+- Cleanup: remove the unused "coming-online" status fields and badge markup in the Option B data and components, and the unused Workforce badge in the unused TwoProductFlagship component. Orbit "Coming Soon" labels for Messaging, Docs, Spreadsheets, and Presentations are unchanged.
+
 ## 27.2.025 - 2026-12-19
 
 - Networks: upgrade the `/networks/` hero to the split video hero used on `/workforce/`. The left side keeps the stacked ATW Networks & Security logo, headline, copy, and CTAs, and the right side plays the looping Networks & Security video in a clean 16:9 frame with no caption overlay. The video pauses and shows its poster when reduced motion is preferred.

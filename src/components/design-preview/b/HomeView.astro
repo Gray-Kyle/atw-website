@@ -46,7 +46,7 @@ const workforceHighlights = [
     icon: 'credits',
   },
   {
-    title: 'Coming Online',
+    title: 'Early Access',
     detail: 'Named agent seats and approval modes are in build. Talk with us about early access.',
     icon: 'clock',
   },
@@ -314,11 +314,6 @@ const glass =
                       <span class="flex flex-wrap items-center gap-2">
                         <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#5b9bff]" aria-hidden="true" />
                         <span class="font-heading text-sm font-semibold text-white group-hover:text-[#7ee0ff]">{includedTitle[item.id] ?? item.title}</span>
-                        {item.status === 'coming-online' ? (
-                          <span class="rounded border border-[#5b9bff]/35 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7ee0ff]">
-                            Coming Online
-                          </span>
-                        ) : null}
                         {item.notInTrial ? (
                           <span class="rounded border border-white/15 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#a8b6c9]">
                             Not in Trial
