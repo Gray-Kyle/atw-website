@@ -1,5 +1,9 @@
 # Changelog
 
+## 27.2.030 - 2026-12-19
+
+- Workforce: update the Built-In Tools copy on /workforce/ to list the live built-in tools (Web Search, Web Fetch, public page browsing, Self-Scheduling, Vault, Requests, live Run Feed and audit trail, ATW Artifacts shared org storage, email via ATW Mail or connected mail with approval drafts, ATW One when used) and how agents reach on-premises systems.
+
 ## 27.2.029 - 2026-12-19
 
 - Workforce: rename the /workforce/ section heading "How Workforce Connects to ATW" to "How Workforce Connects" and change its eyebrow to "Connections".
