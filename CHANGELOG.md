@@ -1,5 +1,10 @@
 # Changelog
 
+## 27.2.033 - 2026-12-19
+
+- Workforce: rewrite the four "How Hiring an AI Agent Works" steps on /workforce/ in plain-English, customer-facing copy.
+- Sitewide: replace the Orbit announcement top bar with "ATW Networks & Security and ATW Workforce are live: managed business networks, physical security, and autonomous AI agents for your team." plus Explore Networks (/networks/) and Explore Workforce (/workforce/) links, and use a new dismiss key so visitors who dismissed the old bar see the new one.
+
 ## 27.2.032 - 2026-12-19
 
 - Home: set the split hero auto-advance from 6 seconds to 8 seconds, matching the 8-second hero video loops.

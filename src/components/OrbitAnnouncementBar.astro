@@ -1,7 +1,7 @@
 ---
 /**
- * Sitewide announcement: ATW Orbit status (live apps vs Coming Soon).
- * Replaces the former ATW ERP beta top bar.
+ * Sitewide announcement: ATW Networks & Security and ATW Workforce are live.
+ * Replaces the former ATW Orbit live-apps top bar.
  */
 ---
 
@@ -12,13 +12,25 @@
 >
   <div class="xl-container flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-2.5">
     <p class="min-w-0 flex-1 text-sm leading-snug sm:text-[0.9375rem]">
-      <span class="font-semibold text-white">ATW Orbit:</span>
+      <span class="font-semibold text-white">ATW Networks &amp; Security and ATW Workforce</span>
       {' '}
       <span class="text-[#c5d0e0]"
-        >Mail, Calendar, and Meetings are live. Docs, Spreadsheets, Presentations, and Messaging are Coming Soon.</span
+        >are live: managed business networks, physical security, and autonomous AI agents for your team.</span
       >
       {' '}
-      <a href="/orbit/" class="font-semibold text-[#7ee0ff] underline-offset-2 hover:underline">About ATW Orbit</a>
+      <span class="inline-flex flex-wrap items-center gap-x-2 gap-y-1">
+        <a
+          href="/networks/"
+          class="inline-block whitespace-nowrap font-semibold text-[#7ee0ff] underline-offset-2 hover:underline"
+          >Explore Networks</a
+        >
+        <span aria-hidden="true" class="text-[#a8b6c9]">·</span>
+        <a
+          href="/workforce/"
+          class="inline-block whitespace-nowrap font-semibold text-[#7ee0ff] underline-offset-2 hover:underline"
+          >Explore Workforce</a
+        >
+      </span>
     </p>
     <button
       type="button"
@@ -38,7 +50,7 @@
 <script is:inline>
   (function () {
     try {
-      if (localStorage.getItem('atw-orbit-announce-dismissed') === '1') {
+      if (localStorage.getItem('atw-flagship-announce-dismissed') === '1') {
         document.documentElement.dataset.hideOrbitAnnounceBar = '1';
       }
     } catch (_) {}
@@ -56,7 +68,7 @@
     const dismiss = root.querySelector('[data-orbit-announce-dismiss]');
     dismiss?.addEventListener('click', () => {
       try {
-        localStorage.setItem('atw-orbit-announce-dismissed', '1');
+        localStorage.setItem('atw-flagship-announce-dismissed', '1');
       } catch (_) {}
       document.documentElement.dataset.hideOrbitAnnounceBar = '1';
       root.hidden = true;
