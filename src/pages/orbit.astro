@@ -22,7 +22,7 @@ const faqs = [
   },
   {
     q: 'How do I learn more?',
-    a: 'See /pricing for the ATW plan that includes Orbit and Hub, or contact us. The trial includes ATW One, Workforce, Directory, and ATW AI only. Mail, Orbit mailboxes, and Sandbox are not part of the trial.',
+    a: 'See the Pricing page for the ATW plan that includes Orbit and Hub, or contact us. The trial includes ATW One, Workforce, Directory, and ATW AI only. Mail, Orbit mailboxes, and Sandbox are not part of the trial.',
   },
 ] as const;
 ---
@@ -35,7 +35,7 @@ const faqs = [
 >
   {
     designVariant === 'b' ? (
-      <OrbitView />
+      <OrbitView faqs={[...faqs]} />
     ) : (
       <SystemMarketingPage
         systemId="workspace"

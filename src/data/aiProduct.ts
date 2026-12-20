@@ -25,7 +25,7 @@ export const AI_PRODUCT = {
     {
       title: 'Human oversight',
       detail:
-        'Keep people in the loop for anything that needs judgment. Pair with Workforce seats when you want named agent roles with limits.',
+        'Keep people in the loop for anything that needs judgment. Pair with ATW Workforce when you want autonomous AI agents running routine work inside the rules and budgets you set.',
     },
     {
       title: 'Built into ATW',
@@ -42,7 +42,8 @@ export const AI_PRODUCT = {
     {
       title: 'ATW Workforce',
       href: '/workforce/',
-      detail: 'Named agent seats for routine work sit beside One and share the Credits pool with ATW AI.',
+      detail:
+        'Hire unlimited autonomous AI agents for routine work beside One, with no per-agent fee, sharing the Credits pool with ATW AI.',
     },
     {
       title: 'Directory',

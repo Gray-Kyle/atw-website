@@ -50,7 +50,11 @@ const crumbs = breadcrumbListJsonLd([
       <OneViewB />
     ) : (
       <>
-        <PageHero eyebrow={ERP_HERO.badge} title={`${ERP_HERO.headlineLead} ${ERP_HERO.headlineAccent}`} description={ERP_HERO.subhead}>
+        <PageHero
+          eyebrow={ERP_HERO.badge}
+          title="The AI-Powered ERP & CRM That Keeps Your Business in One Place"
+          description={ERP_HERO.subhead}
+        >
           <div class="mt-8 flex flex-wrap justify-center gap-3">
             <a href="/trial/" class="rounded-lg bg-brand-navy px-6 py-3 text-sm font-semibold text-white">Start {ERP_TRIAL_LABEL}</a>
             <a href={PRODUCT.one} class="rounded-lg border-2 border-brand-navy px-6 py-3 text-sm font-semibold text-brand-ink">Open One app</a>
@@ -102,7 +106,7 @@ const crumbs = breadcrumbListJsonLd([
           </div>
         </section>
 
-        <CtaBand title="See ATW One in production" description="Start a trial or book a walkthrough with our team.">
+        <CtaBand title="See ATW One in Production" description="Start a trial or book a walkthrough with our team.">
           <a href="/trial/" class="rounded-lg bg-white px-6 py-3 text-sm font-semibold text-brand-navy">Free trial</a>
           <a href="/book/" class="rounded-lg border border-white/40 px-6 py-3 text-sm font-semibold text-white">Book a call</a>
         </CtaBand>

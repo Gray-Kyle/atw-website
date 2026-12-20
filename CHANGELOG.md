@@ -1,5 +1,12 @@
 # Changelog
 
+## 27.2.031 - 2026-12-19
+
+- Networks: reorder /networks/ sections, expand FAQ to eight questions, polish copy (Infrastructure intro, How We Work timeline, install card layout, Coming Soon heading), Title Case meta and CTAs, trailing slashes on internal links, and rebuild the connected grid as nine uniform Option B cards via `NETWORKS_CONNECTED`.
+- AI: remove Workforce seat phrasing on /ai/ and in `aiProduct.ts`; align home flagship Workforce copy.
+- One: Title Case H1 on /one/ only, remove duplicate Workforce hero line in Option B, update Credits and trial list copy in `oneFaqs.ts` for /one/ only, Title Case production CTA heading.
+- Orbit: visible FAQ section matching Option B style, Title Case labels, page-local hero subline, closing CTA band, and Pricing FAQ wording.
+
 ## 27.2.030 - 2026-12-19
 
 - Workforce: update the Built-In Tools copy on /workforce/ to list the live built-in tools (Web Search, Web Fetch, public page browsing, Self-Scheduling, Vault, Requests, live Run Feed and audit trail, ATW Artifacts shared org storage, email via ATW Mail or connected mail with approval drafts, ATW One when used) and how agents reach on-premises systems.
