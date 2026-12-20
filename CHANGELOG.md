@@ -3,9 +3,9 @@
 ## 27.2.031 - 2026-12-19
 
 - Networks: reorder /networks/ sections, expand FAQ to eight questions, polish copy (Infrastructure intro, How We Work timeline, install card layout, Coming Soon heading), Title Case meta and CTAs, trailing slashes on internal links, and rebuild the connected grid as nine uniform Option B cards via `NETWORKS_CONNECTED`.
-- AI: remove Workforce seat phrasing on /ai/ and in `aiProduct.ts`; align home flagship Workforce copy.
+- AI: remove Workforce seat phrasing on /ai/ and in aiProduct.ts; align home flagship Workforce copy, and put the /ai/ headings in Title Case.
 - One: Title Case H1 on /one/ only, remove duplicate Workforce hero line in Option B, update Credits and trial list copy in `oneFaqs.ts` for /one/ only, Title Case production CTA heading.
-- Orbit: visible FAQ section matching Option B style, Title Case labels, page-local hero subline, closing CTA band, and Pricing FAQ wording.
+- Orbit: visible FAQ section matching Option B style, Title Case labels including More Apps Coming into Orbit, page-local hero subline, closing CTA band, and Pricing FAQ wording.
 
 ## 27.2.030 - 2026-12-19
 

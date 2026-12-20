@@ -34,7 +34,7 @@ export const ORBIT = {
   inclusionNote: ORBIT_INCLUSION,
   consoleHref: PRODUCT.worksuite,
   consoleLabel: 'Open ATW Orbit',
-  moreComing: 'More apps coming into Orbit',
+  moreComing: 'More Apps Coming into Orbit',
   moreComingDetail:
     'Additional productivity apps will join the same orbit over time. We will list them here when they are ready.',
 } as const;
