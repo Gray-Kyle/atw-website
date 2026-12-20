@@ -1,5 +1,11 @@
 # Changelog
 
+## 27.2.032 - 2026-12-19
+
+- Home: set the split hero auto-advance from 6 seconds to 8 seconds, matching the 8-second hero video loops.
+- Networks: set the /networks/ hero H1 to "Business Network, 24/7 Security, and Managed IT Built for Your Business", matching the Home hero Slide 1 headline.
+- Workforce: set the Home hero Slide 2 heading to "Autonomous AI Agents Working Inside Your Business", matching the /workforce/ hero H1.
+
 ## 27.2.031 - 2026-12-19
 
 - Networks: reorder /networks/ sections, expand FAQ to eight questions, polish copy (Infrastructure intro, How We Work timeline, install card layout, Coming Soon heading), Title Case meta and CTAs, trailing slashes on internal links, and rebuild the connected grid as nine uniform Option B cards via `NETWORKS_CONNECTED`.
