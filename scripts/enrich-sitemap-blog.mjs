@@ -20,7 +20,7 @@ async function main() {
     return;
   }
 
-  const posts = await resolveBlogPosts(100);
+  const posts = await resolveBlogPosts();
 
   const lastmodByLoc = new Map();
   for (const post of posts) {

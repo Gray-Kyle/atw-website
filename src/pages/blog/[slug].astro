@@ -33,11 +33,11 @@ import { ERP_TRIAL_LABEL } from '../../data/erpOfferHome';
 import { livePath } from '../../lib/site';
 
 export async function getStaticPaths() {
-  const posts = await fetchPublicPosts(100);
+  const posts = await fetchPublicPosts();
   return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
 }
 
-const all = await fetchIndexablePosts(100);
+const all = await fetchIndexablePosts();
 const categorySlugs = new Set(blogCategories(all).map((term) => term.slug));
 const { post: rawPost } = Astro.props;
 const post = normalizePost(rawPost);

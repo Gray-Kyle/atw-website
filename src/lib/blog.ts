@@ -323,8 +323,8 @@ export function sortPostsNewestFirst(posts: PublicPost[]): PublicPost[] {
   });
 }
 
-export async function fetchIndexablePosts(limit = 100): Promise<PublicPost[]> {
-  const posts = await fetchPublicPosts(limit);
+export async function fetchIndexablePosts(): Promise<PublicPost[]> {
+  const posts = await fetchPublicPosts();
   return sortPostsNewestFirst(
     posts.map(normalizePost).filter((post) => !isLikelyTestBlogPost(post)),
   );
@@ -479,8 +479,8 @@ export function formatBlogDate(iso?: string | null): string {
  * Published posts from Marketing > Blogs plus the legacy feed, loaded once per build.
  * Sources, fallback order, and overrides are in docs/blog-rebuild-dispatch.md.
  */
-export function fetchPublicPosts(limit = 100): Promise<PublicPost[]> {
-  cachedPublicPosts ??= resolveBlogPosts(limit).then((posts) => {
+export function fetchPublicPosts(): Promise<PublicPost[]> {
+  cachedPublicPosts ??= resolveBlogPosts().then((posts) => {
     for (const post of posts) {
       if (post.source === 'marketing' && isLikelyTestBlogPost(post)) {
         console.warn(`[blog] WARNING: Marketing post "${post.slug}" looks like a test and is not listed`);
