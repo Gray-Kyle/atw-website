@@ -4,11 +4,9 @@ Markdown in this folder is for editorial paste into **ATW One**. It is intention
 
 ## How posts reach atw.net/blog
 
-1. The marketing site loads posts at **build time** from the One product API:
-   - `GET https://one.atw.net/api/posts/public?limit=…`
-   - Wired in `src/lib/blog.ts` (`BLOG_API_ORIGIN` = `https://one.atw.net`).
+1. The marketing site loads posts at **build time** from ATW One Marketing > Blogs and the older public posts feed. The URLs are in `docs/blog-rebuild-dispatch.md` and wired in `src/lib/blogFeed.mjs`.
 2. The Cloudflare Pages worker also allows same-origin `/api/posts/public` and proxies it to One (`pages-worker/_worker.js`). Auth (`auth.atw.net`) does **not** serve this route.
-3. Publish by creating/updating a public post inside **One** (Marketing / blog app on `one.atw.net`), with slug, title, excerpt, body, category, and publish state.
+3. Publish by creating/updating a public post inside **One** (Marketing > Blogs on `one.atw.net`), with slug, title, excerpt, body, category, and publish state.
 4. Redeploy `atw-website` (push/rebuild on `main`) so `/blog/`, `/blog/[slug]/`, `/blog/rss.xml`, and the sitemap pick up the new post.
 
 ## Daily add-a-post checklist

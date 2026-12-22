@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import {
+  defaultAuthorName,
   fetchIndexablePosts,
   stripEmDashes,
 } from '../../lib/blog';
@@ -28,18 +29,23 @@ export const GET: APIRoute = async () => {
       const pubDate = post.publishedAt
         ? new Date(post.publishedAt).toUTCString()
         : new Date().toUTCString();
+      const categories = [post.category, ...(post.tags ?? [])]
+        .filter((name): name is string => Boolean(name))
+        .map((name) => `\n      <category>${escapeXml(name)}</category>`)
+        .join('');
       return `    <item>
       <title>${title}</title>
       <link>${link}</link>
       <guid isPermaLink="true">${link}</guid>
       <pubDate>${pubDate}</pubDate>
-      <description>${description}</description>
+      <dc:creator>${escapeXml(defaultAuthorName(post))}</dc:creator>
+      <description>${description}</description>${categories}
     </item>`;
     })
     .join('\n');
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
     <title>ATW.Net Blog</title>
     <link>${SITE_ORIGIN}/blog/</link>

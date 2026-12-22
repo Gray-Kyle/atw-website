@@ -146,5 +146,12 @@ const enrich = spawnSync('node', [join(root, 'scripts', 'enrich-sitemap-blog.mjs
 if (enrich.status !== 0) {
   process.exit(enrich.status || 1);
 }
+const blogCheck = spawnSync('node', [join(root, 'scripts', 'check-blog-build.mjs'), outPath], {
+  cwd: root,
+  stdio: 'inherit',
+});
+if (blogCheck.status !== 0) {
+  process.exit(blogCheck.status || 1);
+}
 writeVersionJson();
 console.log('[finalize-build] Production worker + sitemap published');

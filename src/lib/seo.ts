@@ -309,6 +309,11 @@ export type BlogPostingJsonLdInput = {
   updatedAt?: string | null;
   imageUrl?: string | null;
   authorName?: string | null;
+  /** The byline is the company, not a person. */
+  authorIsTeam?: boolean;
+  section?: string | null;
+  keywords?: readonly string[];
+  readMinutes?: number;
 };
 
 /** Article / BlogPosting JSON-LD for individual posts. */
@@ -327,9 +332,12 @@ export function blogPostingJsonLd(input: BlogPostingJsonLdInput) {
     datePublished: input.publishedAt || undefined,
     dateModified: input.updatedAt || input.publishedAt || undefined,
     author: {
-      '@type': 'Person',
+      '@type': input.authorIsTeam ? 'Organization' : 'Person',
       name: input.authorName || 'ATW.Net team',
     },
+    articleSection: input.section || undefined,
+    keywords: input.keywords?.length ? input.keywords.join(', ') : undefined,
+    timeRequired: input.readMinutes ? `PT${input.readMinutes}M` : undefined,
     publisher: {
       '@type': 'Organization',
       name: 'ATW.Net',

@@ -18,9 +18,6 @@ export const PRODUCT = {
  */
 export const API_ORIGIN = PRODUCT.auth;
 
-/** Public blog / posts API host (One product, not Auth). */
-export const BLOG_API_ORIGIN = PRODUCT.one;
-
 /** Same-site marketing paths (apex is Cloudflare Pages). */
 export function livePath(path: string): string {
   const normalized = path.startsWith('/') ? path : `/${path}`;
