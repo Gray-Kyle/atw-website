@@ -35,6 +35,7 @@ const pageSize = 12;
         card.getAttribute('data-title') || '',
         card.getAttribute('data-excerpt') || '',
         card.getAttribute('data-category') || '',
+        card.getAttribute('data-tags') || '',
       ].join(' ');
       return hay.includes(query);
     }

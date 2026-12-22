@@ -1,0 +1,13 @@
+---
+import BlogArchive from '../../../components/blog/BlogArchive.astro';
+import { blogTags, fetchIndexablePosts } from '../../../lib/blog';
+
+export async function getStaticPaths() {
+  const terms = blogTags(await fetchIndexablePosts(100));
+  return terms.map((term) => ({ params: { tag: term.slug }, props: { term } }));
+}
+
+const { term } = Astro.props;
+---
+
+<BlogArchive kind="tag" term={term} />

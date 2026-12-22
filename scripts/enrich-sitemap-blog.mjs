@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /**
  * Patch blog post <lastmod> values into dist/sitemap-0.xml (and sitemap.xml)
- * using published/updated dates from the One public posts API.
+ * using published/updated dates from the combined blog feed.
  */
 import { existsSync, readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { resolvePublicPosts } from './lib/fetch-public-posts.mjs';
+import { resolveBlogPosts } from '../src/lib/blogFeed.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const distPath = join(root, process.env.ATW_OUT_DIR || 'dist');
@@ -22,7 +22,7 @@ async function main() {
     return;
   }
 
-  const { posts } = await resolvePublicPosts(100);
+  const posts = await resolveBlogPosts(100);
 
   const lastmodByLoc = new Map();
   for (const post of posts) {
