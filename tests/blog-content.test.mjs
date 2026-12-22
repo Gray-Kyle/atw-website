@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { renderPostBody, resolveMediaUrl, videoEmbed } from '../src/lib/blogContent.mjs';
+import { missingVideos, renderPostBody, resolveMediaUrl, videoEmbed } from '../src/lib/blogContent.mjs';
+import { fileVideo, youtubeVideo } from './helpers/mock-feeds.mjs';
 
 const marketing = { source: 'marketing', assetExists: () => false };
 const render = (html, options = {}) => renderPostBody(html, { ...marketing, ...options });
@@ -74,7 +75,7 @@ describe('images', () => {
   });
 
   it('resolves relative, http, and missing files', () => {
-    assert.equal(resolveMediaUrl('/uploads/a.png', marketing), 'https://one.atw.net/uploads/a.png');
+    assert.equal(resolveMediaUrl('/uploads/gone.png', marketing), null);
     assert.equal(resolveMediaUrl('http://c.example/a.png', marketing), 'https://c.example/a.png');
     assert.equal(resolveMediaUrl('/images/a.png', { source: 'legacy', assetExists: () => true }), '/images/a.png');
     assert.equal(resolveMediaUrl('/images/gone.png', { source: 'legacy', assetExists: () => false }), null);
@@ -117,10 +118,11 @@ describe('video', () => {
     assert.equal(render('<p>https://example.com/</p>'), '<p>https://example.com/</p>');
   });
 
-  it('adds videos stored outside the body once', () => {
-    const videos = ['https://youtu.be/dQw4w9WgXcQ'];
-    assert.match(render('<p>x</p>', { videos }), /^<iframe [\s\S]*<p>x<\/p>$/);
-    const inBody = render('<iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ"></iframe>', { videos });
-    assert.equal(inBody.match(/<iframe/g).length, 1);
+  it('reports listed videos that are not in the body', () => {
+    const html = render(
+      '<iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ"></iframe><video src="https://c.example/v.mp4?a=1&amp;b=2"></video>',
+    );
+    assert.deepEqual(missingVideos(html, [youtubeVideo('dQw4w9WgXcQ'), fileVideo('https://c.example/v.mp4?a=1&b=2')]), []);
+    assert.equal(missingVideos(html, [youtubeVideo('aqz-KE-bpKQ')]).length, 1);
   });
 });

@@ -1,12 +1,19 @@
 import assert from 'node:assert/strict';
-import { mkdtempSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, it } from 'node:test';
-import { fetchMarketingPosts, normalizeFeedPost, resolveBlogPosts } from '../src/lib/blogFeed.mjs';
-import { legacyPost, marketingPost, startMockFeeds } from './helpers/mock-feeds.mjs';
+import {
+  fetchMarketingPosts,
+  isTestSlug,
+  marketingFeedUrls,
+  normalizeFeedPost,
+  publicFeedUrl,
+  resolveBlogPosts,
+} from '../src/lib/blogFeed.mjs';
+import { combinedMarketingPost, legacyPost, marketingPost, startMockFeeds, youtubeVideo } from './helpers/mock-feeds.mjs';
 
-const ENV = ['BLOG_API_URL', 'BLOG_MARKETING_API_URL', 'BLOG_SNAPSHOT_PATH', 'ATW_ALLOW_EMPTY_BLOG'];
+const ENV = ['BLOG_API_URL', 'BLOG_MARKETING_API_URL', 'BLOG_SNAPSHOT_PATH', 'ATW_ALLOW_EMPTY_BLOG', 'BLOG_API_ORIGIN', 'GITHUB_JOB'];
 let feeds;
 
 async function setup({ legacy, marketing, snapshot = [] }) {
@@ -30,7 +37,7 @@ const down = [503, { error: 'down' }];
 const bySlug = (posts) => Object.fromEntries(posts.map((post) => [post.slug, post]));
 
 describe('combined feed', () => {
-  it('merges both feeds and prefers Marketing for a shared slug', async () => {
+  it('merges both feeds and keeps the legacy post for a shared slug', async () => {
     await setup({
       legacy: ok([legacyPost('old'), legacyPost('shared')]),
       marketing: ok([marketingPost('new'), marketingPost('Shared'), marketingPost('draft', { status: 'draft' })]),
@@ -38,10 +45,30 @@ describe('combined feed', () => {
     const posts = await resolveBlogPosts();
     assert.deepEqual(posts.map((post) => post.slug).sort(), ['new', 'old', 'shared']);
     const map = bySlug(posts);
-    assert.equal(map.shared.source, 'marketing');
-    assert.equal(map.shared.content, '<p>Marketing body Shared</p>');
+    assert.equal(map.shared.source, 'legacy');
     assert.equal(map.new.seoTitle, 'SEO new');
     assert.equal(map.old.source, 'legacy');
+  });
+
+  it('uses only the combined feed when it already includes Marketing posts', async () => {
+    let directCalls = 0;
+    await setup({
+      legacy: ok([
+        legacyPost('old', { source: 'legacy' }),
+        combinedMarketingPost('new', { featuredImageAlt: 'Alt', videos: [youtubeVideo('dQw4w9WgXcQ')] }),
+      ]),
+      marketing: () => {
+        directCalls += 1;
+        return ok([marketingPost('new'), marketingPost('not-in-combined')]);
+      },
+    });
+    const posts = await resolveBlogPosts();
+    assert.deepEqual(posts.map((post) => post.slug).sort(), ['new', 'old']);
+    assert.equal(directCalls, 0);
+    const post = bySlug(posts).new;
+    assert.equal(post.source, 'marketing');
+    assert.equal(post.featuredImageAlt, 'Alt');
+    assert.equal(post.videos[0].embedUrl, 'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ');
   });
 
   it('accepts an empty Marketing feed', async () => {
@@ -96,6 +123,11 @@ describe('fallback', () => {
     feeds = undefined;
   });
 
+  it('keeps saved legacy posts when the combined feed has only Marketing posts', async () => {
+    await setup({ legacy: ok([combinedMarketingPost('live-mkt')]), marketing: down, snapshot });
+    assert.deepEqual((await resolveBlogPosts()).map((p) => p.slug).sort(), ['live-mkt', 'saved']);
+  });
+
   it('uses the whole snapshot when both fail', async () => {
     await setup({ legacy: down, marketing: down, snapshot });
     assert.equal((await resolveBlogPosts()).length, 2);
@@ -109,6 +141,37 @@ describe('fallback', () => {
   });
 });
 
+describe('API origin', () => {
+  const hosts = () => [publicFeedUrl(), ...marketingFeedUrls()].map((url) => new URL(url).host);
+
+  it('defaults to production', () => {
+    assert.deepEqual(hosts(), ['one.atw.net', 'one.atw.net']);
+    process.env.GITHUB_JOB = 'deploy';
+    assert.deepEqual(hosts(), ['one.atw.net', 'one.atw.net']);
+  });
+
+  it('uses staging for both feeds in the staging workflow', () => {
+    const workflow = readFileSync('.github/workflows/pages-deploy-stg.yml', 'utf8');
+    process.env.BLOG_API_ORIGIN = workflow.match(/BLOG_API_ORIGIN: (\S+)/)[1];
+    assert.deepEqual(hosts(), ['one.stg.atw.net', 'one.stg.atw.net']);
+    delete process.env.BLOG_API_ORIGIN;
+    process.env.GITHUB_JOB = workflow.match(/^jobs:\n {2}([\w-]+):/m)[1];
+    assert.deepEqual(hosts(), ['one.stg.atw.net', 'one.stg.atw.net']);
+    assert.doesNotMatch(readFileSync('.github/workflows/pages-deploy.yml', 'utf8'), /BLOG_API_ORIGIN|stg/);
+  });
+});
+
+describe('test posts', () => {
+  it('matches known test slugs but not ordinary words', () => {
+    for (const slug of ['new-post', 'test-post', 'test-schedule', 'schudled-post-7-30pm', 'post-with-image', 'codex-scheduler-smoke-2025-11-11t00-36-25-953z']) {
+      assert.equal(isTestSlug(slug), true, slug);
+    }
+    for (const slug of ['how-to-schedule-field-crews', 'scheduled-maintenance-guide', 'test-your-backups', 'smoke-detector-monitoring']) {
+      assert.equal(isTestSlug(slug), false, slug);
+    }
+  });
+});
+
 describe('normalizeFeedPost', () => {
   it('accepts alternate field shapes', () => {
     const post = normalizeFeedPost(
@@ -119,7 +182,6 @@ describe('normalizeFeedPost', () => {
         coverImage: { url: 'https://c.example/a.png', alt: 'Alt' },
         categories: [{ name: 'News' }],
         tags: [{ name: 'One' }, 'two', 'ONE'],
-        videoUrl: 'https://youtu.be/dQw4w9WgXcQ',
         aeo: { faq: [{ question: 'Q?', answer: 'A.' }] },
         authorName: 'Ada',
       },
@@ -131,7 +193,6 @@ describe('normalizeFeedPost', () => {
     assert.equal(post.featuredImageAlt, 'Alt');
     assert.equal(post.category, 'News');
     assert.deepEqual(post.tags, ['One', 'two']);
-    assert.deepEqual(post.videos, ['https://youtu.be/dQw4w9WgXcQ']);
     assert.deepEqual(post.faqs, [{ q: 'Q?', a: 'A.' }]);
     assert.deepEqual(post.author, { name: 'Ada' });
   });

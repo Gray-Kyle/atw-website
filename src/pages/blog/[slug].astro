@@ -69,7 +69,7 @@ const related = relatedPosts(post, all, 3).map(toBlogCard);
 const ogImage =
   [post.ogImage, post.featuredImage].find((url) => url && !url.startsWith('data:')) ?? DEFAULT_OG_IMAGE;
 const ogImageAlt = ogImage === DEFAULT_OG_IMAGE ? undefined : post.featuredImageAlt || post.title;
-const heroImage = post.featuredImage && !html.includes(post.featuredImage) ? post.featuredImage : null;
+const heroImage = post.featuredImage && !html.includes(post.featuredImage.replaceAll('&', '&amp;')) ? post.featuredImage : null;
 const tags = post.tags ?? [];
 const categorySlug = post.category ? termSlug(post.category) : '';
 const hasCategoryPage = categorySlugs.has(categorySlug);

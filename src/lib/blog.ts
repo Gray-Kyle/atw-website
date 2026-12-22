@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { renderPostBody, resolveMediaUrl } from './blogContent.mjs';
-import { resolveBlogPosts } from './blogFeed.mjs';
+import { missingVideos, renderPostBody, resolveMediaUrl } from './blogContent.mjs';
+import { isTestSlug, resolveBlogPosts } from './blogFeed.mjs';
 
 let cachedPublicPosts: Promise<PublicPost[]> | null = null;
 
@@ -28,8 +28,8 @@ export type PublicPost = {
   seoDescription?: string | null;
   ogImage?: string | null;
   readTime?: number | null;
-  /** Video URLs the CMS stores outside the body. */
-  videos?: string[];
+  /** Listed by the feed for checks only. The body already contains them. */
+  videos?: { provider: string | null; url: string | null; embedUrl: string | null }[];
   faqs?: BlogFaq[];
   keyFacts?: string[];
   /** Marketing > Blogs in ATW One, or the older public posts feed. */
@@ -64,43 +64,11 @@ export function stripEmDashes(text: string): string {
     .replace(/\bATW Network\b/g, 'ATW.Net');
 }
 
-/**
- * Slugs / titles that look like smoke, scheduler, or placeholder posts.
- * Kyle should unpublish these in One; we still noindex and drop them from the sitemap.
- */
-const TEST_BLOG_SLUG_PATTERNS: RegExp[] = [
-  /^new-post$/i,
-  /^test-post$/i,
-  /^test-/i,
-  /smoke/i,
-  /codex-scheduler/i,
-  /^schudled-/i,
-  /^scheduled-/i,
-  /^post-with-image$/i,
-];
-
-const TEST_BLOG_TITLE_PATTERNS: RegExp[] = [
-  /^test\b/i,
-  /\bsmoke\b/i,
-  /\bschedule[rd]?\b/i,
-];
-
-export function isLikelyTestBlogPost(
-  post: Pick<PublicPost, 'slug' | 'title' | 'status' | 'source'>,
-): boolean {
+/** Unpublished or known test posts: noindex, and left out of the index, RSS, and sitemap. */
+export function isLikelyTestBlogPost(post: Pick<PublicPost, 'slug' | 'status'>): boolean {
   const status = (post.status ?? '').toLowerCase();
-  if (status && status !== 'published' && status !== 'public') {
-    return true;
-  }
-  if (TEST_BLOG_SLUG_PATTERNS.some((re) => re.test(post.slug))) {
-    return true;
-  }
-  // Marketing posts are published on purpose, and words like "schedule" are normal in titles.
-  if (post.source === 'marketing') return false;
-  if (post.title && TEST_BLOG_TITLE_PATTERNS.some((re) => re.test(post.title))) {
-    return true;
-  }
-  return false;
+  if (status && status !== 'published' && status !== 'public') return true;
+  return isTestSlug(post.slug);
 }
 
 /** True when a sitemap loc is a blog URL we should not advertise. */
@@ -109,7 +77,7 @@ export function isExcludedBlogSitemapUrl(pageUrl: string): boolean {
     const { pathname } = new URL(pageUrl);
     const match = pathname.match(/^\/blog\/([^/]+)\/?$/);
     if (!match) return false;
-    return isLikelyTestBlogPost({ slug: decodeURIComponent(match[1]), title: '' });
+    return isTestSlug(decodeURIComponent(match[1]));
   } catch {
     return false;
   }
@@ -278,15 +246,18 @@ function postMediaUrl(post: PublicPost, value?: string | null): string | null {
 /** Sanitized body HTML for a post page. */
 export function renderPostHtml(post: PublicPost, categorySlugs: ReadonlySet<string>): string {
   // Entities such as &mdash; are decoded by the sanitizer, so strip dashes after it too.
-  return stripEmDashes(
+  const html = stripEmDashes(
     renderPostBody(post.content ?? '', {
       source: post.source,
       title: post.title,
-      videos: post.videos,
       assetExists,
       categorySlugs,
     }),
   );
+  for (const video of missingVideos(html, post.videos ?? [])) {
+    console.warn(`[blog] WARNING: "${post.slug}" lists a video that is not on the page: ${video.url ?? video.embedUrl}`);
+  }
+  return html;
 }
 
 export type BlogTerm = { slug: string; name: string; posts: PublicPost[] };

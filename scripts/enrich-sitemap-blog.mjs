@@ -6,12 +6,10 @@
 import { existsSync, readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { resolveBlogPosts } from '../src/lib/blogFeed.mjs';
+import { isTestSlug, resolveBlogPosts } from '../src/lib/blogFeed.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const distPath = join(root, process.env.ATW_OUT_DIR || 'dist');
-
-const TEST_SLUG = /^(new-post|test-post|post-with-image)$|^test-|^schudled-|^scheduled-|smoke|codex-scheduler/i;
 
 async function main() {
   const numbered = readdirSync(distPath)
@@ -26,7 +24,7 @@ async function main() {
 
   const lastmodByLoc = new Map();
   for (const post of posts) {
-    if (!post?.slug || TEST_SLUG.test(post.slug)) continue;
+    if (!post?.slug || isTestSlug(post.slug)) continue;
     const iso = post.updatedAt || post.publishedAt;
     if (!iso) continue;
     const day = new Date(iso);

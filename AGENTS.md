@@ -26,12 +26,14 @@ Sitewide announcement bar: `OrbitAnnouncementBar` in `BaseLayout` (Orbit live vs
 
 ## Blog (where posts live)
 
-Posts are **not** Markdown in this repo. They are written in **ATW One** under Marketing > Blogs (`one.atw.net`) and loaded at build time by `src/lib/blogFeed.mjs`, together with the older public posts feed:
+Posts are **not** Markdown in this repo. They are written in **ATW One** under Marketing > Blogs (`one.atw.net`) and loaded at build time by `src/lib/blogFeed.mjs`, together with the legacy posts:
 
 ```
-GET https://one.atw.net/api/marketing/blogs/public/orgs/4133643/publications/default/posts
 GET https://one.atw.net/api/posts/public
+GET https://one.atw.net/api/marketing/blogs/public/orgs/4133643/publications/default/posts   (only until the first feed includes Marketing posts)
 ```
+
+Staging builds read `https://one.stg.atw.net` instead.
 
 Post bodies are sanitized in `src/lib/blogContent.mjs`. Fallback rules and overrides are in `docs/blog-rebuild-dispatch.md`. Run `npm test` after changing blog code.
 
@@ -43,7 +45,7 @@ Routes:
 - `/blog/tag/[tag]/` tag pages (noindex)
 - `/blog/rss.xml` RSS feed (indexable posts only)
 
-Test/smoke posts are detected heuristically (`isLikelyTestBlogPost`), hidden from the index and RSS, noindexed on the post page, and excluded from the sitemap.
+Known test posts are matched by slug (`isTestSlug`), hidden from the index and RSS, noindexed on the post page, and excluded from the sitemap.
 
 ### Add a new post (daily routine)
 
