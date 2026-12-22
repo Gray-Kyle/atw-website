@@ -29,6 +29,8 @@ export function shouldIncludeInSitemap(pageUrl: string): boolean {
   // /orbit without trailing slash is a redirect shell; /orbit/ is the canonical page.
   if (pathname === '/orbit') return false;
   if (pathname === '/blog/rss.xml') return false;
+  // Tag archives are noindex: they repeat posts already listed by category.
+  if (pathname.startsWith('/blog/tag/')) return false;
   if (pathname.endsWith('.txt') || pathname.endsWith('.md') || pathname.endsWith('.json')) {
     return false;
   }

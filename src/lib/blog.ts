@@ -1,16 +1,12 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { BLOG_API_ORIGIN } from '../lib/site';
+import { missingVideos, renderPostBody, resolveMediaUrl } from './blogContent.mjs';
+import { isTestSlug, resolveBlogPosts } from './blogFeed.mjs';
 
-const BLOG_FETCH_TIMEOUT_MS = 20_000;
-
-let cachedPublicPosts: { limit: number; posts: PublicPost[] } | null = null;
+let cachedPublicPosts: Promise<PublicPost[]> | null = null;
 
 export type PublicPostAuthor = {
-  id?: string;
   name?: string | null;
-  email?: string | null;
-  image?: string | null;
 };
 
 export type PublicPost = {
@@ -27,9 +23,17 @@ export type PublicPost = {
   category?: string | null;
   tags?: string[] | null;
   featuredImage?: string | null;
+  featuredImageAlt?: string | null;
   seoTitle?: string | null;
   seoDescription?: string | null;
+  ogImage?: string | null;
   readTime?: number | null;
+  /** Listed by the feed for checks only. The body already contains them. */
+  videos?: { provider: string | null; url: string | null; embedUrl: string | null }[];
+  faqs?: BlogFaq[];
+  keyFacts?: string[];
+  /** Marketing > Blogs in ATW One, or the older public posts feed. */
+  source?: 'marketing' | 'legacy';
 };
 
 /** Card/list projection used by the blog index UI (no full body). */
@@ -42,6 +46,7 @@ export type BlogCardPost = {
   readTime: number;
   category: string;
   topics: string[];
+  tags: string[];
   featuredImage: string | null;
   authorName: string;
 };
@@ -59,39 +64,11 @@ export function stripEmDashes(text: string): string {
     .replace(/\bATW Network\b/g, 'ATW.Net');
 }
 
-/**
- * Slugs / titles that look like smoke, scheduler, or placeholder posts.
- * Kyle should unpublish these in One; we still noindex and drop them from the sitemap.
- */
-const TEST_BLOG_SLUG_PATTERNS: RegExp[] = [
-  /^new-post$/i,
-  /^test-post$/i,
-  /^test-/i,
-  /smoke/i,
-  /codex-scheduler/i,
-  /^schudled-/i,
-  /^scheduled-/i,
-  /^post-with-image$/i,
-];
-
-const TEST_BLOG_TITLE_PATTERNS: RegExp[] = [
-  /^test\b/i,
-  /\bsmoke\b/i,
-  /\bschedule[rd]?\b/i,
-];
-
-export function isLikelyTestBlogPost(post: Pick<PublicPost, 'slug' | 'title' | 'status'>): boolean {
+/** Unpublished or known test posts: noindex, and left out of the index, RSS, and sitemap. */
+export function isLikelyTestBlogPost(post: Pick<PublicPost, 'slug' | 'status'>): boolean {
   const status = (post.status ?? '').toLowerCase();
-  if (status && status !== 'published' && status !== 'public') {
-    return true;
-  }
-  if (TEST_BLOG_SLUG_PATTERNS.some((re) => re.test(post.slug))) {
-    return true;
-  }
-  if (post.title && TEST_BLOG_TITLE_PATTERNS.some((re) => re.test(post.title))) {
-    return true;
-  }
-  return false;
+  if (status && status !== 'published' && status !== 'public') return true;
+  return isTestSlug(post.slug);
 }
 
 /** True when a sitemap loc is a blog URL we should not advertise. */
@@ -100,7 +77,7 @@ export function isExcludedBlogSitemapUrl(pageUrl: string): boolean {
     const { pathname } = new URL(pageUrl);
     const match = pathname.match(/^\/blog\/([^/]+)\/?$/);
     if (!match) return false;
-    return isLikelyTestBlogPost({ slug: decodeURIComponent(match[1]), title: '' });
+    return isTestSlug(decodeURIComponent(match[1]));
   } catch {
     return false;
   }
@@ -227,8 +204,17 @@ export function estimateReadTimeMinutes(post: PublicPost): number {
 
 export function defaultAuthorName(post: PublicPost): string {
   const name = post.author?.name?.trim();
-  if (name && !/^unknown$/i.test(name) && !/^admin$/i.test(name)) return name;
-  return 'ATW.Net team';
+  // One falls back to the author's email or user id when no display name is set.
+  const isAccountId = /@|^[\da-f-]{20,}$/i.test(name ?? '');
+  if (name && !isAccountId && !/^(unknown|admin)$/i.test(name)) return name;
+  return DEFAULT_AUTHOR_NAME;
+}
+
+const DEFAULT_AUTHOR_NAME = 'ATW.Net team';
+
+/** True when the byline is the company, not a person (affects structured data). */
+export function isTeamAuthor(name: string): boolean {
+  return /^atw(\.net)? team$/i.test(name);
 }
 
 export function normalizePost(post: PublicPost): PublicPost {
@@ -239,7 +225,77 @@ export function normalizePost(post: PublicPost): PublicPost {
     content: post.content ? stripEmDashes(post.content) : post.content,
     seoTitle: post.seoTitle ? stripEmDashes(post.seoTitle) : post.seoTitle,
     seoDescription: post.seoDescription ? stripEmDashes(post.seoDescription) : post.seoDescription,
+    category: post.category ? stripEmDashes(post.category) : post.category,
+    tags: post.tags?.map(stripEmDashes) ?? [],
+    featuredImage: postMediaUrl(post, post.featuredImage),
+    featuredImageAlt: post.featuredImageAlt ? stripEmDashes(post.featuredImageAlt) : null,
+    ogImage: postMediaUrl(post, post.ogImage),
+    faqs: post.faqs?.map((faq) => ({ q: stripEmDashes(faq.q), a: stripEmDashes(faq.a) })),
+    keyFacts: post.keyFacts?.map(stripEmDashes),
   };
+}
+
+function assetExists(path: string): boolean {
+  return existsSync(join(process.cwd(), 'public', path));
+}
+
+function postMediaUrl(post: PublicPost, value?: string | null): string | null {
+  return resolveMediaUrl(value ?? undefined, { source: post.source, assetExists });
+}
+
+/** Sanitized body HTML for a post page. */
+export function renderPostHtml(post: PublicPost, categorySlugs: ReadonlySet<string>): string {
+  // Entities such as &mdash; are decoded by the sanitizer, so strip dashes after it too.
+  const html = stripEmDashes(
+    renderPostBody(post.content ?? '', {
+      source: post.source,
+      title: post.title,
+      assetExists,
+      categorySlugs,
+    }),
+  );
+  for (const video of missingVideos(html, post.videos ?? [])) {
+    console.warn(`[blog] WARNING: "${post.slug}" lists a video that is not on the page: ${video.url ?? video.embedUrl}`);
+  }
+  return html;
+}
+
+export type BlogTerm = { slug: string; name: string; posts: PublicPost[] };
+
+export function termSlug(name: string): string {
+  return name
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/&/g, ' and ')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+}
+
+function groupByTerm(
+  posts: readonly PublicPost[],
+  termsOf: (post: PublicPost) => readonly string[],
+): BlogTerm[] {
+  const terms = new Map<string, BlogTerm>();
+  for (const post of posts) {
+    for (const name of termsOf(post)) {
+      const slug = termSlug(name);
+      if (!slug) continue;
+      const term = terms.get(slug) ?? { slug, name, posts: [] };
+      if (!term.posts.includes(post)) term.posts.push(post);
+      terms.set(slug, term);
+    }
+  }
+  return [...terms.values()].sort((a, b) => a.name.localeCompare(b.name));
+}
+
+/** Category archives, from posts that are safe to list. */
+export function blogCategories(posts: readonly PublicPost[]): BlogTerm[] {
+  return groupByTerm(posts, (post) => (post.category ? [post.category] : []));
+}
+
+export function blogTags(posts: readonly PublicPost[]): BlogTerm[] {
+  return groupByTerm(posts, (post) => post.tags ?? []);
 }
 
 export function toBlogCard(post: PublicPost): BlogCardPost {
@@ -253,6 +309,7 @@ export function toBlogCard(post: PublicPost): BlogCardPost {
     readTime: estimateReadTimeMinutes(post),
     category: primaryTopicLabel(topics, post.category),
     topics,
+    tags: post.tags ?? [],
     featuredImage: post.featuredImage?.trim() || null,
     authorName: defaultAuthorName(post),
   };
@@ -273,6 +330,15 @@ export async function fetchIndexablePosts(limit = 100): Promise<PublicPost[]> {
   );
 }
 
+/** Sanitized HTML only contains these entities in text. */
+function decodeEntities(text: string): string {
+  return text
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&amp;/g, '&');
+}
+
 export type TocItem = { id: string; text: string; level: 2 | 3 };
 
 function slugifyHeading(text: string): string {
@@ -282,14 +348,6 @@ function slugifyHeading(text: string): string {
     .trim()
     .replace(/\s+/g, '-')
     .slice(0, 80);
-}
-
-/** Remove CMS-injected JSON-LD so the page owns a single BlogPosting graph. */
-export function stripEmbeddedJsonLd(html: string): string {
-  return html.replace(
-    /<script\b[^>]*type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/gi,
-    '',
-  );
 }
 
 /** Inject id attributes on h2/h3 and return TOC items. */
@@ -303,14 +361,16 @@ export function enhanceHtmlWithToc(html: string): { html: string; toc: TocItem[]
       .replace(/\s+/g, ' ')
       .trim();
     if (!text) return full;
-    let id = slugifyHeading(text) || `section-${toc.length + 1}`;
+    const existingId = String(attrs).match(/\sid="([^"]+)"/)?.[1];
+    const base = slugifyHeading(text) || `section-${toc.length + 1}`;
+    let id = existingId ?? base;
     let n = 2;
-    while (used.has(id)) {
-      id = `${slugifyHeading(text)}-${n++}`;
+    while (!existingId && used.has(id)) {
+      id = `${base}-${n++}`;
     }
     used.add(id);
-    toc.push({ id, text, level: Number(level) as 2 | 3 });
-    if (/\sid=/.test(attrs)) return full;
+    toc.push({ id, text: decodeEntities(text), level: Number(level) as 2 | 3 });
+    if (existingId) return full;
     return `<h${level}${attrs} id="${id}">${inner}</h${level}>`;
   });
   return { html: nextHtml, toc };
@@ -332,7 +392,7 @@ export function extractFaqsFromHtml(html: string): BlogFaq[] {
   for (const m of details) {
     const q = m[1].replace(/<[^>]+>/g, '').trim();
     const a = m[2].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-    if (q && a) faqs.push({ q: stripEmDashes(q), a: stripEmDashes(a) });
+    if (q && a) faqs.push({ q: stripEmDashes(decodeEntities(q)), a: stripEmDashes(decodeEntities(a)) });
   }
   if (faqs.length) return faqs.slice(0, 8);
 
@@ -340,7 +400,7 @@ export function extractFaqsFromHtml(html: string): BlogFaq[] {
   for (const m of dts) {
     const q = m[1].replace(/<[^>]+>/g, '').trim();
     const a = m[2].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-    if (q && a) faqs.push({ q: stripEmDashes(q), a: stripEmDashes(a) });
+    if (q && a) faqs.push({ q: stripEmDashes(decodeEntities(q)), a: stripEmDashes(decodeEntities(a)) });
   }
   if (faqs.length) return faqs.slice(0, 8);
 
@@ -352,7 +412,7 @@ export function extractFaqsFromHtml(html: string): BlogFaq[] {
   for (const m of strongQs) {
     const q = m[1].replace(/<[^>]+>/g, '').trim();
     const a = m[2].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-    if (q && a) faqs.push({ q: stripEmDashes(q), a: stripEmDashes(a) });
+    if (q && a) faqs.push({ q: stripEmDashes(decodeEntities(q)), a: stripEmDashes(decodeEntities(a)) });
   }
   return faqs.slice(0, 8);
 }
@@ -366,11 +426,11 @@ export function extractTakeawaysFromHtml(html: string): string[] {
   if (!match) return [];
   const section = match[1];
   const items = [...section.matchAll(/<li[^>]*>([\s\S]*?)<\/li>/gi)].map((m) =>
-    stripEmDashes(m[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()),
+    stripEmDashes(decodeEntities(m[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim())),
   );
   if (items.length) return items.filter(Boolean).slice(0, 6);
   const paras = [...section.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)].map((m) =>
-    stripEmDashes(m[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()),
+    stripEmDashes(decodeEntities(m[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim())),
   );
   return paras.filter(Boolean).slice(0, 3);
 }
@@ -416,113 +476,17 @@ export function formatBlogDate(iso?: string | null): string {
 }
 
 /**
- * Load public posts at build time from the One product API
- * (`${BLOG_API_ORIGIN}/api/posts/public`, which proxies to the CRM Worker).
- * Auth (`auth.atw.net`) does not expose this route.
- *
- * On API error, timeout, non-200, or zero posts, loads `src/data/posts-snapshot.json`
- * (override path with BLOG_SNAPSHOT_PATH) before giving up. If the snapshot is missing
- * or empty, set ATW_ALLOW_EMPTY_BLOG=1 as a last resort to build with an empty blog;
- * otherwise the build fails. Override the API with BLOG_API_URL.
+ * Published posts from Marketing > Blogs plus the legacy feed, loaded once per build.
+ * Sources, fallback order, and overrides are in docs/blog-rebuild-dispatch.md.
  */
-function allowEmptyBlog(): boolean {
-  return process.env.ATW_ALLOW_EMPTY_BLOG === '1';
-}
-
-function defaultSnapshotPath(): string {
-  const override = process.env.BLOG_SNAPSHOT_PATH?.trim();
-  if (override) return override;
-  return join(process.cwd(), 'src/data/posts-snapshot.json');
-}
-
-function buildPostsApiUrl(limit: number, offset = 0): string {
-  const custom = process.env.BLOG_API_URL?.trim();
-  if (custom) {
-    const sep = custom.includes('?') ? '&' : '?';
-    return `${custom}${sep}limit=${limit}&offset=${offset}`;
-  }
-  const origin = BLOG_API_ORIGIN.replace(/\/$/, '');
-  return `${origin}/api/posts/public?limit=${limit}&offset=${offset}`;
-}
-
-type PostsApiPage = {
-  posts: PublicPost[];
-  pagination: { total?: number; limit?: number };
-};
-
-async function fetchPostsPage(url: string): Promise<PostsApiPage> {
-  const res = await fetch(url, { signal: AbortSignal.timeout(BLOG_FETCH_TIMEOUT_MS) });
-  if (!res.ok) {
-    throw new Error(`HTTP ${res.status} from ${url}`);
-  }
-  const data = (await res.json()) as { posts?: PublicPost[]; pagination?: PostsApiPage['pagination'] };
-  return {
-    posts: data.posts ?? [],
-    pagination: data.pagination ?? {},
-  };
-}
-
-async function fetchPostsFromApi(limit: number): Promise<PublicPost[]> {
-  const first = await fetchPostsPage(buildPostsApiUrl(limit, 0));
-  let all = [...first.posts];
-  const total = first.pagination.total;
-  if (typeof total === 'number' && total > limit && all.length < total) {
-    let offset = all.length;
-    while (offset < total) {
-      const page = await fetchPostsPage(buildPostsApiUrl(limit, offset));
-      if (page.posts.length === 0) break;
-      all = all.concat(page.posts);
-      offset += page.posts.length;
+export function fetchPublicPosts(limit = 100): Promise<PublicPost[]> {
+  cachedPublicPosts ??= resolveBlogPosts(limit).then((posts) => {
+    for (const post of posts) {
+      if (post.source === 'marketing' && isLikelyTestBlogPost(post)) {
+        console.warn(`[blog] WARNING: Marketing post "${post.slug}" looks like a test and is not listed`);
+      }
     }
-  }
-  return all;
-}
-
-function loadPostsSnapshot(): PublicPost[] | 'empty' | 'missing' {
-  const path = defaultSnapshotPath();
-  if (!existsSync(path)) return 'missing';
-  const raw = readFileSync(path, 'utf8');
-  const data = JSON.parse(raw) as { posts?: PublicPost[] };
-  const posts = data.posts ?? [];
-  return posts.length ? posts : 'empty';
-}
-
-async function resolvePublicPostsUncached(limit: number): Promise<PublicPost[]> {
-  let apiError: Error | null = null;
-  try {
-    const posts = await fetchPostsFromApi(limit);
-    if (posts.length > 0) return posts;
-    apiError = new Error('API returned zero posts');
-  } catch (err) {
-    apiError = err instanceof Error ? err : new Error(String(err));
-  }
-
-  const snapshotPath = defaultSnapshotPath();
-  const snapshot = loadPostsSnapshot();
-  if (snapshot !== 'missing' && snapshot !== 'empty') {
-    console.warn(
-      `[blog] WARNING: using posts snapshot (${snapshot.length} posts, ${snapshotPath})`,
-    );
-    return snapshot;
-  }
-
-  if (allowEmptyBlog()) {
-    console.warn(
-      `Blog posts API unavailable (${apiError.message}); snapshot is ${snapshot}; ATW_ALLOW_EMPTY_BLOG=1, using empty list`,
-    );
-    return [];
-  }
-
-  throw new Error(
-    `Blog posts fetch failed (${apiError.message}) and snapshot is ${snapshot} (${snapshotPath})`,
-  );
-}
-
-export async function fetchPublicPosts(limit = 100): Promise<PublicPost[]> {
-  if (cachedPublicPosts && cachedPublicPosts.limit === limit) {
-    return cachedPublicPosts.posts;
-  }
-  const posts = await resolvePublicPostsUncached(limit);
-  cachedPublicPosts = { limit, posts };
-  return posts;
+    return posts;
+  });
+  return cachedPublicPosts;
 }
