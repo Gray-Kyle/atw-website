@@ -57,28 +57,37 @@ Use a fine-grained PAT or GitHub App installation token scoped to **only** `Gray
 
 ## Build-time feeds and snapshot fallback
 
-At build time, `src/lib/blogFeed.mjs` reads two public feeds and merges them by slug:
+At build time, `src/lib/blogFeed.mjs` reads `GET /api/posts/public` from ATW One. The response contract is `docs/atw-website-feed.md` in `Gray-Kyle/atw-one-crm`.
 
-1. **Marketing > Blogs** (main place to write): `https://one.atw.net/api/marketing/blogs/public/orgs/4133643/publications/default/posts`
-2. **Legacy posts**: `https://one.atw.net/api/posts/public`
+- When posts have a `source` field, the feed already includes Marketing > Blogs posts and nothing else is read.
+- When they do not (older ATW One versions, or an empty feed), the build also reads `/api/marketing/blogs/public/orgs/4133643/publications/default/posts`. If that list has no post bodies, each post is read from `<list URL>/<slug>`.
+- There is one page per slug. If a slug is in both, the legacy post is kept, which matches the contract.
+- The feed's `images`, `videos`, and `links` arrays are not rendered, because the body already contains them. The build prints a warning if a listed video is not on the page.
 
-When a slug is in both, the Marketing post is used and the existing URL is kept. If the Marketing list returns posts without a body, the build reads each post from `<list URL>/<slug>`.
+| Build | API |
+|-------|-----|
+| Production, local, and the snapshot refresh | `https://one.atw.net` |
+| Staging | `https://one.stg.atw.net`, from `BLOG_API_ORIGIN` in `pages-deploy-stg.yml` |
+
+A `blog-published` dispatch runs the copy of the staging workflow on `main`. Until that copy also sets `BLOG_API_ORIGIN`, the build recognizes the `deploy-stg` job name. The `[blog]` log line shows which API was used.
+
+Staging ATW One has no legacy posts, so staging builds take them from the snapshot and print a warning. This is expected.
 
 | Env | Purpose |
 |-----|---------|
 | `BLOG_MARKETING_API_URL` | Replace the Marketing list URL. Accepts several comma-separated URLs, one per publication. |
-| `BLOG_API_URL` | Replace the legacy feed URL. |
-| `BLOG_API_ORIGIN` | Replace `https://one.atw.net` for both default URLs. |
+| `BLOG_API_URL` | Replace the public posts feed URL. |
+| `BLOG_API_ORIGIN` | Replace the API host for both default URLs. |
 | `BLOG_SNAPSHOT_PATH` | Path to a JSON snapshot file (default `src/data/posts-snapshot.json`). |
 
 `limit` and `offset` query params are added to every list URL.
 
 | Situation | Result |
 |-----------|--------|
-| Legacy feed errors, times out (20s), or returns zero posts | Legacy posts come from the snapshot, with a `[blog] WARNING` line. |
-| Marketing feed errors or times out | Marketing posts come from the snapshot, with a `[blog] WARNING` line. |
-| Marketing feed returns an empty list | Accepted. It means nothing is published there. |
-| Legacy feed fails and the snapshot has no legacy posts | The build **fails**. `ATW_ALLOW_EMPTY_BLOG=1` is a last resort that continues without them. |
+| Public feed errors, times out (20s), or returns zero legacy posts | Legacy posts come from the snapshot, with a `[blog] WARNING` line. |
+| No Marketing posts could be read (request failed or timed out) | Marketing posts come from the snapshot, with a `[blog] WARNING` line. |
+| A working feed has no Marketing posts | Accepted. It means nothing is published there. |
+| No legacy posts in the feed or the snapshot | The build **fails**. `ATW_ALLOW_EMPTY_BLOG=1` is a last resort that continues without them. |
 
 Posts are loaded once per build so each page does not refetch the feeds.
 
@@ -90,7 +99,7 @@ Posts are loaded once per build so each page does not refetch the feeds.
 - Uploaded video works as a `<video>` tag or as an `.mp4`, `.webm`, `.mov`, `.m4v`, or `.ogv` URL alone in a paragraph.
 - Images need a public URL that does not expire, because pages are built once and served for a long time.
 - Classes and most inline styles are removed from Marketing posts.
-- Slugs that look like tests (for example `test-...` or `scheduled-...`) are built but not listed. The build prints a warning for each Marketing post this affects.
+- Known test slugs, such as `test-post` and `new-post`, are built but not listed. The full list is `TEST_SLUGS` in `src/lib/blogFeed.mjs`. The build prints a warning for each Marketing post this affects.
 
 ## Tests
 
@@ -99,7 +108,7 @@ Posts are loaded once per build so each page does not refetch the feeds.
 
 ### Refreshing the snapshot
 
-- Locally: `npm run blog:snapshot` (writes `src/data/posts-snapshot.json`; refuses when either feed fails or the legacy feed is empty).
+- Locally: `npm run blog:snapshot` (writes `src/data/posts-snapshot.json`; refuses when a feed fails or has no legacy posts).
 - CI: workflow **Refresh blog posts snapshot** (daily schedule + `workflow_dispatch`) runs on the `atw-website` self-hosted runner, commits to a branch `chore/posts-snapshot-YYYYMMDD`, and opens a PR into **`stg`** (never pushes to `main` or `stg` directly).
 
 Commit snapshot updates on the marketing repo when the live feed changes materially so fallback content stays current.

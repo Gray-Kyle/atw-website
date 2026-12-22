@@ -6,19 +6,22 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, before, describe, it } from 'node:test';
 import { promisify } from 'node:util';
-import { legacyPost, marketingPost, startMockFeeds } from './helpers/mock-feeds.mjs';
+import { combinedMarketingPost, fileVideo, legacyPost, marketingPost, startMockFeeds, youtubeVideo } from './helpers/mock-feeds.mjs';
 
 const run = promisify(execFile);
 const image = 'https://cdn.example.com/hero.png';
 
-const richPost = marketingPost('rich-post', {
+const richPost = combinedMarketingPost('rich-post', {
   title: 'Rich </script><b>Post</b>',
   category: 'Field Service',
   tags: ['Site Visits', 'AI & Ops'],
   featuredImage: image,
   updatedAt: '2026-12-22T00:00:00.000Z',
   readTime: 4,
-  bodyHtml: `<h2>First &mdash; Section</h2><p onclick="x()">Text with a <a href="https://example.com/">link</a>.</p>
+  images: [{ url: 'https://cdn.example.com/inline.png', alt: 'Inline chart', caption: null, width: 800, height: 400 }],
+  videos: [youtubeVideo('dQw4w9WgXcQ'), fileVideo('https://cdn.example.com/clip.mp4')],
+  links: [{ url: 'https://example.com/', text: 'link' }],
+  content: `<h2>First &mdash; Section</h2><p onclick="x()">Text with a <a href="https://example.com/">link</a>.</p>
     <script>window.bad = true</script>
     <img src="https://cdn.example.com/inline.png" alt="Inline chart" width="800" height="400">
     <h2>Second</h2><p>https://youtu.be/dQw4w9WgXcQ</p>
@@ -33,17 +36,21 @@ describe('blog build', { timeout: 300_000 }, () => {
 
   before(async () => {
     feeds = await startMockFeeds({
-      legacy: () => [200, { posts: [legacyPost('old-post'), legacyPost('shared'), legacyPost('test-post')] }],
-      marketing: () => [
+      legacy: () => [
         200,
         {
           posts: [
+            legacyPost('old-post', { source: 'legacy' }),
+            legacyPost('test-post', { source: 'legacy' }),
             richPost,
-            marketingPost('shared'),
-            marketingPost('no-name', { title: 'Schedule Your Crew', author: { name: 'person@example.com' } }),
+            combinedMarketingPost('scheduled-visits', {
+              title: 'How to Schedule Field Crews',
+              author: { name: 'person@example.com' },
+            }),
           ],
         },
       ],
+      marketing: () => [200, { posts: [marketingPost('rich-post'), marketingPost('scheduled-visits')] }],
     });
     dist = mkdtempSync(join(tmpdir(), 'blog-dist-'));
     await run('npx', ['astro', 'build', '--outDir', dist], {
@@ -61,7 +68,7 @@ describe('blog build', { timeout: 300_000 }, () => {
     const rss = page('blog/rss.xml');
     const sitemap = page('sitemap-0.xml');
     const index = page('blog/index.html');
-    for (const slug of ['rich-post', 'shared', 'no-name', 'old-post']) {
+    for (const slug of ['rich-post', 'scheduled-visits', 'old-post']) {
       const url = `https://atw.net/blog/${slug}/`;
       assert.equal(rss.split(`<link>${url}</link>`).length, 2, `${slug} in RSS`);
       assert.equal(sitemap.split(`<loc>${url}</loc>`).length, 2, `${slug} in sitemap`);
@@ -69,7 +76,6 @@ describe('blog build', { timeout: 300_000 }, () => {
     }
     assert.ok(!rss.includes('test-post') && !sitemap.includes('test-post'));
     assert.ok(existsSync(join(dist, 'blog/test-post/index.html')), 'existing URL still works');
-    assert.match(page('blog/shared/index.html'), /Marketing body shared/);
     assert.match(rss, /<category>Site Visits<\/category>/);
   });
 
@@ -82,6 +88,9 @@ describe('blog build', { timeout: 300_000 }, () => {
     assert.match(body, /youtube-nocookie\.com\/embed\/dQw4w9WgXcQ/);
     assert.match(body, /player\.vimeo\.com\/video\/76979871/);
     assert.match(body, /<video src="https:\/\/cdn\.example\.com\/clip\.mp4" controls/);
+    for (const url of ['dQw4w9WgXcQ', 'clip.mp4', 'inline.png', 'https://example.com/']) {
+      assert.equal(html.match(/<!--post-body-->[\s\S]*<\/article>/)[0].split(url).length, 2, `${url} appears once`);
+    }
     assert.doesNotMatch(body, /<script|onclick/);
     assert.match(html, /data-blog-hero/);
     assert.match(html, /By Ada Lovelace/);
@@ -109,7 +118,7 @@ describe('blog build', { timeout: 300_000 }, () => {
   });
 
   it('never prints an email address as the byline', () => {
-    const html = page('blog/no-name/index.html');
+    const html = page('blog/scheduled-visits/index.html');
     assert.doesNotMatch(html, /person@example\.com/);
     assert.match(html, /By ATW\.Net team/);
   });

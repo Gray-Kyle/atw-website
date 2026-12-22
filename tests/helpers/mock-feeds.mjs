@@ -16,6 +16,41 @@ export async function startMockFeeds({ legacy, marketing }) {
   };
 }
 
+/** Video entry as listed by the combined feed. */
+export const youtubeVideo = (videoId) => ({
+  provider: 'youtube',
+  videoId,
+  url: `https://www.youtube.com/watch?v=${videoId}`,
+  embedUrl: `https://www.youtube-nocookie.com/embed/${videoId}`,
+  title: null,
+  poster: null,
+  mimeType: null,
+});
+
+/** Video file entry as listed by the combined feed. */
+export const fileVideo = (url) => ({
+  provider: 'file', videoId: null, url, embedUrl: null, title: null, poster: null, mimeType: 'video/mp4',
+});
+
+/** Marketing post as returned by the combined /api/posts/public feed. */
+export const combinedMarketingPost = (slug, extra = {}) => {
+  const { bodyHtml, seo, author, ...post } = marketingPost(slug);
+  return {
+    ...post,
+    content: bodyHtml,
+    featuredImage: null,
+    featuredImageAlt: null,
+    seoTitle: seo.title,
+    seoDescription: seo.description,
+    author: { id: null, name: author.name, email: null, image: null },
+    images: [],
+    videos: [],
+    links: [],
+    source: 'marketing',
+    ...extra,
+  };
+};
+
 export const legacyPost = (slug, extra = {}) => ({
   id: slug,
   slug,

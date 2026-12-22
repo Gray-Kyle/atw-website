@@ -5,7 +5,6 @@
 import { marked } from 'marked';
 import sanitizeHtml from 'sanitize-html';
 
-const ONE_ORIGIN = 'https://one.atw.net';
 const SITE_HOSTS = new Set(['atw.net', 'www.atw.net']);
 export const VIDEO_EMBED_HOSTS = ['www.youtube-nocookie.com', 'player.vimeo.com'];
 
@@ -124,7 +123,6 @@ function dropTitleHeading(/** @type {string} */ html, /** @type {string} */ titl
  * @typedef {object} RenderOptions
  * @property {'marketing' | 'legacy'} [source]
  * @property {string} [title] Post title, used to drop a repeated h1.
- * @property {string[]} [videos] Video URLs stored outside the body.
  * @property {(path: string) => boolean} [assetExists] Whether a root-relative file ships with this site.
  * @property {ReadonlySet<string>} [categorySlugs] Category pages that exist.
  */
@@ -144,10 +142,6 @@ export function resolveMediaUrl(value, options = {}) {
   if (SITE_HOSTS.has(url.hostname) && options.assetExists) {
     const path = decodeURI(url.pathname);
     if (options.assetExists(path)) return `${url.pathname}${url.search}`;
-    // Marketing uploads may be stored as paths on the One app.
-    if (options.source === 'marketing' && !/^(https?:)?\/\//i.test(src)) {
-      return new URL(src, ONE_ORIGIN).href;
-    }
     return null;
   }
   url.protocol = 'https:';
@@ -340,13 +334,18 @@ export function renderPostBody(content, options = {}) {
     .trim();
   let html = body.startsWith('<') ? body : String(marked.parse(body));
   html = embedBareVideoUrls(dropTitleHeading(html, options.title ?? ''));
+  return sanitizePostHtml(html, options);
+}
 
-  const clean = sanitizePostHtml(html, options);
-  const extra = (options.videos ?? [])
-    .map((url) => sanitizePostHtml(videoHtml(url) ?? '', options))
-    .filter((video) => {
-      const src = video.match(/ src="([^"?]+)/)?.[1];
-      return src && !clean.includes(src);
-    });
-  return [...extra, clean].join('\n');
+/**
+ * Videos the feed lists that did not make it into the rendered body.
+ * @param {string} html Output of renderPostBody
+ * @param {readonly { url: string | null, embedUrl: string | null }[]} videos
+ */
+export function missingVideos(html, videos) {
+  return videos.filter((video) => {
+    const url = video.embedUrl ?? video.url ?? '';
+    const src = videoEmbed(url)?.src ?? resolveMediaUrl(url);
+    return !src || !html.includes(`src="${escapeAttr(src)}"`);
+  });
 }
