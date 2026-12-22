@@ -26,23 +26,28 @@ Sitewide announcement bar: `OrbitAnnouncementBar` in `BaseLayout` (Orbit live vs
 
 ## Blog (where posts live)
 
-Posts are **not** Markdown in this repo. They are published in **ATW One** (Marketing / blog app on `one.atw.net`) and loaded at build time by `src/lib/blog.ts`:
+Posts are **not** Markdown in this repo. They are written in **ATW One** under Marketing > Blogs (`one.atw.net`) and loaded at build time by `src/lib/blogFeed.mjs`, together with the older public posts feed:
 
 ```
-GET https://one.atw.net/api/posts/public?limit=…
+GET https://one.atw.net/api/marketing/blogs/public/orgs/4133643/publications/default/posts
+GET https://one.atw.net/api/posts/public
 ```
+
+Post bodies are sanitized in `src/lib/blogContent.mjs`. Fallback rules and overrides are in `docs/blog-rebuild-dispatch.md`. Run `npm test` after changing blog code.
 
 Routes:
 
 - `/blog/` index (filters, search, pagination)
 - `/blog/[slug]/` post template
+- `/blog/category/[category]/` category pages
+- `/blog/tag/[tag]/` tag pages (noindex)
 - `/blog/rss.xml` RSS feed (indexable posts only)
 
 Test/smoke posts are detected heuristically (`isLikelyTestBlogPost`), hidden from the index and RSS, noindexed on the post page, and excluded from the sitemap.
 
 ### Add a new post (daily routine)
 
-1. In One, create or edit the post (title, slug, excerpt, body HTML or Markdown, category, featured image optional, SEO title/description optional).
+1. In One, under Marketing > Blogs, create or edit the post (title, slug, excerpt, body HTML or Markdown, category, featured image optional, SEO title/description optional).
 2. Set it **public / published**.
 3. Redeploy or rebuild `atw-website` so the static blog pages refresh (Cloudflare Pages build on `main`, or local `npm run build`).
 4. Confirm `/blog/`, `/blog/your-slug/`, sitemap, and `/blog/rss.xml`.
