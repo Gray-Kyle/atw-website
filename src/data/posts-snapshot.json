@@ -1,12 +1,56 @@
 {
   "posts": [
     {
+      "id": "post_102f5630-048c-4416-926e-59b292845f75",
+      "title": "How to Set Up Secure Guest Wi-Fi for a Small Business",
+      "content": "<p><strong>Short answer:</strong> to set up secure guest Wi-Fi for a small business, create a separate guest network (its own SSID) that is isolated from the network your staff, computers, printers, cameras, and payment devices use. Turn on client isolation so guest devices cannot see each other, use WPA2 or WPA3 encryption or a captive portal instead of an open network, change the guest password on a regular schedule, and limit guest bandwidth so visitors never slow down your business systems.</p>\n<p>Offering Wi-Fi to customers, clients, and vendors is now expected in waiting rooms, showrooms, offices, and shops. The risk is not the Wi-Fi itself. The risk is putting visitors on the same network as the systems that run your business. The good news is that most modern business networking gear makes a proper guest setup straightforward once you know what to ask for.</p>\n<h2>Why Guest Wi-Fi Should Never Share Your Business Network</h2>\n<p>Many small offices start with a single Wi-Fi name and one password that gets written on a whiteboard. Over time that password ends up with former employees, delivery drivers, contractors, and every customer who ever asked. Anyone who has it is on the same network as your company computers, file shares, printers, and security cameras.</p>\n<p>That creates a few real problems:</p>\n<ul><li><strong>Exposure of internal devices:</strong> printers, network storage, and cameras are often discoverable by anything else on the same network.</li><li><strong>Unknown devices you cannot manage:</strong> a visitor's laptop or phone may be out of date or already infected, and you have no control over it.</li><li><strong>Performance problems:</strong> a few guests streaming video can slow down calls, cloud apps, and point-of-sale systems your team depends on.</li><li><strong>No easy way to cut access:</strong> changing a shared password means reconnecting every company device too, so it rarely gets done.</li></ul>\n<p>A separate, isolated guest network solves all four.</p>\n<h2>Step 1: Create a Separate Guest Network</h2>\n<p>Start by creating a dedicated guest SSID, such as \"YourBusiness-Guest,\" that is separate from your staff network. On business-grade equipment, the guest network is usually placed on its own network segment (often called a VLAN) so its traffic stays apart from internal traffic. The goal is simple: guests get to the internet, and nothing else.</p>\n<p>While you are at it, consider whether your internal network needs its own separation too. Many businesses keep staff computers, cameras and door access, and smart devices on different segments so one problem cannot spread everywhere.</p>\n<h2>Step 2: Turn On Client Isolation</h2>\n<p>Client isolation (sometimes called guest isolation or device isolation) prevents devices on the guest network from communicating with each other. Without it, one visitor's device could see or probe another visitor's device. With it, every guest only reaches the internet. This setting is one of the most important and is often off by default on consumer routers.</p>\n<h2>Step 3: Choose How Guests Connect</h2>\n<p>You have a few reasonable options, and the right one depends on your space:</p>\n<ul><li><strong>Password-protected guest network:</strong> use WPA2 or WPA3 encryption with a guest-only password you can post at the front desk. Simple and effective for most offices.</li><li><strong>Captive portal:</strong> guests see a sign-in or terms page before connecting. Useful for retail, hospitality, and waiting rooms where you want visitors to accept terms of use.</li><li><strong>Vouchers or time-limited codes:</strong> hand out codes that expire after a set time. Helpful for event spaces, training rooms, or client visits.</li></ul>\n<p>Avoid a completely open network with no encryption and no portal. It is convenient, but it gives you no control and no record of acceptance.</p>\n<h2>Step 4: Set Bandwidth Limits and Schedules</h2>\n<p>Most business networking platforms let you cap how much bandwidth the guest network or each guest device can use. Setting a sensible limit keeps video calls, cloud software, and payment systems running smoothly for your team, even when the lobby is busy. If your business is closed overnight, you can also schedule the guest network to turn off outside business hours.</p>\n<h2>Step 5: Rotate the Guest Password on a Schedule</h2>\n<p>Because the guest password is separate from your staff credentials, you can change it whenever you like without touching a single company device. Pick a simple routine, such as monthly or quarterly, and update the sign at the front desk. If you use a captive portal or vouchers, this step becomes even easier.</p>\n<h2>Step 6: Keep Firmware Updated and Watch the Network</h2>\n<p>A guest network is only as secure as the equipment it runs on. Keep your gateway, switches, and access points on current firmware, review settings when you add staff or locations, and use monitoring that alerts you when a device goes offline or something unusual happens. Problems are far easier to fix when you hear about them before your customers do.</p>\n<h2>Common Guest Wi-Fi Mistakes to Avoid</h2>\n<ul><li>Using the same password for guests and staff.</li><li>Leaving the router's admin login on its default username and password.</li><li>Forgetting that cameras, door access, and printers are on the same network guests can reach.</li><li>Relying on a consumer router in a space with many users, walls, or multiple floors, which leads to weak coverage and dropped connections.</li><li>Setting it up once and never revisiting it.</li></ul>\n<h2>When to Get Help With Your Business Network</h2>\n<p>If you have one small room and a handful of guests, a modern router with a guest network feature may be enough. Once you have multiple rooms or floors, security cameras, door access, or several locations, it usually pays to have the network designed properly. Good coverage depends on access point placement, cabling, and how the network is segmented, not just the brand of router.</p>\n<p><a href=\"/networks/\">ATW Networks &amp; Security</a> designs and installs business Wi-Fi and networks on Ubiquiti UniFi where it fits, including separate guest and staff networks, cameras, and door access, and offers ongoing monitoring with alerts. We start with a site assessment, then design, install, and hand off documentation and training to your team. If you want a second set of eyes on your current setup, you can <a href=\"/book/\">book a call</a> with us.</p>\n<h2>FAQ</h2>\n<h3>Is guest Wi-Fi safe for a small business?</h3>\n<p>Yes, when it is set up as a separate, isolated network. Guest traffic should reach the internet only and never your computers, printers, cameras, or payment systems.</p>\n<h3>What is the difference between a guest network and a VLAN?</h3>\n<p>A guest network is the Wi-Fi name and settings visitors connect to. A VLAN is the network segment behind it that keeps that traffic separate from your internal network. Business-grade gear typically uses both together.</p>\n<h3>Should guest Wi-Fi have a password?</h3>\n<p>In most cases, yes. Use a guest-only password with WPA2 or WPA3 encryption, or use a captive portal or vouchers so you keep control over who connects.</p>\n<h3>How often should I change the guest Wi-Fi password?</h3>\n<p>Choose a schedule you will actually follow, such as monthly or quarterly, and change it right away if you suspect it has been shared too widely.</p>\n<h3>Can guest Wi-Fi slow down my business internet?</h3>\n<p>It can if it is unlimited. Setting bandwidth limits on the guest network keeps your team's calls and business apps running smoothly.</p>",
+      "excerpt": "Offering Wi-Fi to visitors is expected, but sharing your business network is risky. Here is how to set up a separate, isolated guest network that keeps your computers, cameras, and payment systems safe.",
+      "slug": "how-to-set-up-secure-guest-wi-fi-for-a-small-business",
+      "featuredImage": "https://atw.net/images/networks/managed-it-workspace.png",
+      "featuredImageAlt": "Desk with laptops, tablet, phone, and network switch for a business network",
+      "category": "Business",
+      "tags": [
+        "ATW Networks & Security",
+        "guest Wi-Fi",
+        "business Wi-Fi",
+        "network security",
+        "small business",
+        "how-to"
+      ],
+      "seoTitle": "How to Set Up Secure Guest Wi-Fi for a Small Business | ATW.Net",
+      "seoDescription": "Learn how to give customers and visitors Wi-Fi without exposing your business network. A step-by-step guide to guest networks, isolation, passwords, and bandwidth limits.",
+      "publishedAt": "2026-12-22T18:59:13.464Z",
+      "createdAt": "2026-12-22T18:59:13.464Z",
+      "updatedAt": "2026-12-22T18:59:13.464Z",
+      "readTime": 6,
+      "author": {
+        "id": null,
+        "name": "Kyle Gray",
+        "email": null,
+        "image": null
+      },
+      "images": [],
+      "videos": [],
+      "links": [
+        {
+          "url": "/networks/",
+          "text": "ATW Networks & Security"
+        },
+        {
+          "url": "/book/",
+          "text": "book a call"
+        }
+      ],
+      "source": "marketing"
+    },
+    {
       "id": "a1e95953-52bb-4c3b-8e3d-9afc00d9bbe8",
       "title": "How to Manage Employee Access to Business Apps as Your Team Grows",
       "content": "<p><strong>Short answer:</strong> keep one roster of the people in your organization, give each person access to systems through that roster instead of app by app, and treat joining, role changes, and leaving as three repeatable checklists. When a single directory decides who can sign in and which systems they can open, adding a new hire or removing someone who left becomes one change in one place instead of a hunt through every tool your company uses.</p>\n<p>This guide walks through how small and mid-sized businesses can set that up, what usually goes wrong, and how ATW Directory fits in.</p>\n\n<h2>Why access gets messy as a business grows</h2>\n<p>Most small companies start with a handful of tools and a founder who sets up every account by hand. That works for five people. Around fifteen or twenty, it starts to break down:</p>\n<ul>\n<li>Each app keeps its own list of users, so nobody has a complete picture of who can get into what.</li>\n<li>New hires wait days for logins because the person who knows the admin passwords is busy.</li>\n<li>People change roles but keep the access they had in their old job.</li>\n<li>When someone leaves, a few accounts get closed and a few get forgotten.</li>\n</ul>\n<p>Forgotten accounts are the expensive part. A former employee who can still open your CRM, finance records, or shared inbox is a security and privacy risk, even if they never use it. The fix is not more effort. It is a better structure.</p>\n\n<h2>Step 1: Keep one roster as the source of truth</h2>\n<p>Pick one place that answers the question \"who works here right now?\" Every other decision about access should flow from that list. A good roster records, at minimum:</p>\n<ul>\n<li>The person's name and work email</li>\n<li>Whether they are active, invited, or removed</li>\n<li>Which systems and applications they are allowed to open</li>\n</ul>\n<p>If your HR spreadsheet, your email admin panel, and your CRM all disagree about who is on the team, you do not have a roster yet. You have three partial ones.</p>\n\n<h2>Step 2: Grant access to systems, not one login at a time</h2>\n<p>Instead of creating a separate account in every tool, assign access from the roster. Think in terms of what a role needs. A salesperson needs the CRM and email. A bookkeeper needs finance. A manager may need reporting across several areas.</p>\n<p>Writing those needs down once makes every future hire faster. It also makes reviews easier, because you can compare what someone has against what their role should have.</p>\n<p>A useful rule: give people the access their job requires today, and add more when there is a clear reason. It is much easier to grant something later than to discover who has had too much access for the last year.</p>\n\n<h2>Step 3: Use a simple joiner, mover, leaver checklist</h2>\n<p>Most access problems happen at three moments. A short checklist for each one prevents nearly all of them.</p>\n<h3>When someone joins</h3>\n<ul>\n<li>Add them to the roster and send an invite to their work email.</li>\n<li>Assign the systems their role needs, nothing extra.</li>\n<li>Confirm on day one that they can sign in to everything on their list.</li>\n</ul>\n<h3>When someone changes roles</h3>\n<ul>\n<li>Add the systems the new role needs.</li>\n<li>Remove the systems the old role needed that the new one does not.</li>\n<li>Note the change and the date so the next review has context.</li>\n</ul>\n<h3>When someone leaves</h3>\n<ul>\n<li>Remove their access in the roster the same day, ideally before or at their last sign-off.</li>\n<li>Reassign anything they owned, such as customer records, open tasks, or shared mailboxes.</li>\n<li>Check any tool that still sits outside your directory and close those accounts by hand.</li>\n</ul>\n\n<h2>Step 4: Review access on a schedule</h2>\n<p>Even with good checklists, things drift. Set a recurring reminder, monthly or quarterly depending on how fast your team changes, to scan the roster and ask three questions:</p>\n<ol>\n<li>Is everyone on this list still working with us?</li>\n<li>Does each person's access still match their role?</li>\n<li>Are there any tools in use that are not connected to the roster yet?</li>\n</ol>\n<p>The third question matters most over time. Every app that lives outside your directory is another list someone has to remember.</p>\n\n<h2>How ATW Directory handles this</h2>\n<p><a href=\"https://atw.net/systems/directory/\">ATW Directory</a> is the organization roster and access layer for ATW. It answers two questions in one place: who can sign in, and which systems they can open.</p>\n<ul>\n<li><strong>People:</strong> the organization roster, including invites for new team members.</li>\n<li><strong>Access:</strong> the systems and applications each person may use.</li>\n</ul>\n<p>Directory is the shared identity layer for ATW One, Hub, Orbit, Workforce, ATW AI, and more. Admins invite people and assign system access there, so the joiner, mover, and leaver steps above become changes in a single roster rather than in separate admin panels.</p>\n<p>That shared identity also matters as your business adds AI. When <a href=\"https://atw.net/workforce/\">ATW Workforce</a> agents work next to your team, the same Directory decides who can open Workforce and related systems, so people and permissions stay consistent across the platform.</p>\n<p>Directory is included in the ATW trial along with ATW One, Workforce, and ATW AI, so you can set up your roster before you roll anything out to the whole team.</p>\n\n<h2>Common mistakes to avoid</h2>\n<ul>\n<li><strong>Sharing logins.</strong> One account used by several people makes it impossible to remove one person without disrupting everyone else.</li>\n<li><strong>Waiting to remove access.</strong> \"We will clean it up next week\" is how old accounts survive for years.</li>\n<li><strong>Giving everyone admin rights.</strong> It feels faster at first and creates risk that is hard to unwind later.</li>\n<li><strong>Keeping the roster in someone's head.</strong> If only one person knows who has access to what, the business depends on that person's memory.</li>\n</ul>\n\n<h2>FAQ</h2>\n<h3>What is a directory in business software?</h3>\n<p>A directory is the list of people in your organization and the record of what each one can access. It acts as the source of truth for sign-ins and permissions across your systems.</p>\n<h3>Do small businesses really need a directory?</h3>\n<p>Once you have more than a few people and more than a few tools, yes. A directory saves time on every hire and departure and reduces the risk of former employees keeping access.</p>\n<h3>How quickly should access be removed when someone leaves?</h3>\n<p>The same day they leave. Build it into your offboarding checklist so it does not depend on someone remembering.</p>\n<h3>How do I manage access in ATW?</h3>\n<p>In ATW Directory, admins invite people and assign the systems and applications each person may use. If you need help designing roles for a rollout, <a href=\"https://atw.net/contact/\">contact ATW</a>.</p>\n<h3>Is Directory part of the ATW trial?</h3>\n<p>Yes. The ATW trial includes ATW One, Workforce, Directory, and ATW AI.</p>",
       "excerpt": "Keep one roster, grant access by role, and use a simple joiner, mover, leaver checklist so new hires get in fast and former employees never keep access.",
       "slug": "how-to-manage-employee-access-to-business-apps",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Business",
       "tags": [
         "ATW Directory",
@@ -27,7 +71,24 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [],
+      "videos": [],
+      "links": [
+        {
+          "url": "https://atw.net/systems/directory/",
+          "text": "ATW Directory"
+        },
+        {
+          "url": "https://atw.net/workforce/",
+          "text": "ATW Workforce"
+        },
+        {
+          "url": "https://atw.net/contact/",
+          "text": "contact ATW"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "f7de8437-a36c-4f34-9744-27fd549a461a",
@@ -36,6 +97,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "2024-wrap-up-top-erp-crm-zoho-success-stories",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Business",
       "tags": [],
       "seoTitle": "2024-wrap-up-top-erp-crm-zoho-success-stories",
@@ -49,7 +111,40 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/roi-of-erp-in-manufacturing-companies.png",
+          "alt": "2024 Wrap-Up: Top ERP, CRM, and Zoho Success Stories - Celebrate the top ERP, CRM, and Zoho success stories of 2024. Learn from the best implementations and plan your 2025 success.",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/team",
+          "text": "ATW Team"
+        },
+        {
+          "url": "/blog/category/erp",
+          "text": "ERP"
+        },
+        {
+          "url": "/blog/category/crm",
+          "text": "CRM"
+        },
+        {
+          "url": "/blog/category/zoho",
+          "text": "Zoho"
+        },
+        {
+          "url": "/contact",
+          "text": "Start Your Success Story"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "45c65c01-e217-4343-a6e5-660f153a8d6b",
@@ -58,6 +153,7 @@
       "excerpt": "Running a business across Gmail, Outlook, and Teams? Here is how to work from one inbox and workspace client, what to check before you connect accounts, and where ATW Hub fits.",
       "slug": "manage-google-workspace-and-outlook-in-one-inbox",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Business",
       "tags": [
         "ATW Hub",
@@ -78,7 +174,36 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [],
+      "videos": [],
+      "links": [
+        {
+          "url": "/hub/",
+          "text": "ATW Hub"
+        },
+        {
+          "url": "/hub/",
+          "text": "ATW Hub"
+        },
+        {
+          "url": "/orbit/",
+          "text": "ATW Orbit"
+        },
+        {
+          "url": "/orbit/",
+          "text": "ATW Orbit"
+        },
+        {
+          "url": "/hub/",
+          "text": "See how ATW Hub works"
+        },
+        {
+          "url": "/orbit/",
+          "text": "explore ATW Orbit"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "89b43a1b-1fdc-462f-9ec0-2fde8c38dc62",
@@ -87,6 +212,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "april-fools-common-erp-myths-fool-business",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Business",
       "tags": [],
       "seoTitle": "april-fools-common-erp-myths-fool-business",
@@ -100,7 +226,40 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/roi-of-erp-in-manufacturing-companies.png",
+          "alt": "April Fools: Don\\'t Let These Common ERP Myths Fool Your Business",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/team",
+          "text": "ATW Team"
+        },
+        {
+          "url": "/blog/category/erp-education",
+          "text": "ERP Education"
+        },
+        {
+          "url": "/blog/category/myths",
+          "text": "Myths"
+        },
+        {
+          "url": "/blog/category/business-decisions",
+          "text": "Business Decisions"
+        },
+        {
+          "url": "/contact",
+          "text": "Get Started Today"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "289679b8-74dc-44fc-9698-b5dd80ea9cf1",
@@ -109,6 +268,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "automating-efficiency-how-custom-solutions-can-supercharge-your-manufacturing",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Business",
       "tags": [],
       "seoTitle": "automating-efficiency-how-custom-solutions-can-supercharge-your-manufacturing",
@@ -122,7 +282,26 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/Gemini_Generated_Image_g8sww2g8sww2g8sw.jpeg",
+          "alt": "Ohio Manufacturing Automation",
+          "caption": null,
+          "width": 600,
+          "height": 400
+        },
+        {
+          "url": "/Gemini_Generated_Image_tpipkutpipkutpip.jpeg",
+          "alt": "Buckeye Bolt Automation",
+          "caption": null,
+          "width": 600,
+          "height": 400
+        }
+      ],
+      "videos": [],
+      "links": [],
+      "source": "legacy"
     },
     {
       "id": "46d471bb-535f-493b-8831-3493d898d787",
@@ -131,6 +310,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "back-to-school-business-preparing-systems-q4-growth",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Business",
       "tags": [],
       "seoTitle": "back-to-school-business-preparing-systems-q4-growth",
@@ -144,7 +324,24 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/roi-of-erp-in-manufacturing-companies.png",
+          "alt": "Back-to-School Business: Preparing Your Systems for Q4 Growth - Prepare your business systems for Q4 success. Learn how to optimize your ERP and CRM systems for the busy holiday season ahead.",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/contact",
+          "text": "Get Started Today"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "b98935e5-e866-4c6b-9e80-32acb1bcbd41",
@@ -153,6 +350,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "beyond-design-the-hidden-gems-of-a-high-performing-website",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Design",
       "tags": [],
       "seoTitle": "beyond-design-the-hidden-gems-of-a-high-performing-website",
@@ -166,7 +364,19 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/beyond-design-the-hidden-gems-of-a-high-performing-website2.jpeg",
+          "alt": "Website Performance",
+          "caption": null,
+          "width": 600,
+          "height": 400
+        }
+      ],
+      "videos": [],
+      "links": [],
+      "source": "legacy"
     },
     {
       "id": "b04c5e9f-1aa6-4d39-9ba6-7fd22093e198",
@@ -175,6 +385,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "black-friday-prep-erp-manages-holiday-inventory-surges",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Business",
       "tags": [],
       "seoTitle": "black-friday-prep-erp-manages-holiday-inventory-surges",
@@ -188,7 +399,40 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/roi-of-erp-in-manufacturing-companies.png",
+          "alt": "Black Friday Prep: How ERP Manages Holiday Inventory Surges - Prepare for Black Friday success with ERP-powered inventory management",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/team",
+          "text": "ATW Team"
+        },
+        {
+          "url": "/blog/category/erp",
+          "text": "ERP"
+        },
+        {
+          "url": "/blog/category/holiday-business",
+          "text": "Holiday Business"
+        },
+        {
+          "url": "/blog/category/inventory",
+          "text": "Inventory"
+        },
+        {
+          "url": "/contact",
+          "text": "Prepare for Success"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "2a53b5d9-344e-4f04-ba13-fb0219b5af9b",
@@ -197,6 +441,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "cleveland-strong-marketing-strategies-built-for-the-buckeye-state",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Development",
       "tags": [],
       "seoTitle": "cleveland-strong-marketing-strategies-built-for-the-buckeye-state",
@@ -210,7 +455,40 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/Gemini_Generated_Image_8d1g2f8d1g2f8d1g.jpeg",
+          "alt": "Cleveland Strong Marketing Strategies for Ohio Businesses",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/team",
+          "text": "Sheri Bodo"
+        },
+        {
+          "url": "/blog/category/marketing",
+          "text": "Marketing"
+        },
+        {
+          "url": "/blog/category/cleveland",
+          "text": "Cleveland"
+        },
+        {
+          "url": "/blog/category/ohio-business",
+          "text": "Ohio Business"
+        },
+        {
+          "url": "/contact",
+          "text": "Get Started Today"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "03abcaeb-cb99-41fb-a5c4-b4f7c10d1a82",
@@ -219,6 +497,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "complete-guide-erp-implementation-planning-to-go-live",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Business",
       "tags": [],
       "seoTitle": "complete-guide-erp-implementation-planning-to-go-live",
@@ -232,7 +511,40 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/complete-erp-implementation-guide-planning-to-go-live.png",
+          "alt": "Complete ERP Implementation Guide from Planning to Go-Live - Step-by-step ERP implementation process",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/team",
+          "text": "ATW Team"
+        },
+        {
+          "url": "/blog/category/erp",
+          "text": "ERP"
+        },
+        {
+          "url": "/blog/category/implementation",
+          "text": "Implementation"
+        },
+        {
+          "url": "/blog/category/guide",
+          "text": "Guide"
+        },
+        {
+          "url": "/contact",
+          "text": "Start Your Implementation"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "953be5cd-dfd3-4b36-a919-236cfdb47b70",
@@ -241,6 +553,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "crm-automation-15-workflows-save-20-hours-weekly",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Business",
       "tags": [],
       "seoTitle": "crm-automation-15-workflows-save-20-hours-weekly",
@@ -254,7 +567,24 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/roi-of-erp-in-manufacturing-companies.png",
+          "alt": "CRM Automation: 15 Workflows That Will Save You 20+ Hours Weekly - Discover 15 powerful CRM automation workflows that can save your team 20+ hours every week while improving customer relationships.",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/contact",
+          "text": "Get Started Today"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "a13e2aaf-912a-495c-8344-5f9dadd1adb0",
@@ -263,6 +593,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "crm-best-practices-10-ways-increase-customer-retention-2024",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Marketing",
       "tags": [],
       "seoTitle": "crm-best-practices-10-ways-increase-customer-retention-2024",
@@ -276,7 +607,40 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/roi-of-erp-in-manufacturing-companies.png",
+          "alt": "CRM Best Practices for Customer Retention - 10 proven strategies for 2024",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/team",
+          "text": "ATW Team"
+        },
+        {
+          "url": "/blog/category/crm",
+          "text": "CRM"
+        },
+        {
+          "url": "/blog/category/best-practices",
+          "text": "Best Practices"
+        },
+        {
+          "url": "/blog/category/customer-retention",
+          "text": "Customer Retention"
+        },
+        {
+          "url": "/contact",
+          "text": "Optimize Your CRM Today"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "49c612de-e3a3-42b3-ae48-1b6841a5f749",
@@ -285,6 +649,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "crm-data-quality-clean-data-better-decisions-higher-sales",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Business",
       "tags": [],
       "seoTitle": "crm-data-quality-clean-data-better-decisions-higher-sales",
@@ -298,7 +663,24 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/roi-of-erp-in-manufacturing-companies.png",
+          "alt": "CRM Data Quality: Clean Data, Better Decisions, Higher Sales - Data quality directly impacts CRM effectiveness. Learn strategies to maintain clean, accurate data that drives better decisions and higher sales.",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/contact",
+          "text": "Get Started Today"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "bc5c237f-5367-4474-90ae-1cbbd8c32d0b",
@@ -307,6 +689,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "crm-holiday-preparation-getting-ready-busy-season",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Business",
       "tags": [],
       "seoTitle": "crm-holiday-preparation-getting-ready-busy-season",
@@ -320,7 +703,24 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/roi-of-erp-in-manufacturing-companies.png",
+          "alt": "CRM Holiday Preparation: Getting Ready for the Busy Season - Prepare your CRM for the holiday rush. Learn strategies to optimize your customer relationship management for peak season success.",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/contact",
+          "text": "Get Started Today"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "1bc1d468-1214-42e2-b83f-095775d3a085",
@@ -329,6 +729,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "crm-holiday-success-managing-customer-relationships-peak-season",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Business",
       "tags": [],
       "seoTitle": "crm-holiday-success-managing-customer-relationships-peak-season",
@@ -342,7 +743,24 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/roi-of-erp-in-manufacturing-companies.png",
+          "alt": "CRM Holiday Success: Managing Customer Relationships During Peak Season - Ensure CRM success during the holiday season. Learn strategies to maintain excellent customer relationships during peak business periods.",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/contact",
+          "text": "Get Started Today"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "2e7bc295-106c-49d1-8276-ea59c5271065",
@@ -351,6 +769,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "crm-integration-connecting-tools-maximum-efficiency",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Business",
       "tags": [],
       "seoTitle": "crm-integration-connecting-tools-maximum-efficiency",
@@ -364,7 +783,24 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/roi-of-erp-in-manufacturing-companies.png",
+          "alt": "CRM Integration: Connecting Your Tools for Maximum Efficiency - Maximize your CRM efficiency through strategic integrations. Learn how to connect your CRM with other business tools for seamless operations.",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/contact",
+          "text": "Get Started Today"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "ac6d0780-3132-444a-b896-5699c9ba0337",
@@ -373,6 +809,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "crm-lead-scoring-identifying-best-prospects-automatically",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Marketing",
       "tags": [],
       "seoTitle": "crm-lead-scoring-identifying-best-prospects-automatically",
@@ -386,7 +823,24 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/roi-of-erp-in-manufacturing-companies.png",
+          "alt": "CRM Lead Scoring: Identifying Your Best Prospects Automatically - Automate your lead qualification with intelligent scoring. Learn how CRM lead scoring can help you focus on your highest-value prospects.",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/contact",
+          "text": "Get Started Today"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "14f1399e-e049-486b-8ecb-bb57a8d7ac9f",
@@ -395,6 +849,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "crm-reporting-dashboards-drive-business-decisions",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Business",
       "tags": [],
       "seoTitle": "crm-reporting-dashboards-drive-business-decisions",
@@ -408,7 +863,24 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/roi-of-erp-in-manufacturing-companies.png",
+          "alt": "CRM Reporting: Dashboards That Drive Business Decisions - Transform your CRM data into actionable insights. Learn how to create powerful dashboards and reports that drive informed business decisions.",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/contact",
+          "text": "Get Started Today"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "493a8a70-21af-4adf-acb5-655c257775bd",
@@ -417,6 +889,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "crm-sales-pipeline-optimizing-funnel-maximum-conversion",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Marketing",
       "tags": [],
       "seoTitle": "crm-sales-pipeline-optimizing-funnel-maximum-conversion",
@@ -430,7 +903,24 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/roi-of-erp-in-manufacturing-companies.png",
+          "alt": "CRM Sales Pipeline: Optimizing Your Funnel for Maximum Conversion - Optimize your sales pipeline for maximum conversion rates. Learn how CRM systems can help you identify and eliminate pipeline bottlenecks.",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/contact",
+          "text": "Get Started Today"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "b92104e5-4e6d-45bb-9141-5974021252ea",
@@ -439,6 +929,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "cyber-monday-protecting-business-systems-peak-season",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Business",
       "tags": [],
       "seoTitle": "cyber-monday-protecting-business-systems-peak-season",
@@ -452,7 +943,24 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/roi-of-erp-in-manufacturing-companies.png",
+          "alt": "Cyber Monday: Protecting Your Business Systems During Peak Season - Cyber Monday brings increased security risks. Learn how to protect your ERP and CRM systems during peak business periods.",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/contact",
+          "text": "Get Started Today"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "e95b4370-f2af-4e8a-982f-f4921569df37",
@@ -461,6 +969,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "election-day-special-government-changes-affect-business-technology",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Business",
       "tags": [],
       "seoTitle": "election-day-special-government-changes-affect-business-technology",
@@ -474,7 +983,24 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/roi-of-erp-in-manufacturing-companies.png",
+          "alt": "Election Day Special: How Government Changes Affect Business Technology - Election outcomes can impact business technology decisions. Learn how government changes might affect your ERP and CRM technology choices.",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/contact",
+          "text": "Get Started Today"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "99dc0459-d9c0-4411-9634-b312f625edf6",
@@ -483,6 +1009,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "erp-budget-planning-2025-technology-investments",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Business",
       "tags": [],
       "seoTitle": "erp-budget-planning-2025-technology-investments",
@@ -496,7 +1023,24 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/roi-of-erp-in-manufacturing-companies.png",
+          "alt": "ERP Budget Planning: Planning Your 2025 Technology Investments - Plan your 2025 technology budget strategically. Learn how to allocate resources for ERP improvements and maximize your technology ROI.",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/contact",
+          "text": "Get Started Today"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "0d90ecff-747e-4a2a-bb59-ea8eceb65d0c",
@@ -505,6 +1049,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "erp-cloud-vs-on-premise-right-choice-2024",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Business",
       "tags": [],
       "seoTitle": "erp-cloud-vs-on-premise-right-choice-2024",
@@ -518,7 +1063,24 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/roi-of-erp-in-manufacturing-companies.png",
+          "alt": "ERP Cloud vs. On-Premise: Making the Right Choice for 2024 - Cloud vs. on-premise ERP is a critical decision. Learn the pros and cons of each approach and make the right choice for your business in 2024.",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/contact",
+          "text": "Get Started Today"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "d617e1d2-8fe4-4e53-8ca1-01ba6ee6d615",
@@ -527,6 +1089,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "erp-customization-tailoring-system-unique-needs",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Business",
       "tags": [],
       "seoTitle": "erp-customization-tailoring-system-unique-needs",
@@ -540,7 +1103,24 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/roi-of-erp-in-manufacturing-companies.png",
+          "alt": "ERP Customization: Tailoring Your System to Your Unique Needs - Every business is unique. Learn how ERP customization can tailor your system to match your specific business processes and requirements.",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/contact",
+          "text": "Get Started Today"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "ec584b8e-bd04-4e05-97b9-6545af5e8f01",
@@ -549,6 +1129,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "erp-implementation-timeline-what-expect-90-days",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Business",
       "tags": [],
       "seoTitle": "erp-implementation-timeline-what-expect-90-days",
@@ -562,7 +1143,24 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/roi-of-erp-in-manufacturing-companies.png",
+          "alt": "ERP Implementation Timeline: What to Expect in 90 Days - Get a realistic view of ERP implementation timelines. Learn what to expect in the first 90 days and how to plan for success.",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/contact",
+          "text": "Get Started Today"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "4e33337c-c30c-4b3e-b07e-bafce61ae157",
@@ -571,6 +1169,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "erp-roi-calculator-measure-investment-returns",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Business",
       "tags": [],
       "seoTitle": "erp-roi-calculator-measure-investment-returns",
@@ -584,7 +1183,24 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/roi-of-erp-in-manufacturing-companies.png",
+          "alt": "ERP ROI Calculator: How to Measure Your Investment Returns - Calculate the real ROI of your ERP investment with our comprehensive guide. Learn to measure both tangible and intangible returns.",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/contact",
+          "text": "Get Started Today"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "cd5612a0-3cc5-40c7-92a2-8d4b830e4e82",
@@ -593,6 +1209,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "erp-security-protecting-business-data-2024",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Business",
       "tags": [],
       "seoTitle": "erp-security-protecting-business-data-2024",
@@ -606,7 +1223,24 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/roi-of-erp-in-manufacturing-companies.png",
+          "alt": "ERP Security: Protecting Your Business Data in 2024 - Data security is more important than ever. Learn how to protect your ERP system and business data from evolving cyber threats.",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/contact",
+          "text": "Get Started Today"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "16ff0d23-baaf-45ef-b6fc-8a2ce786c026",
@@ -615,6 +1249,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "erp-training-team-up-to-speed-record-time",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Business",
       "tags": [],
       "seoTitle": "erp-training-team-up-to-speed-record-time",
@@ -628,7 +1263,24 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/roi-of-erp-in-manufacturing-companies.png",
+          "alt": "ERP Training: Getting Your Team Up to Speed in Record Time - Effective ERP training is crucial for success. Learn strategies to get your team up to speed quickly and ensure smooth system adoption.",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/contact",
+          "text": "Get Started Today"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "17c85a60-9136-43f9-a6fa-defdace8a32f",
@@ -637,6 +1289,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "erp-vs-crm-understanding-difference-when-to-use-each",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Business",
       "tags": [],
       "seoTitle": "erp-vs-crm-understanding-difference-when-to-use-each",
@@ -650,7 +1303,24 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/roi-of-erp-in-manufacturing-companies.png",
+          "alt": "ERP vs. CRM: Understanding the Difference and When to Use Each - Learn the key differences between ERP and CRM systems, and understand when your business needs each solution for optimal performance.",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/contact",
+          "text": "Get Started Today"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "501f2e10-a0a5-425f-b770-2a512fafdcf2",
@@ -659,6 +1329,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "healthcare-erp-medical-practices-integrated-systems",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Business",
       "tags": [],
       "seoTitle": "healthcare-erp-medical-practices-integrated-systems",
@@ -672,7 +1343,24 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/roi-of-erp-in-manufacturing-companies.png",
+          "alt": "Healthcare ERP: Why Medical Practices Need Integrated Systems - Healthcare practices face unique challenges that require specialized ERP solutions. Learn why integrated systems are crucial for medical operations.",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/contact",
+          "text": "Get Started Today"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "1e8a7867-b4e0-4945-9204-b65f5ffbc853",
@@ -681,6 +1369,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "hidden-costs-not-having-crm-system",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Business",
       "tags": [],
       "seoTitle": "hidden-costs-not-having-crm-system",
@@ -694,7 +1383,24 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/roi-of-erp-in-manufacturing-companies.png",
+          "alt": "The Hidden Costs of Not Having a CRM System - Discover the hidden costs that businesses face when operating without a CRM system, from lost opportunities to inefficient processes.",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/contact",
+          "text": "Get Started Today"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "ca5bb454-2a93-4a31-9e8d-c6dcbf414a4c",
@@ -703,6 +1409,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "how-inventory-management-software-reduce-wastage",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Technology",
       "tags": [],
       "seoTitle": "how-inventory-management-software-reduce-wastage",
@@ -716,7 +1423,40 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/how-inventory-management-software-reduce-wastage.jpg",
+          "alt": "Inventory Management Software - Reduce waste and increase profits",
+          "caption": null,
+          "width": 600,
+          "height": 400
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/team",
+          "text": "ATW Team"
+        },
+        {
+          "url": "/blog/category/inventory-management",
+          "text": "Inventory Management"
+        },
+        {
+          "url": "/blog/category/software",
+          "text": "Software"
+        },
+        {
+          "url": "/blog/category/business-efficiency",
+          "text": "Business Efficiency"
+        },
+        {
+          "url": "/contact",
+          "text": "Get Started"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "56ddbc22-6337-476e-9f43-26193090427f",
@@ -725,6 +1465,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "how-to-choose-the-right-development-partner-for-your-crm",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Marketing",
       "tags": [],
       "seoTitle": "how-to-choose-the-right-development-partner-for-your-crm",
@@ -738,7 +1479,40 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/choose_crm.jpg",
+          "alt": "Choosing the right development partner for CRM",
+          "caption": null,
+          "width": 600,
+          "height": 400
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/team",
+          "text": "ATW Team"
+        },
+        {
+          "url": "/blog/category/guide",
+          "text": "Guide"
+        },
+        {
+          "url": "/blog/category/crm",
+          "text": "CRM"
+        },
+        {
+          "url": "/blog/category/development",
+          "text": "Development"
+        },
+        {
+          "url": "/contact",
+          "text": "Get Started Today"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "1f999d95-9a24-433a-b6ed-84dcc92fc20c",
@@ -747,6 +1521,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "how-zoho-books-transform-small-business-accounting-2024",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Technology",
       "tags": [],
       "seoTitle": "how-zoho-books-transform-small-business-accounting-2024",
@@ -760,7 +1535,40 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/roi-of-erp-in-manufacturing-companies.png",
+          "alt": "Zoho Books Small Business Accounting Transformation - Streamline financial processes in 2024",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/team",
+          "text": "ATW Team"
+        },
+        {
+          "url": "/blog/category/zoho",
+          "text": "Zoho"
+        },
+        {
+          "url": "/blog/category/accounting",
+          "text": "Accounting"
+        },
+        {
+          "url": "/blog/category/small-business",
+          "text": "Small Business"
+        },
+        {
+          "url": "/contact",
+          "text": "Get Started with Zoho Books"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "20228ea7-dd37-45ab-b3fc-5e695cfffd13",
@@ -769,6 +1577,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "industries-that-benefit-most-from-custom-erp-development",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Development",
       "tags": [],
       "seoTitle": "industries-that-benefit-most-from-custom-erp-development",
@@ -782,7 +1591,40 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/industries-that-benefit-optimized.jpg",
+          "alt": "Custom ERP Development for Different Industries",
+          "caption": null,
+          "width": 600,
+          "height": 315
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/team",
+          "text": "ATW Team"
+        },
+        {
+          "url": "/blog/category/erp-development",
+          "text": "ERP Development"
+        },
+        {
+          "url": "/blog/category/custom-solutions",
+          "text": "Custom Solutions"
+        },
+        {
+          "url": "/blog/category/industry-solutions",
+          "text": "Industry Solutions"
+        },
+        {
+          "url": "/contact",
+          "text": "Get Started Today"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "5a14c936-0e10-4d83-80f3-da963b43088b",
@@ -791,6 +1633,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "labor-day-special-erp-reduces-manual-work-increases-productivity",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Business",
       "tags": [],
       "seoTitle": "labor-day-special-erp-reduces-manual-work-increases-productivity",
@@ -804,7 +1647,24 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/roi-of-erp-in-manufacturing-companies.png",
+          "alt": "Labor Day Special: How ERP Reduces Manual Work and Increases Productivity - Celebrate Labor Day by reducing manual work in your business. Discover how ERP systems can automate processes and boost productivity.",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/contact",
+          "text": "Get Started Today"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "2ceb0022-63cf-4311-a47b-b8bc307256d8",
@@ -813,6 +1673,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "manufacturing-erp-success-stories-real-companies-real-results",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Business",
       "tags": [],
       "seoTitle": "manufacturing-erp-success-stories-real-companies-real-results",
@@ -826,7 +1687,40 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/roi-of-erp-in-manufacturing-companies.png",
+          "alt": "Manufacturing ERP Success Stories - Real companies achieving real results with ERP implementation",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/team",
+          "text": "ATW Team"
+        },
+        {
+          "url": "/blog/category/erp",
+          "text": "ERP"
+        },
+        {
+          "url": "/blog/category/manufacturing",
+          "text": "Manufacturing"
+        },
+        {
+          "url": "/blog/category/success-stories",
+          "text": "Success Stories"
+        },
+        {
+          "url": "/contact",
+          "text": "Start Your Success Story"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "b1d1a334-e699-4328-95d6-5f7f1367d8c4",
@@ -835,6 +1729,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "manufacturing-monday-erp-reduces-production-downtime",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Business",
       "tags": [],
       "seoTitle": "manufacturing-monday-erp-reduces-production-downtime",
@@ -848,7 +1743,24 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/roi-of-erp-in-manufacturing-companies.png",
+          "alt": "Manufacturing Monday: How ERP Reduces Production Downtime - Production downtime is costly for manufacturers. Discover how ERP systems can significantly reduce downtime and improve production efficiency.",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/contact",
+          "text": "Get Started Today"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "1e7e37dc-0c40-4121-94b8-d8f60986b9dc",
@@ -857,6 +1769,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "mid-year-business-review-erp-system-meeting-expectations",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Business",
       "tags": [],
       "seoTitle": "mid-year-business-review-erp-system-meeting-expectations",
@@ -870,7 +1783,24 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/roi-of-erp-in-manufacturing-companies.png",
+          "alt": "Mid-Year Business Review: Is Your ERP System Meeting Expectations? - Mid-year is the perfect time to evaluate your ERP system performance. Learn how to assess whether your ERP is meeting business expectations.",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/contact",
+          "text": "Get Started Today"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "ac6ff25d-ad55-4090-bf98-a047624d7277",
@@ -879,6 +1809,7 @@
       "excerpt": "Hello",
       "slug": "new-post",
       "featuredImage": "",
+      "featuredImageAlt": null,
       "category": "Business",
       "tags": [],
       "seoTitle": "SEO Title",
@@ -892,7 +1823,11 @@
         "name": "kylegray18",
         "email": "kylegray18@gmail.com",
         "image": null
-      }
+      },
+      "images": [],
+      "videos": [],
+      "links": [],
+      "source": "legacy"
     },
     {
       "id": "20aac369-93c4-4cf6-ae13-8b2c5ab96817",
@@ -901,6 +1836,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "new-year-erp-planning-setting-business-success-2025",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Business",
       "tags": [],
       "seoTitle": "new-year-erp-planning-setting-business-success-2025",
@@ -914,7 +1850,24 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/roi-of-erp-in-manufacturing-companies.png",
+          "alt": "New Year ERP Planning: Setting Up Your Business for Success in 2025 - Plan for ERP success in 2025. Learn how to set up your business systems for maximum performance and growth in the new year.",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/contact",
+          "text": "Get Started Today"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "9b1a18e3-7070-4a75-9e49-18262d4dab35",
@@ -923,6 +1876,7 @@
       "excerpt": "",
       "slug": "test-schedule",
       "featuredImage": "",
+      "featuredImageAlt": null,
       "category": "Business",
       "tags": [],
       "seoTitle": "",
@@ -936,7 +1890,11 @@
         "name": "kylegray18",
         "email": "kylegray18@gmail.com",
         "image": null
-      }
+      },
+      "images": [],
+      "videos": [],
+      "links": [],
+      "source": "legacy"
     },
     {
       "id": "aff7f39f-58ee-41d0-a2c4-d69958172330",
@@ -945,6 +1903,7 @@
       "excerpt": "",
       "slug": "schudled-post-7-30pm",
       "featuredImage": "",
+      "featuredImageAlt": null,
       "category": "Business",
       "tags": [],
       "seoTitle": "",
@@ -958,7 +1917,11 @@
         "name": "kylegray18",
         "email": "kylegray18@gmail.com",
         "image": null
-      }
+      },
+      "images": [],
+      "videos": [],
+      "links": [],
+      "source": "legacy"
     },
     {
       "id": "744a8caf-8f95-4739-9b3a-4f56ce2182cb",
@@ -967,6 +1930,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "new-year-new-business-why-2024-is-perfect-time-to-implement-erp",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Business",
       "tags": [],
       "seoTitle": "new-year-new-business-why-2024-is-perfect-time-to-implement-erp",
@@ -980,7 +1944,36 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/erp-implementation-2024-business-transformation.png",
+          "alt": "New Year ERP Implementation for Business Growth - Start 2024 with business transformation",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/team",
+          "text": "ATW Team"
+        },
+        {
+          "url": "/blog/category/erp",
+          "text": "ERP"
+        },
+        {
+          "url": "/blog/category/implementation",
+          "text": "Implementation"
+        },
+        {
+          "url": "/contact",
+          "text": "Get Started Today"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "32aecc15-1725-42d4-a702-297c217a6f62",
@@ -989,6 +1982,7 @@
       "excerpt": "",
       "slug": "post-with-image",
       "featuredImage": "",
+      "featuredImageAlt": null,
       "category": "Business",
       "tags": [],
       "seoTitle": "",
@@ -1002,7 +1996,11 @@
         "name": "kylegray18",
         "email": "kylegray18@gmail.com",
         "image": null
-      }
+      },
+      "images": [],
+      "videos": [],
+      "links": [],
+      "source": "legacy"
     },
     {
       "id": "8b42a27c-aaee-42db-9887-19a1c4734a02",
@@ -1011,6 +2009,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "october-erp-awareness-manufacturing-companies-cant-wait",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Business",
       "tags": [],
       "seoTitle": "october-erp-awareness-manufacturing-companies-cant-wait",
@@ -1024,7 +2023,40 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/roi-of-erp-in-manufacturing-companies.png",
+          "alt": "October ERP Awareness: Manufacturing Companies Can't Wait - Manufacturing companies can't afford to wait on ERP implementation. Learn why October is the perfect time to start your ERP journey.",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/team",
+          "text": "ATW Team"
+        },
+        {
+          "url": "/blog/category/erp",
+          "text": "ERP"
+        },
+        {
+          "url": "/blog/category/manufacturing",
+          "text": "Manufacturing"
+        },
+        {
+          "url": "/blog/category/business-software",
+          "text": "Business Software"
+        },
+        {
+          "url": "/contact",
+          "text": "Get Started Today"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "d1917220-8f31-4e55-9c58-94e12b73de94",
@@ -1033,6 +2065,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "q3-wrap-up-measuring-erp-crm-success-metrics",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Business",
       "tags": [],
       "seoTitle": "q3-wrap-up-measuring-erp-crm-success-metrics",
@@ -1046,7 +2079,24 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/roi-of-erp-in-manufacturing-companies.png",
+          "alt": "Q3 Wrap-Up: Measuring Your ERP and CRM Success Metrics - Q3 is complete - time to measure your success. Learn how to evaluate your ERP and CRM performance and plan for Q4 improvements.",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/contact",
+          "text": "Get Started Today"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "4e3b53ec-7752-4ad3-b7a7-e5e38c4423b2",
@@ -1055,6 +2105,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "retail-erp-solutions-managing-inventory-digital-age",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Business",
       "tags": [],
       "seoTitle": "retail-erp-solutions-managing-inventory-digital-age",
@@ -1068,7 +2119,24 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/roi-of-erp-in-manufacturing-companies.png",
+          "alt": "Retail ERP Solutions: Managing Inventory in the Digital Age - Retail businesses face unique inventory challenges. Learn how modern ERP solutions can transform retail operations and improve profitability.",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/contact",
+          "text": "Get Started Today"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "aaf09551-09fe-4b26-a3cf-1063af84e075",
@@ -1077,6 +2145,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "spring-cleaning-business-how-erp-streamline-operations",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Business",
       "tags": [],
       "seoTitle": "spring-cleaning-business-how-erp-streamline-operations",
@@ -1090,7 +2159,24 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/roi-of-erp-in-manufacturing-companies.png",
+          "alt": "Spring Cleaning Your Business: How ERP Can Streamline Operations - Spring is the perfect time to clean up your business processes. Discover how ERP systems can help streamline operations and eliminate inefficiencies.",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/contact",
+          "text": "Get Started Today"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "49b78803-4e68-4ce1-b2dc-d421431e9d89",
@@ -1099,6 +2185,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "summer-business-growth-erp-supports-seasonal-scaling",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Business",
       "tags": [],
       "seoTitle": "summer-business-growth-erp-supports-seasonal-scaling",
@@ -1112,7 +2199,24 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/roi-of-erp-in-manufacturing-companies.png",
+          "alt": "Summer Business Growth: How ERP Supports Seasonal Scaling - Summer brings unique business challenges and opportunities. Learn how ERP systems help businesses scale efficiently during seasonal peaks.",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/contact",
+          "text": "Get Started Today"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "ce97f67b-c5fd-4158-b621-20706772f5eb",
@@ -1121,6 +2225,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "the-roi-of-implementing-erp-in-manufacturing-companies",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Business",
       "tags": [],
       "seoTitle": "the-roi-of-implementing-erp-in-manufacturing-companies",
@@ -1134,7 +2239,24 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/roi-of-erp-in-manufacturing-companies.png",
+          "alt": "The ROI of Implementing ERP in Manufacturing Companies - Visual representation of ERP benefits and manufacturing efficiency",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/contact",
+          "text": "Get Started Today"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "ad74815c-1319-44f0-b647-4a8cd89ad541",
@@ -1143,6 +2265,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "top-7-benefits-of-using-wms-in-manufacturing",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Manufacturing",
       "tags": [],
       "seoTitle": "top-7-benefits-of-using-wms-in-manufacturing",
@@ -1156,7 +2279,40 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/top-7-benefits-of-using-wms-in-manufacturing.png",
+          "alt": "WMS Benefits in Manufacturing Industry",
+          "caption": null,
+          "width": 600,
+          "height": 315
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/team",
+          "text": "ATW Team"
+        },
+        {
+          "url": "/blog/category/manufacturing",
+          "text": "Manufacturing"
+        },
+        {
+          "url": "/blog/category/wms",
+          "text": "WMS"
+        },
+        {
+          "url": "/blog/category/warehouse-management",
+          "text": "Warehouse Management"
+        },
+        {
+          "url": "/contact",
+          "text": "Get Started Today"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "a32ebe0f-762b-403b-ae72-727f4686c8f3",
@@ -1165,6 +2321,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "veterans-day-erp-systems-support-service-disabled-veteran-owned-businesses",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Business",
       "tags": [],
       "seoTitle": "veterans-day-erp-systems-support-service-disabled-veteran-owned-businesses",
@@ -1178,7 +2335,24 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/roi-of-erp-in-manufacturing-companies.png",
+          "alt": "Veterans Day: How ERP Systems Support Service-Disabled Veteran-Owned Businesses - Honor Veterans Day by supporting veteran-owned businesses. Learn how ERP systems can help service-disabled veteran entrepreneurs succeed.",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/contact",
+          "text": "Get Started Today"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "ed244034-0092-4e9f-9241-c457cc26784a",
@@ -1187,6 +2361,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "why-manufacturing-erp-software-essential-modern-industries",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Business",
       "tags": [],
       "seoTitle": "why-manufacturing-erp-software-essential-modern-industries",
@@ -1200,7 +2375,28 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/retail-erp-system-top-features-atw.png",
+          "alt": "Manufacturing ERP Software Essential for Modern Industries",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/contact",
+          "text": "Get Free Consultation"
+        },
+        {
+          "url": "/solutions/erp",
+          "text": "Learn About Our ERP Solutions"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "6373707f-dd89-46e9-9f52-b76019932647",
@@ -1209,6 +2405,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "why-your-startup-needs-a-scalable-dynamic-web-application",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Technology",
       "tags": [],
       "seoTitle": "why-your-startup-needs-a-scalable-dynamic-web-application",
@@ -1222,7 +2419,40 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/why-your-startup-needs-a-scalable-dynamic-web-application.png",
+          "alt": "Scalable Dynamic Web Application for Startups",
+          "caption": null,
+          "width": 600,
+          "height": 315
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/team",
+          "text": "ATW Team"
+        },
+        {
+          "url": "/blog/category/web-development",
+          "text": "Web Development"
+        },
+        {
+          "url": "/blog/category/startup",
+          "text": "Startup"
+        },
+        {
+          "url": "/blog/category/scalability",
+          "text": "Scalability"
+        },
+        {
+          "url": "/contact",
+          "text": "Get Started Today"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "6b107252-001b-4a51-a77a-1a77af07aa0b",
@@ -1231,6 +2461,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "year-end-erp-review-what-worked-what-didnt-whats-next",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Business",
       "tags": [],
       "seoTitle": "year-end-erp-review-what-worked-what-didnt-whats-next",
@@ -1244,7 +2475,40 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/roi-of-erp-in-manufacturing-companies.png",
+          "alt": "Year-End ERP Review: What Worked, What Didn't, What's Next - Review your ERP implementation progress and plan for the future. Learn what worked, what didn't, and what's next for your business in 2025.",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/team",
+          "text": "ATW Team"
+        },
+        {
+          "url": "/blog/category/erp",
+          "text": "ERP"
+        },
+        {
+          "url": "/blog/category/business-review",
+          "text": "Business Review"
+        },
+        {
+          "url": "/blog/category/planning",
+          "text": "Planning"
+        },
+        {
+          "url": "/contact",
+          "text": "Start Your Review"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "db975c27-2cf8-4b85-aa7c-1fa6e1547518",
@@ -1253,6 +2517,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "zoho-analytics-turn-business-data-actionable-insights",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Analytics",
       "tags": [],
       "seoTitle": "zoho-analytics-turn-business-data-actionable-insights",
@@ -1266,7 +2531,24 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/roi-of-erp-in-manufacturing-companies.png",
+          "alt": "Zoho Analytics: Turn Your Business Data into Actionable Insights - Transform your business data into powerful insights with Zoho Analytics. Learn how to create dashboards and reports that drive decisions.",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/contact",
+          "text": "Get Started Today"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "942103b1-83ee-4664-91bc-291c712f3f58",
@@ -1275,6 +2557,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "zoho-campaigns-email-marketing-actually-converts",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Business",
       "tags": [],
       "seoTitle": "zoho-campaigns-email-marketing-actually-converts",
@@ -1288,7 +2571,24 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/roi-of-erp-in-manufacturing-companies.png",
+          "alt": "Zoho Campaigns: Email Marketing That Actually Converts - Learn how Zoho Campaigns can transform your email marketing with advanced automation, segmentation, and conversion optimization.",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/contact",
+          "text": "Get Started Today"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "e8583160-187d-46f4-af0b-b4de9f3147c5",
@@ -1297,6 +2597,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "zoho-commerce-building-ecommerce-empire-budget",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Business",
       "tags": [],
       "seoTitle": "zoho-commerce-building-ecommerce-empire-budget",
@@ -1310,7 +2611,24 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/roi-of-erp-in-manufacturing-companies.png",
+          "alt": "Zoho Commerce: Building an E-commerce Empire on a Budget - Launch and grow your e-commerce business with Zoho Commerce. Learn how to build a successful online store without breaking the bank.",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/contact",
+          "text": "Get Started Today"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "87b44a39-b1b7-489f-90b7-c793fe4cb89c",
@@ -1319,6 +2637,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "zoho-creator-building-custom-apps-without-breaking-bank",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Technology",
       "tags": [],
       "seoTitle": "zoho-creator-building-custom-apps-without-breaking-bank",
@@ -1332,7 +2651,40 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/roi-of-erp-in-manufacturing-companies.png",
+          "alt": "Zoho Creator Low-Code Development Platform - Build custom apps without expensive development costs",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/team",
+          "text": "ATW Team"
+        },
+        {
+          "url": "/blog/category/zoho",
+          "text": "Zoho"
+        },
+        {
+          "url": "/blog/category/creator",
+          "text": "Creator"
+        },
+        {
+          "url": "/blog/category/low-code",
+          "text": "Low-Code"
+        },
+        {
+          "url": "/contact",
+          "text": "Start Building Today"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "5806d5bb-694a-408b-997f-19b373a3ee5f",
@@ -1341,6 +2693,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "zoho-crm-vs-salesforce-cost-effective-alternative-growing-businesses",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Marketing",
       "tags": [],
       "seoTitle": "zoho-crm-vs-salesforce-cost-effective-alternative-growing-businesses",
@@ -1354,7 +2707,40 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/zoho-crm-vs-salesforce-cost-effective-crm-alternative.png",
+          "alt": "Zoho CRM vs Salesforce Comparison for Growing Businesses - Cost-effective CRM solutions",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/team",
+          "text": "ATW Team"
+        },
+        {
+          "url": "/blog/category/crm",
+          "text": "CRM"
+        },
+        {
+          "url": "/blog/category/zoho",
+          "text": "Zoho"
+        },
+        {
+          "url": "/blog/category/salesforce",
+          "text": "Salesforce"
+        },
+        {
+          "url": "/contact",
+          "text": "Schedule Your CRM Demo"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "1eaed51d-f0bb-4031-8488-2b08760224e5",
@@ -1363,6 +2749,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "zoho-desk-customer-support-scales-business",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Business",
       "tags": [],
       "seoTitle": "zoho-desk-customer-support-scales-business",
@@ -1376,7 +2763,24 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/roi-of-erp-in-manufacturing-companies.png",
+          "alt": "Zoho Desk: Customer Support That Scales With Your Business - Learn how Zoho Desk provides scalable customer support solutions that grow with your business and improve customer satisfaction.",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/contact",
+          "text": "Get Started Today"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "2ff7171c-5590-4be3-9fd4-d39e9d9a888b",
@@ -1385,6 +2789,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "zoho-expense-streamlining-expense-management-better-control",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Technology",
       "tags": [],
       "seoTitle": "zoho-expense-streamlining-expense-management-better-control",
@@ -1398,7 +2803,24 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/roi-of-erp-in-manufacturing-companies.png",
+          "alt": "Zoho Expense: Streamlining Expense Management for Better Control - Take control of your business expenses with Zoho Expense. Learn how automated expense management can improve financial control and compliance.",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/contact",
+          "text": "Get Started Today"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "c922a8c7-923c-469d-b3f2-7c5b9da88e3a",
@@ -1407,6 +2829,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "zoho-flow-automating-business-processes-without-coding",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Business",
       "tags": [],
       "seoTitle": "zoho-flow-automating-business-processes-without-coding",
@@ -1420,7 +2843,24 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/roi-of-erp-in-manufacturing-companies.png",
+          "alt": "Zoho Flow: Automating Business Processes Without Coding - Automate complex business processes without writing code. Discover how Zoho Flow can streamline operations and improve efficiency.",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/contact",
+          "text": "Get Started Today"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "18a26269-07a5-46ba-95d2-f46d559244dd",
@@ -1429,6 +2869,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "zoho-meeting-virtual-collaboration-remote-teams",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Technology",
       "tags": [],
       "seoTitle": "zoho-meeting-virtual-collaboration-remote-teams",
@@ -1442,7 +2883,24 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/roi-of-erp-in-manufacturing-companies.png",
+          "alt": "Zoho Meeting: Virtual Collaboration Tools for Remote Teams - Remote work requires effective collaboration tools. Discover how Zoho Meeting can enhance virtual collaboration and improve team productivity.",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/contact",
+          "text": "Get Started Today"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "361c17e3-429e-4cd3-a144-e9a89fa1de36",
@@ -1451,6 +2909,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "zoho-people-hr-management-simple-effective",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Business",
       "tags": [],
       "seoTitle": "zoho-people-hr-management-simple-effective",
@@ -1464,7 +2923,24 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/roi-of-erp-in-manufacturing-companies.png",
+          "alt": "Zoho People: HR Management Made Simple and Effective - Streamline your HR operations with Zoho People. Learn how this comprehensive HR management solution can transform your workforce management.",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/contact",
+          "text": "Get Started Today"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "478ed834-1e79-4330-b89c-72c9b25b087e",
@@ -1473,6 +2949,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "zoho-projects-project-management-modern-business",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Business",
       "tags": [],
       "seoTitle": "zoho-projects-project-management-modern-business",
@@ -1486,7 +2963,24 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/roi-of-erp-in-manufacturing-companies.png",
+          "alt": "Zoho Projects: Project Management for the Modern Business - Discover how Zoho Projects can transform your project management with advanced planning, collaboration, and tracking capabilities.",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/contact",
+          "text": "Get Started Today"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "970d2754-ad05-430c-aadb-68e062785204",
@@ -1495,6 +2989,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "zoho-sign-digital-document-management-paperless-office",
       "featuredImage": null,
+      "featuredImageAlt": null,
       "category": "Technology",
       "tags": [],
       "seoTitle": "zoho-sign-digital-document-management-paperless-office",
@@ -1508,7 +3003,24 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/roi-of-erp-in-manufacturing-companies.png",
+          "alt": "Zoho Sign: Digital Document Management for the Paperless Office - Go paperless with Zoho Sign. Learn how digital document management can streamline operations and improve compliance.",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/contact",
+          "text": "Get Started Today"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "f362e474-fe60-46b7-bae7-ca018fe3f88e",
@@ -1517,6 +3029,7 @@
       "excerpt": "Legacy blog content imported from static page.",
       "slug": "zoho-year-review-new-features-transform-2025",
       "featuredImage": "https://atw-blog-media-851725517353.s3.us-east-2.amazonaws.com/featured%2F2025-11-21%2Ffe18c507-230e-4302-baab-d97ae7fb85a1.png",
+      "featuredImageAlt": null,
       "category": "Business",
       "tags": [],
       "seoTitle": "zoho-year-review-new-features-transform-2025",
@@ -1530,7 +3043,24 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/roi-of-erp-in-manufacturing-companies.png",
+          "alt": "Zoho Year in Review: New Features That Will Transform Your 2025 - Review the best Zoho features and updates of 2024. Discover new capabilities that can transform your business operations in 2025.",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/contact",
+          "text": "Get Started Today"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "d4313d22-d48b-425f-bfd1-fdf411ae97a2",
@@ -1539,6 +3069,7 @@
       "excerpt": "Discover how retail CRM software transforms customer relationships through personalization, loyalty programs, and unified engagement across all channels.",
       "slug": "best-retail-crm-software-customer-relationships",
       "featuredImage": "https://atw-blog-media-851725517353.s3.us-east-2.amazonaws.com/blog/legacy/best-retail-crm-software-customer-relationships.png",
+      "featuredImageAlt": null,
       "category": "Marketing",
       "tags": [],
       "seoTitle": "How the Best Retail CRM Software Transforms Customer Relationships",
@@ -1552,7 +3083,40 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/2025/best-retail-crm-software-customer-relationships.png",
+          "alt": "Retail CRM software dashboard unifying customer data for personalized shopping experiences, loyalty rewards, and omnichannel engagement.",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/team",
+          "text": "ATW Team"
+        },
+        {
+          "url": "/blog/category/retail",
+          "text": "Retail"
+        },
+        {
+          "url": "/blog/category/crm",
+          "text": "CRM"
+        },
+        {
+          "url": "/blog/category/customer-relationships",
+          "text": "Customer Relationships"
+        },
+        {
+          "url": "/contact",
+          "text": "Get Started Today"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "7c670918-ece5-4b28-bc77-fd83bf914c49",
@@ -1561,6 +3125,7 @@
       "excerpt": "Discover the essential features of the best retail CRM software including customer data management, loyalty programs, marketing automation, and omnichannel integration.",
       "slug": "best-retail-crm-software-features-atw",
       "featuredImage": "https://atw-blog-media-851725517353.s3.us-east-2.amazonaws.com/blog/legacy/best-retail-crm-software-features-atw.png",
+      "featuredImageAlt": null,
       "category": "Marketing",
       "tags": [],
       "seoTitle": "Top Features to Look for in the Best Retail CRM Software for Your Business",
@@ -1574,7 +3139,40 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/2025/best-retail-crm-software-features-atw.png",
+          "alt": "Retail CRM software dashboard showing customer data management, loyalty programs, omnichannel integration, and marketing automation in a modern store.",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/team",
+          "text": "ATW Team"
+        },
+        {
+          "url": "/blog/category/retail",
+          "text": "Retail"
+        },
+        {
+          "url": "/blog/category/crm",
+          "text": "CRM"
+        },
+        {
+          "url": "/blog/category/software-features",
+          "text": "Software Features"
+        },
+        {
+          "url": "/contact",
+          "text": "Get Started Today"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "9301f5a5-96e8-453d-b9ca-e6e0d81e1202",
@@ -1583,6 +3181,7 @@
       "excerpt": "Discover how ATW's ERP Manufacturing Solutions streamline production, optimize inventory management, and enhance quality control for modern manufacturing operations.",
       "slug": "erp-manufacturing-solutions-streamlining-production-atw",
       "featuredImage": "https://atw-blog-media-851725517353.s3.us-east-2.amazonaws.com/blog/legacy/erp-manufacturing-solutions-streamlining-production-atw.png",
+      "featuredImageAlt": null,
       "category": "Manufacturing",
       "tags": [],
       "seoTitle": "ERP Manufacturing Solutions: Streamlining Production with ATW",
@@ -1596,7 +3195,40 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/2025/erp-manufacturing-solutions-streamlining-production-atw.png",
+          "alt": "Manufacturing ERP dashboard showing real-time production planning, inventory management, and quality control in a modern factory.",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/team",
+          "text": "ATW Team"
+        },
+        {
+          "url": "/blog/category/erp",
+          "text": "ERP"
+        },
+        {
+          "url": "/blog/category/manufacturing",
+          "text": "Manufacturing"
+        },
+        {
+          "url": "/blog/category/production",
+          "text": "Production"
+        },
+        {
+          "url": "/contact",
+          "text": "Get Started Today"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "fb0e320c-7c1a-4560-a76d-e955a231f2d4",
@@ -1605,6 +3237,7 @@
       "excerpt": "Prepare your business for Q4 success with ERP optimization strategies. Learn how to streamline operations, improve efficiency, and maximize profits during the busy holiday season.",
       "slug": "fall-business-prep-erp-optimization-q4-success",
       "featuredImage": "https://atw-blog-media-851725517353.s3.us-east-2.amazonaws.com/blog/legacy/fall-business-prep-erp-optimization-q4-success.png",
+      "featuredImageAlt": null,
       "category": "Business",
       "tags": [],
       "seoTitle": "Fall Business Prep: ERP Optimization for Q4 Success",
@@ -1618,7 +3251,40 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/2025/Fall-Business-Prep-ERP-Optimization-for-Q4-Success.png",
+          "alt": "Fall Business Preparation ERP Optimization for Q4 Success",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/team",
+          "text": "ATW Team"
+        },
+        {
+          "url": "/blog/category/erp",
+          "text": "ERP"
+        },
+        {
+          "url": "/blog/category/business-optimization",
+          "text": "Business Optimization"
+        },
+        {
+          "url": "/blog/category/q4-planning",
+          "text": "Q4 Planning"
+        },
+        {
+          "url": "/contact",
+          "text": "Get Started Today"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "67eecf36-6842-4971-9f61-41b577420d81",
@@ -1627,6 +3293,7 @@
       "excerpt": "Discover the essential ERP features that manufacturers need for operational excellence. Learn about production planning, inventory management, quality control, and more key capabilities.",
       "slug": "key-features-erp-manufacturing-solutions",
       "featuredImage": "https://atw-blog-media-851725517353.s3.us-east-2.amazonaws.com/blog/legacy/key-features-erp-manufacturing-solutions.png",
+      "featuredImageAlt": null,
       "category": "Manufacturing",
       "tags": [],
       "seoTitle": "Key Features to Look for in ERP Manufacturing Solutions",
@@ -1640,7 +3307,40 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/2025/Key-Features-to-Look-for-in-ERP-Manufacturing-Solutions.png",
+          "alt": "Infographic showing seven key ERP manufacturing features: production planning, inventory management, quality management, supply chain integration, real-time analytics, scalability, and compliance",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/team",
+          "text": "ATW Team"
+        },
+        {
+          "url": "/blog/category/erp",
+          "text": "ERP"
+        },
+        {
+          "url": "/blog/category/manufacturing",
+          "text": "Manufacturing"
+        },
+        {
+          "url": "/blog/category/business-software",
+          "text": "Business Software"
+        },
+        {
+          "url": "/contact",
+          "text": "Get Started Today"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "351b1ebd-3fe6-41a1-ad9e-aee6dc68c4e9",
@@ -1649,6 +3349,7 @@
       "excerpt": "Discover how retail CRM software enhances customer loyalty and drives sales through personalized marketing, streamlined communication, and data-driven insights.",
       "slug": "retail-crm-software-loyalty-and-sales-atw",
       "featuredImage": "https://atw-blog-media-851725517353.s3.us-east-2.amazonaws.com/blog/legacy/retail-crm-software-loyalty-and-sales-atw.png",
+      "featuredImageAlt": null,
       "category": "Marketing",
       "tags": [],
       "seoTitle": "How Retail CRM Software Can Boost Customer Loyalty and Sales",
@@ -1662,7 +3363,40 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/2025/retail-crm-software-loyalty-and-sales-atw.png",
+          "alt": "Retail CRM software dashboard showing loyalty rewards, personalized offers, and sales insights that improve customer retention and revenue growth.",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/team",
+          "text": "ATW Team"
+        },
+        {
+          "url": "/blog/category/retail",
+          "text": "Retail"
+        },
+        {
+          "url": "/blog/category/crm",
+          "text": "CRM"
+        },
+        {
+          "url": "/blog/category/loyalty",
+          "text": "Loyalty"
+        },
+        {
+          "url": "/contact",
+          "text": "Get Started Today"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "e4f5aed9-7de7-4226-8aad-bae8f11e6140",
@@ -1671,6 +3405,7 @@
       "excerpt": "Discover how retail ERP software transforms management with inventory tracking, POS integration, customer insights, and multi-store management for modern retail operations.",
       "slug": "retail-erp-software-transforming-management-atw",
       "featuredImage": "https://atw-blog-media-851725517353.s3.us-east-2.amazonaws.com/blog/legacy/retail-erp-software-transforming-management-atw.png",
+      "featuredImageAlt": null,
       "category": "Business",
       "tags": [],
       "seoTitle": "Transforming Retail Management with Best Retail ERP Software",
@@ -1684,7 +3419,40 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/2025/retail-erp-software-transforming-management-atw.png",
+          "alt": "Retail ERP software dashboard showing inventory tracking, POS integration, customer insights, and multi-store management in a modern retail store.",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/team",
+          "text": "ATW Team"
+        },
+        {
+          "url": "/blog/category/erp",
+          "text": "ERP"
+        },
+        {
+          "url": "/blog/category/retail",
+          "text": "Retail"
+        },
+        {
+          "url": "/blog/category/management",
+          "text": "Management"
+        },
+        {
+          "url": "/contact",
+          "text": "Get Started Today"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "ccda236e-66d6-4554-a295-a068afaee4a4",
@@ -1693,6 +3461,7 @@
       "excerpt": "Discover the must-have features in retail ERP solutions: unified inventory, multi-channel integration, built-in CRM, financial management, real-time analytics, and scalable cloud flexibility.",
       "slug": "top-features-best-erp-solutions-retail",
       "featuredImage": "https://atw-blog-media-851725517353.s3.us-east-2.amazonaws.com/blog/legacy/top-features-best-erp-solutions-retail.jpeg",
+      "featuredImageAlt": null,
       "category": "Business",
       "tags": [],
       "seoTitle": "Top Features to Look for in the Best ERP Solutions for Retail",
@@ -1706,7 +3475,28 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/top-features-best-erp-solutions-retail.jpeg",
+          "alt": "Top features for the best retail ERP solutions",
+          "caption": "ATW Network - Retail ERP Key Features",
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/contact",
+          "text": "Contact Us"
+        },
+        {
+          "url": "/solutions/erp",
+          "text": "Explore ERP Solutions"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "389e73cf-d006-45f0-b4cf-444458a81da6",
@@ -1715,6 +3505,7 @@
       "excerpt": "Discover how Warehouse Management Systems (WMS) transform manufacturing efficiency with real-time inventory tracking, automated workflows, and supply chain visibility.",
       "slug": "wms-manufacturing-efficiency-warehouse-management-atw",
       "featuredImage": "https://atw-blog-media-851725517353.s3.us-east-2.amazonaws.com/blog/legacy/wms-manufacturing-efficiency-warehouse-management-atw.png",
+      "featuredImageAlt": null,
       "category": "Manufacturing",
       "tags": [],
       "seoTitle": "How WMS Transforms Efficiency in the Manufacturing Industry",
@@ -1728,7 +3519,40 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/2025/wms-manufacturing-efficiency-warehouse-management-atw.png",
+          "alt": "Warehouse Management System dashboard in a manufacturing facility showing real-time inventory tracking, automated workflows, and supply chain visibility.",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/team",
+          "text": "ATW Team"
+        },
+        {
+          "url": "/blog/category/wms",
+          "text": "WMS"
+        },
+        {
+          "url": "/blog/category/manufacturing",
+          "text": "Manufacturing"
+        },
+        {
+          "url": "/blog/category/warehouse",
+          "text": "Warehouse Management"
+        },
+        {
+          "url": "/contact",
+          "text": "Get Started Today"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "d349b1b8-04d4-4242-a0a7-d13f99277822",
@@ -1737,6 +3561,7 @@
       "excerpt": "Discover how WMS systems streamline transportation management with enhanced inventory accuracy, optimized routing, and seamless logistics integration.",
       "slug": "wms-system-transportation-management-logistics-atw",
       "featuredImage": "https://atw-blog-media-851725517353.s3.us-east-2.amazonaws.com/blog/legacy/wms-system-transportation-management-logistics-atw.png",
+      "featuredImageAlt": null,
       "category": "Manufacturing",
       "tags": [],
       "seoTitle": "How a WMS System Transforms Transportation Management for Modern Logistics",
@@ -1750,7 +3575,40 @@
         "name": "ATW Team",
         "email": "legacy-import",
         "image": null
-      }
+      },
+      "images": [
+        {
+          "url": "/images/blog/2025/wms-system-transportation-management-logistics-atw.png",
+          "alt": "WMS system dashboard in a logistics hub showing shipment tracking, optimized routing, and warehouse-to-transport integration for modern logistics.",
+          "caption": null,
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "url": "/team",
+          "text": "ATW Team"
+        },
+        {
+          "url": "/blog/category/wms",
+          "text": "WMS"
+        },
+        {
+          "url": "/blog/category/transportation",
+          "text": "Transportation"
+        },
+        {
+          "url": "/blog/category/logistics",
+          "text": "Logistics"
+        },
+        {
+          "url": "/contact",
+          "text": "Get Started Today"
+        }
+      ],
+      "source": "legacy"
     },
     {
       "id": "6d0626fb-bc49-4d07-a6a7-40d0153961b1",
@@ -1759,6 +3617,7 @@
       "excerpt": "Automated Codex smoke-test of scheduled publishing.",
       "slug": "codex-scheduler-smoke-2025-11-11t00-36-25-953z",
       "featuredImage": "",
+      "featuredImageAlt": null,
       "category": "Business",
       "tags": [
         "codex",
@@ -1775,7 +3634,11 @@
         "name": "Codex Automation",
         "email": "codex@test",
         "image": null
-      }
+      },
+      "images": [],
+      "videos": [],
+      "links": [],
+      "source": "legacy"
     },
     {
       "id": "f1f921a6-0fc6-4df3-8189-cb502e4ae512",
@@ -1784,6 +3647,7 @@
       "excerpt": "",
       "slug": "test-post",
       "featuredImage": "https://atw-blog-media-851725517353.s3.us-east-2.amazonaws.com/featured%2F2025-11-21%2F43e75e6c-a660-49e1-81b1-5bbce5b20fe3.png",
+      "featuredImageAlt": null,
       "category": "Business",
       "tags": [
         "Tag",
@@ -1800,13 +3664,16 @@
         "name": "admin",
         "email": "admin@atw.net",
         "image": null
-      }
+      },
+      "images": [],
+      "videos": [],
+      "links": [],
+      "source": "legacy"
     }
   ],
   "pagination": {
-    "total": 81,
+    "total": 82,
     "limit": 100
   },
-  "generatedAt": "2026-12-13T15:27:26.142Z",
   "source": "https://one.atw.net"
 }
