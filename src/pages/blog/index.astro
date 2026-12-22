@@ -4,12 +4,15 @@ import BlogCard from '../../components/blog/BlogCard.astro';
 import BlogIndexClient from '../../components/blog/BlogIndexClient.astro';
 import {
   BLOG_TOPICS,
+  blogCategories,
   fetchIndexablePosts,
   toBlogCard,
 } from '../../lib/blog';
 import { blogJsonLd, breadcrumbListJsonLd } from '../../lib/seo';
 
-const posts = (await fetchIndexablePosts(100)).map(toBlogCard);
+const indexable = await fetchIndexablePosts(100);
+const posts = indexable.map(toBlogCard);
+const categories = blogCategories(indexable);
 const featured = posts.slice(0, 3);
 const rest = posts.slice(3);
 
@@ -76,6 +79,7 @@ const jsonLd = [
                     data-title={post.title.toLowerCase()}
                     data-excerpt={(post.excerpt || '').toLowerCase()}
                     data-category={post.category.toLowerCase()}
+                    data-tags={post.tags.join(' ').toLowerCase()}
                   >
                     <BlogCard post={post} featured listed={false} />
                   </div>
@@ -136,6 +140,20 @@ const jsonLd = [
               Next
             </button>
           </div>
+
+          <nav class="mt-12 border-t border-border pt-8" aria-label="Blog categories">
+            <h2 class="font-heading text-lg font-semibold text-foreground">Browse by category</h2>
+            <ul class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+              {categories.map((term) => (
+                <li>
+                  <a href={`/blog/category/${term.slug}/`} class="text-primary hover:underline">
+                    {term.name}
+                  </a>{' '}
+                  <span class="text-muted-foreground">({term.posts.length})</span>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
           <BlogIndexClient />
         </>

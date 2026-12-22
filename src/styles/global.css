@@ -52,3 +52,134 @@
   padding-inline: 1rem;
   max-width: 1140px;
 }
+
+/*
+ * Post bodies come from the CMS without classes, and Tailwind's reset removes the browser
+ * defaults. Kept in the components layer so utility classes in imported posts still win.
+ */
+@layer components {
+  .blog-content {
+    color: var(--color-dark-text);
+    line-height: 1.75;
+    overflow-wrap: break-word;
+  }
+
+  .blog-content :where(p, ul, ol, dl, blockquote, pre, table, figure, details, video, audio, iframe) {
+    margin-block: 1.25rem;
+  }
+
+  .blog-content :where(h2, h3, h4, h5, h6) {
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+    color: var(--color-foreground);
+    font-weight: 600;
+    line-height: 1.3;
+    scroll-margin-top: 7rem;
+  }
+
+  .blog-content :where(h2) {
+    font-size: 1.5rem;
+  }
+
+  .blog-content :where(h3) {
+    font-size: 1.25rem;
+  }
+
+  .blog-content :where(h4, h5, h6) {
+    font-size: 1.0625rem;
+  }
+
+  .blog-content :where(a:not([class])) {
+    color: var(--color-primary);
+    text-decoration: underline;
+  }
+
+  .blog-content :where(ul) {
+    list-style: disc;
+    padding-left: 1.5rem;
+  }
+
+  .blog-content :where(ol) {
+    list-style: decimal;
+    padding-left: 1.5rem;
+  }
+
+  .blog-content :where(li) {
+    margin-block: 0.375rem;
+  }
+
+  .blog-content :where(li > p, li > ul, li > ol) {
+    margin-block: 0.375rem;
+  }
+
+  .blog-content :where(blockquote) {
+    border-left: 3px solid var(--color-primary);
+    padding-left: 1rem;
+    font-style: italic;
+  }
+
+  .blog-content :where(pre) {
+    overflow-x: auto;
+    border-radius: 0.5rem;
+    background: var(--color-muted);
+    padding: 1rem;
+    font-size: 0.875rem;
+  }
+
+  .blog-content :where(hr) {
+    margin-block: 2rem;
+    border-color: var(--color-border);
+  }
+
+  .blog-content :where(table) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+  }
+
+  .blog-content :where(th, td) {
+    border: 1px solid var(--color-border);
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .blog-content :where(img, video) {
+    max-width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
+  }
+
+  .blog-content :where(video) {
+    display: block;
+    width: 100%;
+  }
+
+  .blog-content :where(iframe) {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: 0.5rem;
+  }
+
+  .blog-content :where(iframe.blog-video-vertical) {
+    max-width: 22rem;
+    margin-inline: auto;
+    aspect-ratio: 9 / 16;
+  }
+
+  .blog-content :where(figcaption) {
+    margin-top: 0.5rem;
+    color: var(--color-muted-foreground);
+    font-size: 0.875rem;
+    text-align: center;
+  }
+
+  .blog-content :where(summary) {
+    cursor: pointer;
+    font-weight: 600;
+  }
+}

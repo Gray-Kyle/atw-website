@@ -24,7 +24,21 @@ const dateLabel = formatBlogDate(post.publishedAt);
   data-title={post.title.toLowerCase()}
   data-excerpt={(post.excerpt || '').toLowerCase()}
   data-category={post.category.toLowerCase()}
+  data-tags={post.tags.join(' ').toLowerCase()}
 >
+  {
+    post.featuredImage ? (
+      <img
+        src={post.featuredImage}
+        alt=""
+        width="1200"
+        height="630"
+        loading="lazy"
+        decoding="async"
+        class="mb-4 aspect-[1200/630] h-auto w-full rounded-lg object-cover"
+      />
+    ) : null
+  }
   <div class="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
     <span class="rounded-full border border-border px-2 py-0.5 font-medium text-foreground/80">
       {post.category}
