@@ -1,5 +1,15 @@
 # Changelog
 
+## 27.2.034 - 2026-12-22
+
+- Blog: read published posts from ATW One Marketing > Blogs (org 4133643) at build time and combine them with the legacy public posts feed in the blog index, post pages, RSS, and sitemap. When both feeds have the same slug, the Marketing post is used and the URL stays the same.
+- Blog: each feed now falls back to its own posts in the snapshot, so an outage in one feed does not remove the other feed's posts. The build still fails when there are no legacy posts and no snapshot. The snapshot covers both feeds and no longer stores author ids or emails.
+- Blog: sanitize every post body with an allowlist, and render headings, tables, code, links, inline images, YouTube, Vimeo, and uploaded video as static HTML with readable styles. A video URL alone in a paragraph becomes a player.
+- Blog: show the featured image on post pages and cards, link the category and tags, and add category pages (/blog/category/...) and noindex tag pages (/blog/tag/...).
+- Blog: remove imported images that no longer exist, keep a single h1 on every post page, and point old category links at pages that exist.
+- SEO: add section, keywords, and reading time to BlogPosting data, categories and authors to RSS, and drop the default image size from Open Graph tags when a post has its own image. JSON-LD is now escaped so CMS text cannot close the script tag.
+- Build: add `npm test` and a blog check that runs at the end of `npm run build`.
+
 ## 27.2.029 - 2026-12-19
 
 - Workforce: rename the /workforce/ section heading "How Workforce Connects to ATW" to "How Workforce Connects" and change its eyebrow to "Connections".
