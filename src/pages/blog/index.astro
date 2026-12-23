@@ -10,7 +10,7 @@ import {
 } from '../../lib/blog';
 import { blogJsonLd, breadcrumbListJsonLd } from '../../lib/seo';
 
-const indexable = await fetchIndexablePosts(100);
+const indexable = await fetchIndexablePosts();
 const posts = indexable.map(toBlogCard);
 const categories = blogCategories(indexable);
 const featured = posts.slice(0, 3);

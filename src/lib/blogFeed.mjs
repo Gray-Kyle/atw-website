@@ -12,6 +12,7 @@ export const ATW_PLATFORM_ORG_ID = '4133643';
 const PRODUCTION_API_ORIGIN = 'https://one.atw.net';
 const STAGING_API_ORIGIN = 'https://one.stg.atw.net';
 const FETCH_TIMEOUT_MS = 20_000;
+const PUBLIC_FEED_PAGE_LIMIT = 200;
 const MARKETING_PAGE_LIMIT = 200;
 const MAX_PAGES = 50;
 
@@ -253,10 +254,10 @@ async function fetchAllRows(baseUrl, limit) {
 /**
  * The public posts feed. Newer ATW One versions label each row with `source` and include
  * the Marketing posts, so the separate Marketing endpoint is not needed then.
- * @param {number} [limit]
+ * @param {number} [pageSize]
  */
-export async function fetchPublicFeed(limit = 100) {
-  const rows = await fetchAllRows(publicFeedUrl(), limit);
+export async function fetchPublicFeed(pageSize = PUBLIC_FEED_PAGE_LIMIT) {
+  const rows = await fetchAllRows(publicFeedUrl(), pageSize);
   return {
     posts: normalizeRows(rows, 'legacy'),
     includesMarketing: rows.some((row) => row?.source === 'legacy' || row?.source === 'marketing'),
@@ -284,17 +285,15 @@ export async function fetchMarketingPosts() {
 }
 
 /**
- * One post per slug. The legacy post wins, which matches the ATW One feed contract.
+ * One post per slug. Published Marketing posts win over legacy rows on the same slug.
  * @param {FeedPost[]} legacy
  * @param {FeedPost[]} marketing
  */
 export function mergePosts(legacy, marketing) {
   /** @type {Map<string, FeedPost>} */
   const bySlug = new Map();
-  for (const post of [...legacy, ...marketing]) {
-    const key = post.slug.toLowerCase();
-    if (!bySlug.has(key)) bySlug.set(key, post);
-  }
+  for (const post of legacy) bySlug.set(post.slug.toLowerCase(), post);
+  for (const post of marketing) bySlug.set(post.slug.toLowerCase(), post);
   return [...bySlug.values()];
 }
 
@@ -319,41 +318,67 @@ const isLegacy = (/** @type {FeedPost} */ post) => !isMarketing(post);
 
 /**
  * Load every published post. Legacy and Marketing posts fall back to the snapshot
- * separately, so losing one never removes the other or drops pages that were live.
- * Throws when no legacy posts are available, unless ATW_ALLOW_EMPTY_BLOG=1.
- * @param {number} [limit]
+ * separately when a feed fails, so losing one does not remove the other or drop pages
+ * that were live. A successful combined feed with only Marketing posts does not pull
+ * legacy rows from the snapshot. Throws when no posts are available at all, unless
+ * ATW_ALLOW_EMPTY_BLOG=1.
  */
-export async function resolveBlogPosts(limit = 100) {
+export async function resolveBlogPosts() {
   const path = snapshotPath();
-  const feed = await settle(fetchPublicFeed(limit));
+  const feed = await settle(fetchPublicFeed());
+  const snapshot = () => loadSnapshotPosts(path);
+  const feedPosts = feed.value?.posts ?? [];
 
-  let legacy = (feed.value?.posts ?? []).filter(isLegacy);
-  if (!legacy.length) {
-    const reason = feed.error?.message ?? 'API returned zero legacy posts';
-    legacy = loadSnapshotPosts(path).filter(isLegacy);
+  /** @type {FeedPost[]} */
+  let legacy;
+  /** @type {FeedPost[]} */
+  let marketing;
+
+  if (feed.error) {
+    const reason = feed.error.message;
+    legacy = snapshot().filter(isLegacy);
     if (legacy.length) {
       console.warn(`[blog] WARNING: using posts snapshot (${legacy.length} legacy posts, ${path}): ${reason}`);
-    } else if (env('ATW_ALLOW_EMPTY_BLOG') === '1') {
-      console.warn(
-        `[blog] WARNING: ${reason} and the snapshot has no legacy posts; ATW_ALLOW_EMPTY_BLOG=1, continuing without them`,
-      );
-    } else {
-      throw new Error(`Blog posts fetch failed (${reason}) and snapshot is missing or empty (${path})`);
     }
+    marketing = [];
+  } else if (!feedPosts.length) {
+    const reason = 'API returned zero posts';
+    legacy = snapshot().filter(isLegacy);
+    if (legacy.length) {
+      console.warn(`[blog] WARNING: using posts snapshot (${legacy.length} legacy posts, ${path}): ${reason}`);
+    }
+    marketing = snapshot().filter(isMarketing);
+  } else {
+    legacy = feedPosts.filter(isLegacy);
+    marketing = feedPosts.filter(isMarketing);
   }
 
-  let marketing = (feed.value?.posts ?? []).filter(isMarketing);
   if (!feed.value?.includesMarketing) {
     const direct = await settle(fetchMarketingPosts());
-    marketing = direct.value ?? loadSnapshotPosts(path).filter(isMarketing);
     if (direct.error) {
-      console.warn(
-        `[blog] WARNING: Marketing Blogs feed failed (${direct.error.message}); using ${marketing.length} Marketing posts from the snapshot`,
-      );
+      if (!marketing.length) {
+        marketing = snapshot().filter(isMarketing);
+        console.warn(
+          `[blog] WARNING: Marketing Blogs feed failed (${direct.error.message}); using ${marketing.length} Marketing posts from the snapshot`,
+        );
+      } else {
+        console.warn(`[blog] WARNING: Marketing Blogs feed failed (${direct.error.message}); using combined feed only`);
+      }
+    } else {
+      marketing = direct.value ?? [];
     }
   }
 
   const posts = mergePosts(legacy, marketing);
+  if (!posts.length) {
+    if (env('ATW_ALLOW_EMPTY_BLOG') === '1') {
+      console.warn('[blog] WARNING: no posts from the API or snapshot; ATW_ALLOW_EMPTY_BLOG=1, continuing with an empty blog');
+    } else {
+      const reason = feed.error?.message ?? 'no posts in the API or snapshot';
+      throw new Error(`Blog posts fetch failed (${reason}) and snapshot is missing or empty (${path})`);
+    }
+  }
+
   const marketingCount = posts.filter(isMarketing).length;
   console.log(
     `[blog] ${posts.length} posts: ${marketingCount} from Marketing Blogs, ${posts.length - marketingCount} legacy (API: ${new URL(publicFeedUrl()).origin})`,

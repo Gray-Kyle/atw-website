@@ -1,5 +1,10 @@
 # Changelog
 
+## 27.2.035 - 2026-12-22
+
+- Blog: remove the 100-post cap so the index, post pages, category and tag pages, RSS, and sitemap load every indexable post from ATW One with full API pagination.
+- Blog: when a slug exists in both the legacy feed and Marketing > Blogs, the published Marketing post wins. A live combined feed with only Marketing posts no longer pulls stale legacy rows from the snapshot.
+
 ## 27.2.034 - 2026-12-22
 
 - Blog: show published posts from ATW One Marketing > Blogs (org 4133643) with the legacy posts in the blog index, post pages, RSS, and sitemap. The build uses the combined `/api/posts/public` feed when it includes Marketing posts, and reads the Marketing endpoint separately until then. If a slug exists in both, the legacy post is kept.

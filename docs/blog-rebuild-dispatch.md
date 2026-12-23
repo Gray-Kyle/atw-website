@@ -61,7 +61,7 @@ At build time, `src/lib/blogFeed.mjs` reads `GET /api/posts/public` from ATW One
 
 - When posts have a `source` field, the feed already includes Marketing > Blogs posts and nothing else is read.
 - When they do not (older ATW One versions, or an empty feed), the build also reads `/api/marketing/blogs/public/orgs/4133643/publications/default/posts`. If that list has no post bodies, each post is read from `<list URL>/<slug>`.
-- There is one page per slug. If a slug is in both, the legacy post is kept, which matches the contract.
+- There is one page per slug. If a slug is in both, the published Marketing post is kept.
 - The feed's `images`, `videos`, and `links` arrays are not rendered, because the body already contains them. The build prints a warning if a listed video is not on the page.
 
 | Build | API |
@@ -84,10 +84,10 @@ Staging ATW One has no legacy posts, so staging builds take them from the snapsh
 
 | Situation | Result |
 |-----------|--------|
-| Public feed errors, times out (20s), or returns zero legacy posts | Legacy posts come from the snapshot, with a `[blog] WARNING` line. |
+| Public feed errors, times out (20s), or returns zero posts | Legacy and Marketing posts come from the snapshot when needed, with a `[blog] WARNING` line. |
 | No Marketing posts could be read (request failed or timed out) | Marketing posts come from the snapshot, with a `[blog] WARNING` line. |
 | A working feed has no Marketing posts | Accepted. It means nothing is published there. |
-| No legacy posts in the feed or the snapshot | The build **fails**. `ATW_ALLOW_EMPTY_BLOG=1` is a last resort that continues without them. |
+| No posts in the API or the snapshot | The build **fails**. `ATW_ALLOW_EMPTY_BLOG=1` is a last resort that continues with an empty blog. A successful combined feed with only Marketing posts does not load legacy rows from the snapshot. |
 
 Posts are loaded once per build so each page does not refetch the feeds.
 

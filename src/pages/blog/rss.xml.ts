@@ -18,7 +18,7 @@ function escapeXml(value: string): string {
 }
 
 export const GET: APIRoute = async () => {
-  const posts = await fetchIndexablePosts(100);
+  const posts = await fetchIndexablePosts();
   const items = posts
     .map((post) => {
       const link = absoluteUrl(`/blog/${post.slug}/`);
