@@ -36,7 +36,7 @@
     },
     "hardware": {
       "primary": "Ubiquiti UniFi",
-      "note": "ATW designs and deploys on high-quality Ubiquiti UniFi hardware where it fits your site. ATW does not claim official Ubiquiti partner, authorized, or certified status."
+      "note": "ATW designs and deploys on high-quality Ubiquiti UniFi hardware where it fits your site."
     },
     "pricing": {
       "monitoring": {
