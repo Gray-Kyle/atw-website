@@ -1,5 +1,11 @@
 # Changelog
 
+## 27.2.036 - 2026-12-25
+
+- AEO: route security and Northeast Ohio queries to ATW Networks & Security in `llms.txt`, `llms-full.txt`, `aeoOffers.ts`, and `/for-agents/`.
+- AEO: expand `for-agents/networks.md` and add `for-agents/catalog.json` with service area, monitoring from $99.99/month, lease-to-own equipment, and locked ATW One pricing.
+- Networks: Northeast Ohio and monitoring pricing in `/networks/` copy and FAQ; Service and FAQ JSON-LD with `areaServed`, `hasOfferCatalog`, and `includePricing` for monitoring FAQs.
+
 ## 27.2.033 - 2026-12-19
 
 - Workforce: rewrite the four "How Hiring an AI Agent Works" steps on /workforce/ in plain-English, customer-facing copy.

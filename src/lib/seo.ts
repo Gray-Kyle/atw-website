@@ -220,12 +220,16 @@ export type ServiceJsonLdInput = {
   description: string;
   path: string;
   serviceType?: string;
+  /** Optional geographic coverage (schema.org Place, City, AdministrativeArea, etc.). */
+  areaServed?: readonly Record<string, unknown>[];
+  /** Optional offer catalog (schema.org OfferCatalog). */
+  hasOfferCatalog?: Record<string, unknown>;
 };
 
-/** Service JSON-LD without offers or prices. */
+/** Service JSON-LD; optional areaServed and hasOfferCatalog for pages that publish them. */
 export function serviceJsonLd(input: ServiceJsonLdInput) {
   const url = absoluteUrl(input.path);
-  return {
+  const base: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'Service',
     '@id': `${url}#service`,
@@ -235,6 +239,13 @@ export function serviceJsonLd(input: ServiceJsonLdInput) {
     serviceType: input.serviceType ?? input.name,
     provider: { '@id': `${SITE_ORIGIN}/#organization` },
   };
+  if (input.areaServed?.length) {
+    base.areaServed = [...input.areaServed];
+  }
+  if (input.hasOfferCatalog) {
+    base.hasOfferCatalog = input.hasOfferCatalog;
+  }
+  return base;
 }
 
 export function faqPageJsonLd(

@@ -183,6 +183,18 @@ const WORK_STEPS = [
 
 const FAQS = [
   {
+    q: 'What Areas Do You Serve?',
+    a: 'We serve Northeast Ohio, including Cleveland, Akron, Canton, Youngstown, and Warren. ATW is based in Cleveland, where we have a strong local presence. Book a site conversation or contact us if you are unsure whether your location fits our service area.',
+  },
+  {
+    q: 'How Much Does Security Monitoring Cost?',
+    a: 'Security monitoring starts at $99.99 per month. Your exact scope depends on what you want monitored after a site assessment. Hardware and installation are quoted separately after we walk your space.',
+  },
+  {
+    q: 'Can I Lease to Own the Equipment?',
+    a: 'Yes. ATW Networks & Security offers lease-to-own on all equipment so you can avoid big upfront out-of-pocket costs. We confirm options with you during planning after a site assessment.',
+  },
+  {
     q: 'Is ATW Networks & Security the same as ATW One software?',
     a: 'No. ATW One is our ERP and CRM platform. ATW Networks & Security is hands-on managed IT, networks, physical security devices, and monitoring on site. Software delivery and custom ERP remain under ATW Services.',
   },
@@ -221,7 +233,83 @@ const FAQS = [
 ] as const;
 
 const serviceDescription =
-  'Managed IT (Microsoft and Apple administration, endpoint security, and full IT management), home and business network design, UniFi-based installation where it fits, security cameras, access control, environmental sensors, and monitored alerts.';
+  'Northeast Ohio managed IT, physical security, and digital security for homes and businesses. Security monitoring from $99.99 per month. Lease-to-own on all equipment. Microsoft and Apple administration, endpoint security, UniFi-based networks where it fits, cameras, access control, environmental sensors, and 24/7 monitored alerts.';
+
+const NETWORKS_AREA_SERVED = [
+  { '@type': 'AdministrativeArea', name: 'Northeast Ohio' },
+  { '@type': 'City', name: 'Cleveland' },
+  { '@type': 'City', name: 'Akron' },
+  { '@type': 'City', name: 'Canton' },
+  { '@type': 'City', name: 'Youngstown' },
+  { '@type': 'City', name: 'Warren' },
+] as const;
+
+const networksOfferCatalog = {
+  '@type': 'OfferCatalog',
+  name: 'ATW Networks & Security',
+  description:
+    'Physical and digital security, managed IT, and monitoring in Northeast Ohio. Lease-to-own on all equipment.',
+  itemListElement: [
+    {
+      '@type': 'Offer',
+      name: 'Physical security monitoring',
+      description: '24/7 monitored alerts for security and infrastructure events.',
+      price: '99.99',
+      priceCurrency: 'USD',
+      priceSpecification: {
+        '@type': 'UnitPriceSpecification',
+        price: '99.99',
+        priceCurrency: 'USD',
+        unitText: 'month',
+      },
+      itemOffered: {
+        '@type': 'Service',
+        name: 'Physical security monitoring',
+        description: 'Monitored alerts for networks, cameras, access, and environmental sensors.',
+      },
+    },
+    {
+      '@type': 'Offer',
+      itemOffered: {
+        '@type': 'Service',
+        name: 'Security cameras and video',
+        description: 'Camera placement, recording, and remote viewing.',
+      },
+    },
+    {
+      '@type': 'Offer',
+      itemOffered: {
+        '@type': 'Service',
+        name: 'Door access control',
+        description: 'Credential-based entry for staff and guests.',
+      },
+    },
+    {
+      '@type': 'Offer',
+      itemOffered: {
+        '@type': 'Service',
+        name: 'Fire, smoke, CO, CO2, and air quality sensors',
+        description: 'Environmental detection integrated with alerting.',
+      },
+    },
+    {
+      '@type': 'Offer',
+      itemOffered: {
+        '@type': 'Service',
+        name: 'Digital and endpoint security',
+        description: 'Endpoint protection, patching, and security monitoring for company devices.',
+      },
+    },
+    {
+      '@type': 'Offer',
+      itemOffered: {
+        '@type': 'Service',
+        name: 'Managed IT and company networks',
+        description: 'Microsoft and Apple administration, network design, and ongoing network care.',
+      },
+    },
+  ],
+};
 
 const jsonLd = [
   serviceJsonLd({
@@ -229,8 +317,10 @@ const jsonLd = [
     description: serviceDescription,
     path: PAGE_PATH,
     serviceType: 'Managed IT, network design, security, and monitoring',
+    areaServed: [...NETWORKS_AREA_SERVED],
+    hasOfferCatalog: networksOfferCatalog,
   }),
-  faqPageJsonLd(PAGE_PATH, FAQS),
+  faqPageJsonLd(PAGE_PATH, FAQS, { includePricing: true }),
 ].filter(Boolean);
 ---
 
@@ -273,9 +363,11 @@ const jsonLd = [
             Business Network, 24/7 Security, and Managed IT Built for Your Business
           </h1>
           <p class="mt-4 max-w-xl text-base leading-relaxed text-[#c5d0e0] sm:mt-5 sm:text-lg">
-            Homes and businesses get managed devices, reliable networks, security hardware, and monitored infrastructure. We
-            assess your site, design on UniFi where it fits, administer Microsoft and Apple where you need it, install, hand
-            off, and offer ongoing monitoring with alerts.
+            Based in Cleveland, we serve Northeast Ohio (Cleveland, Akron, Canton, Youngstown, and Warren) with managed
+            devices, reliable networks, security hardware, and monitoring from $99.99 per month. Lease-to-own on all
+            equipment helps you avoid big upfront costs. We assess your site, design on high-quality UniFi where it
+            fits, administer Microsoft and Apple where you need it, install, hand off, and offer ongoing monitoring with
+            alerts.
           </p>
           <div class="mt-7 flex flex-wrap gap-3 sm:mt-8">
             <a
@@ -335,7 +427,8 @@ const jsonLd = [
     <p class="text-center text-xs font-semibold uppercase tracking-wide text-primary">Who We Serve</p>
     <h2 class="mt-2 text-center text-2xl font-semibold">Built for Where You Work and Live</h2>
     <p class="mx-auto mt-2 max-w-2xl text-center text-muted-foreground">
-      One team for managed IT, the network layer, security devices, and monitoring, whether you have a single location or many.
+      One team for managed IT, the network layer, security devices, and monitoring across Northeast Ohio, whether you
+      have a single location or many.
     </p>
     <div class="mt-10 grid gap-5 md:grid-cols-3">
       {
