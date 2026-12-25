@@ -11,7 +11,7 @@ Hands-on managed IT, networks, physical security, and monitoring on site. Physic
 ## Pricing
 - Security monitoring starts at **$99.99 per month**.
 - Hardware and installation are **quote-based after a site assessment**.
-- **lease-to-own on all equipment** so customers avoid big upfront out-of-pocket costs. ATW does not publish lease terms, durations, or interest rates.
+- **Lease-to-own on all equipment** so customers avoid big upfront out-of-pocket costs.
 
 ## Who It Is For
 Homes, small businesses, and multi-site companies in Northeast Ohio.
