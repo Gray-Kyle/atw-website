@@ -1,6 +1,8 @@
 ---
 import HomeHero from '../../marketing/HomeHero.astro';
+import AtwSystemMarkBadge from '../../marketing/AtwSystemMarkBadge.astro';
 import { B_WHATS_INCLUDED } from '../../../data/designPreviewB';
+import { isAtwSystemMarkId } from '../../../data/atwSystemMarks';
 import { SITE_EXPAND_PLATFORM } from '../../../lib/sitePrimaryNav';
 import { livePath } from '../../../lib/site';
 import { ERP_TRIAL_LABEL } from '../../../data/erpOfferHome';
@@ -256,11 +258,15 @@ const glass =
               class="group flex h-full flex-col rounded-xl border border-white/10 bg-[#0d1a2e]/60 p-5 transition hover:border-[#5b9bff]/40 hover:bg-[#122036]/70"
             >
               <div class="flex items-center gap-3">
-                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#5b9bff]/30 bg-[#5b9bff]/10 text-[#7ee0ff]">
-                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d={iconPaths[item.id] ?? iconPaths.one} />
-                  </svg>
-                </span>
+                {isAtwSystemMarkId(item.id) ? (
+                  <AtwSystemMarkBadge mark={item.id} />
+                ) : (
+                  <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#5b9bff]/30 bg-[#5b9bff]/10 text-[#7ee0ff]">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d={iconPaths[item.id] ?? iconPaths.one} />
+                    </svg>
+                  </span>
+                )}
                 {item.wordmark?.webp ? (
                   <picture>
                     <source srcset={item.wordmark.webp} type="image/webp" />

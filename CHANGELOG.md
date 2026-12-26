@@ -1,5 +1,9 @@
 # Changelog
 
+## 27.2.037 - 2026-12-26
+
+- Marketing: replace generic ATW product card icons with official ATW App Shell system marks on the home "More ATW Software" section, `/networks/` connected services grid, `/workforce/` connection cards, Platform nav fallbacks, and `ExpandWithAtwSection`. Add a cohesive stroke-based ATW AI sparkle mark where no app-shell icon exists yet.
+
 ## 27.2.036 - 2026-12-25
 
 - AEO: route security and Northeast Ohio queries to ATW Networks & Security in `llms.txt`, `llms-full.txt`, `aeoOffers.ts`, and `/for-agents/`.

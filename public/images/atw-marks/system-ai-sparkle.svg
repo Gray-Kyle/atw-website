@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="system-ai">
+  <path
+    d="M32 14 35.2 24.8 46 28 35.2 31.2 32 42 28.8 31.2 18 28 28.8 24.8Z"
+    stroke="#FFFFFF"
+    stroke-width="2.25"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M48 44 49.6 48.8 54.4 50.4 49.6 52 48 56.8 46.4 52 41.6 50.4 46.4 48.8Z"
+    stroke="#60A5FA"
+    stroke-width="2.25"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

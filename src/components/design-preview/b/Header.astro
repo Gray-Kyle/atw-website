@@ -1,6 +1,8 @@
 ---
 import { Picture } from 'astro:assets';
+import AtwSystemMarkBadge from '../../marketing/AtwSystemMarkBadge.astro';
 import { B_PRIMARY_CTA } from '../../../data/designPreviewB';
+import { systemMarkIdFromSrc } from '../../../data/atwSystemMarks';
 import {
   SITE_NAV_NETWORKS,
   SITE_NAV_PLATFORM,
@@ -95,14 +97,21 @@ const topLinkClass = (href: string) =>
                       </picture>
                     ) : item.icon ? (
                       <span class="flex items-center gap-2">
-                        <img
-                          src={item.icon}
-                          alt=""
-                          width={22}
-                          height={22}
-                          class="h-[22px] w-[22px] shrink-0 object-contain"
-                          aria-hidden="true"
-                        />
+                        {(() => {
+                          const mark = systemMarkIdFromSrc(item.icon);
+                          return mark ? (
+                            <AtwSystemMarkBadge mark={mark} badgeSize="sm" />
+                          ) : (
+                            <img
+                              src={item.icon}
+                              alt=""
+                              width={22}
+                              height={22}
+                              class="h-[22px] w-[22px] shrink-0 object-contain"
+                              aria-hidden="true"
+                            />
+                          );
+                        })()}
                         <span class="text-sm font-semibold text-white">{item.title}</span>
                       </span>
                     ) : (
@@ -194,7 +203,14 @@ const topLinkClass = (href: string) =>
               </picture>
             ) : item.icon ? (
               <span class="flex items-center gap-2">
-                <img src={item.icon} alt="" width={20} height={20} class="h-5 w-5 shrink-0 object-contain" aria-hidden="true" />
+                {(() => {
+                  const mark = systemMarkIdFromSrc(item.icon);
+                  return mark ? (
+                    <AtwSystemMarkBadge mark={mark} badgeSize="sm" />
+                  ) : (
+                    <img src={item.icon} alt="" width={20} height={20} class="h-5 w-5 shrink-0 object-contain" aria-hidden="true" />
+                  );
+                })()}
                 <span>{item.title}</span>
               </span>
             ) : (
