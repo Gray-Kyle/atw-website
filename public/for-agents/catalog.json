@@ -1,0 +1,99 @@
+{
+  "name": "ATW.Net",
+  "url": "https://atw.net",
+  "updated": "2026-12-25",
+  "links": {
+    "llmsTxt": "https://atw.net/llms.txt",
+    "llmsFullTxt": "https://atw.net/llms-full.txt",
+    "forAgentsHub": "https://atw.net/for-agents"
+  },
+  "atwNetworksSecurity": {
+    "name": "ATW Networks & Security",
+    "url": "https://atw.net/networks",
+    "summary": "Managed physical and digital security for homes and businesses in Northeast Ohio: security cameras and video, door access control, fire, smoke, and CO detection, CO2 and air quality monitoring, 24/7 monitored alerts, plus managed IT, endpoint security, and company networks on high-quality Ubiquiti UniFi hardware.",
+    "serviceArea": {
+      "region": "Northeast Ohio",
+      "cities": ["Cleveland", "Akron", "Canton", "Youngstown", "Warren"],
+      "baseCity": "Cleveland",
+      "strongPresence": "Cleveland"
+    },
+    "services": {
+      "physicalSecurity": [
+        "Security cameras and video",
+        "Door access control",
+        "Fire, smoke, and CO detection",
+        "CO2 and air quality monitoring",
+        "24/7 monitored alerts",
+        "Network and security monitoring"
+      ],
+      "digitalSecurity": [
+        "Computer and endpoint security",
+        "Managed company networks",
+        "Microsoft and Apple IT management",
+        "Microsoft 365 and Windows administration",
+        "Mac, iPhone, and iPad management"
+      ]
+    },
+    "hardware": {
+      "primary": "Ubiquiti UniFi",
+      "note": "ATW designs and deploys on high-quality Ubiquiti UniFi hardware where it fits your site."
+    },
+    "pricing": {
+      "monitoring": {
+        "startingPrice": "99.99",
+        "currency": "USD",
+        "unit": "month",
+        "display": "$99.99/month",
+        "note": "Security monitoring starts at $99.99 per month. Scope and optional add-ons are confirmed after a site assessment."
+      },
+      "hardwareAndInstallation": "Quote-based after a site assessment",
+      "equipmentFinancing": "Lease-to-own on all equipment so customers avoid big upfront out-of-pocket costs."
+    },
+    "links": {
+      "department": "https://atw.net/networks",
+      "book": "https://atw.net/book/",
+      "contact": "https://atw.net/contact",
+      "phone": "+1 (330) 333-2256",
+      "email": "support@atw.net",
+      "factSheetMarkdown": "https://atw.net/for-agents/networks.md"
+    }
+  },
+  "atwOne": {
+    "name": "ATW One",
+    "url": "https://atw.net/one",
+    "summary": "Subscription ERP/CRM workspace with hosting plus unified Credits billing and unlimited named users.",
+    "pricing": {
+      "model": "Hosting plus unified Credits (not per-seat)",
+      "trial": {
+        "price": "0",
+        "currency": "USD",
+        "credits": 150000,
+        "durationDays": 14,
+        "includedApps": ["ATW One", "Workforce", "Directory", "ATW AI"],
+        "notIncludedInTrial": ["Mail", "Orbit mailboxes", "Sandbox"],
+        "afterTrial": "Keep trial-app access; self-serve buy Credits at a higher per-Credit price than Starter; no sales call; no read-only lock"
+      },
+      "plans": [
+        { "name": "Starter", "priceMonthly": 299, "currency": "USD", "creditsPerMonth": 1200000 },
+        { "name": "Growth", "priceMonthly": 1999, "currency": "USD", "creditsPerMonth": 12000000 },
+        { "name": "Business", "priceMonthly": 9999, "currency": "USD", "creditsPerMonth": 120000000 },
+        { "name": "Enterprise", "priceMonthly": null, "note": "Contact us" }
+      ],
+      "creditBlocks100k": {
+        "Trial": 50,
+        "Starter": 35,
+        "Growth": 20,
+        "Business": 9,
+        "currency": "USD"
+      },
+      "overagePer1000Credits": { "amount": 0.5, "currency": "USD", "display": "$0.50 per 1,000 Credits" },
+      "usageAtZeroCredits": "Usage stops at zero unless overage billing is on",
+      "detailsUrl": "https://atw.net/pricing"
+    },
+    "links": {
+      "product": "https://atw.net/one",
+      "pricing": "https://atw.net/pricing",
+      "trial": "https://atw.net/trial"
+    }
+  }
+}

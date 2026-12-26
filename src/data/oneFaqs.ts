@@ -1,9 +1,16 @@
 import {
-  ERP_CREDITS_MODEL_NOTE,
   ERP_INCLUDED_CREDITS_BY_PLAN,
   ERP_TRIAL_INCLUDED,
   ERP_TRIAL_LABEL,
 } from './erpOfferHome';
+
+const ONE_CREDITS_FAQ_DETAIL =
+  "Usage across apps, mail inboxes, storage, automations, AI, and Workforce draws from your organization's shared Credits pool. If your Credits reach zero, usage stops unless your organization has turned on overage billing. Overage is billed at $0.50 per 1,000 Credits, and optional 100,000-Credit blocks are available at prices that vary by plan.";
+
+function formatTrialIncludedForOne(items: readonly string[]): string {
+  if (items.length <= 1) return items.join('');
+  return `${items.slice(0, -1).join(', ')}, and ${items[items.length - 1]}`;
+}
 
 /** Visible FAQ + FAQPage JSON-LD for /one (no dollar amounts so schema stays safe sitewide). */
 export const ONE_FAQS = [
@@ -13,11 +20,11 @@ export const ONE_FAQS = [
   },
   {
     q: 'What are Credits?',
-    a: `Credits are the shared usage pool for your organization. ${ERP_CREDITS_MODEL_NOTE}`,
+    a: `Credits are the shared usage pool for your organization. ${ONE_CREDITS_FAQ_DETAIL}`,
   },
   {
     q: 'What is included in the free trial?',
-    a: `A ${ERP_TRIAL_LABEL} with ${ERP_INCLUDED_CREDITS_BY_PLAN.trial.toLocaleString('en-US')} Credits and no credit card required. The trial includes ${ERP_TRIAL_INCLUDED.join(', ')}. Unlimited named seats. One trial per organization domain.`,
+    a: `A ${ERP_TRIAL_LABEL} with ${ERP_INCLUDED_CREDITS_BY_PLAN.trial.toLocaleString('en-US')} Credits and no credit card required. The trial includes ${formatTrialIncludedForOne(ERP_TRIAL_INCLUDED)}. Unlimited named seats. One trial per organization domain.`,
   },
   {
     q: 'Is email included with ATW One?',

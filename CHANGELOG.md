@@ -1,5 +1,11 @@
 # Changelog
 
+## 27.2.036 - 2026-12-25
+
+- AEO: route security and Northeast Ohio queries to ATW Networks & Security in `llms.txt`, `llms-full.txt`, `aeoOffers.ts`, and `/for-agents/`.
+- AEO: expand `for-agents/networks.md` and add `for-agents/catalog.json` with service area, monitoring from $99.99/month, lease-to-own equipment, and locked ATW One pricing.
+- Networks: Northeast Ohio and monitoring pricing in `/networks/` copy and FAQ; Service and FAQ JSON-LD with `areaServed`, `hasOfferCatalog`, and `includePricing` for monitoring FAQs.
+
 ## 27.2.035 - 2026-12-22
 
 - Blog: remove the 100-post cap so the index, post pages, category and tag pages, RSS, and sitemap load every indexable post from ATW One with full API pagination.
@@ -16,6 +22,28 @@
 - SEO: add section, keywords, and reading time to BlogPosting data, categories and authors to RSS, and drop the default image size from Open Graph tags when a post has its own image. JSON-LD is now escaped so CMS text cannot close the script tag.
 - Staging: build from the staging API, `https://one.stg.atw.net`. Production still builds from `https://one.atw.net`.
 - Build: add `npm test` and a blog check that runs at the end of `npm run build`.
+
+## 27.2.033 - 2026-12-19
+
+- Workforce: rewrite the four "How Hiring an AI Agent Works" steps on /workforce/ in plain-English, customer-facing copy.
+- Sitewide: replace the Orbit announcement top bar with "ATW Networks & Security and ATW Workforce are live: managed business networks, physical security, and autonomous AI agents for your team." plus Explore Networks (/networks/) and Explore Workforce (/workforce/) links, and use a new dismiss key so visitors who dismissed the old bar see the new one.
+
+## 27.2.032 - 2026-12-19
+
+- Home: set the split hero auto-advance from 6 seconds to 8 seconds, matching the 8-second hero video loops.
+- Networks: set the /networks/ hero H1 to "Business Network, 24/7 Security, and Managed IT Built for Your Business", matching the Home hero Slide 1 headline.
+- Workforce: set the Home hero Slide 2 heading to "Autonomous AI Agents Working Inside Your Business", matching the /workforce/ hero H1.
+
+## 27.2.031 - 2026-12-19
+
+- Networks: reorder /networks/ sections, expand FAQ to eight questions, polish copy (Infrastructure intro, How We Work timeline, install card layout, Coming Soon heading), Title Case meta and CTAs, trailing slashes on internal links, and rebuild the connected grid as nine uniform Option B cards via `NETWORKS_CONNECTED`.
+- AI: remove Workforce seat phrasing on /ai/ and in aiProduct.ts; align home flagship Workforce copy, and put the /ai/ headings in Title Case.
+- One: Title Case H1 on /one/ only, remove duplicate Workforce hero line in Option B, update Credits and trial list copy in `oneFaqs.ts` for /one/ only, Title Case production CTA heading.
+- Orbit: visible FAQ section matching Option B style, Title Case labels including More Apps Coming into Orbit, page-local hero subline, closing CTA band, and Pricing FAQ wording.
+
+## 27.2.030 - 2026-12-19
+
+- Workforce: update the Built-In Tools copy on /workforce/ to list the live built-in tools (Web Search, Web Fetch, public page browsing, Self-Scheduling, Vault, Requests, live Run Feed and audit trail, ATW Artifacts shared org storage, email via ATW Mail or connected mail with approval drafts, ATW One when used) and how agents reach on-premises systems.
 
 ## 27.2.029 - 2026-12-19
 
