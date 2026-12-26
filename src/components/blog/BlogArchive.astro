@@ -1,0 +1,48 @@
+---
+import MarketingLayout from '../../layouts/MarketingLayout.astro';
+import BlogCard from './BlogCard.astro';
+import { toBlogCard, type BlogTerm } from '../../lib/blog';
+import { breadcrumbListJsonLd } from '../../lib/seo';
+
+type Props = {
+  kind: 'category' | 'tag';
+  term: BlogTerm;
+};
+
+const { kind, term } = Astro.props;
+const path = `/blog/${kind}/${term.slug}/`;
+const heading = kind === 'category' ? `${term.name} Posts` : `Posts Tagged ${term.name}`;
+const count = term.posts.length === 1 ? '1 post' : `${term.posts.length} posts`;
+const jsonLd = breadcrumbListJsonLd([
+  { name: 'Home', path: '/' },
+  { name: 'Blog', path: '/blog/' },
+  { name: term.name, path },
+]);
+---
+
+<MarketingLayout
+  title={`${heading} | ATW.Net Blog`}
+  description={`${count} from the ATW.Net Blog ${kind === 'category' ? 'in' : 'tagged'} ${term.name}.`}
+  canonical={`https://atw.net${path}`}
+  noindex={kind === 'tag'}
+  jsonLd={jsonLd}
+>
+  <link slot="head" rel="alternate" type="application/rss+xml" title="ATW.Net Blog RSS" href="/blog/rss.xml" />
+
+  <section class="container py-12 sm:py-16">
+    <nav aria-label="Breadcrumb" class="text-sm text-muted-foreground">
+      <ol class="flex flex-wrap items-center gap-2">
+        <li><a href="/" class="hover:text-primary">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href="/blog/" class="hover:text-primary">Blog</a></li>
+        <li aria-hidden="true">/</li>
+        <li class="text-foreground">{term.name}</li>
+      </ol>
+    </nav>
+    <h1 class="mt-6 font-heading text-3xl font-bold tracking-tight text-foreground sm:text-4xl">{heading}</h1>
+    <p class="mt-3 text-sm text-muted-foreground">{count}</p>
+    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {term.posts.map((post) => <BlogCard post={toBlogCard(post)} />)}
+    </div>
+  </section>
+</MarketingLayout>

@@ -20,7 +20,8 @@
     "indexnow": "node scripts/indexnow.mjs",
     "blog:snapshot": "node scripts/refresh-posts-snapshot.mjs",
     "astro": "astro",
-    "deploy": "astro build && wrangler pages deploy dist --project-name=atw-website --branch=main"
+    "deploy": "astro build && wrangler pages deploy dist --project-name=atw-website --branch=main",
+    "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",
@@ -28,9 +29,11 @@
     "astro": "^5.18.2",
     "gray-matter": "^4.0.3",
     "marked": "^18.1.2",
+    "sanitize-html": "^2.19.0",
     "tailwindcss": "^4.3.3"
   },
   "devDependencies": {
+    "@types/sanitize-html": "^2.16.2",
     "wrangler": "^4.154.0"
   }
 }

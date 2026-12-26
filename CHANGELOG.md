@@ -6,6 +6,23 @@
 - AEO: expand `for-agents/networks.md` and add `for-agents/catalog.json` with service area, monitoring from $99.99/month, lease-to-own equipment, and locked ATW One pricing.
 - Networks: Northeast Ohio and monitoring pricing in `/networks/` copy and FAQ; Service and FAQ JSON-LD with `areaServed`, `hasOfferCatalog`, and `includePricing` for monitoring FAQs.
 
+## 27.2.035 - 2026-12-22
+
+- Blog: remove the 100-post cap so the index, post pages, category and tag pages, RSS, and sitemap load every indexable post from ATW One with full API pagination.
+- Blog: when a slug exists in both the legacy feed and Marketing > Blogs, the published Marketing post wins. A live combined feed with only Marketing posts no longer pulls stale legacy rows from the snapshot.
+
+## 27.2.034 - 2026-12-22
+
+- Blog: show published posts from ATW One Marketing > Blogs (org 4133643) with the legacy posts in the blog index, post pages, RSS, and sitemap. The build uses the combined `/api/posts/public` feed when it includes Marketing posts, and reads the Marketing endpoint separately until then. If a slug exists in both, the legacy post is kept.
+- Blog: hide only known test slugs. Posts are no longer hidden because of words such as "schedule", "test", or "smoke".
+- Blog: legacy and Marketing posts fall back to the snapshot separately, so losing one does not remove the other. The build still fails when there are no legacy posts and no snapshot. The snapshot covers both feeds and no longer stores author ids or emails.
+- Blog: sanitize every post body with an allowlist, and render headings, tables, code, links, inline images, YouTube, Vimeo, and uploaded video as static HTML with readable styles. A video URL alone in a paragraph becomes a player.
+- Blog: show the featured image on post pages and cards, link the category and tags, and add category pages (/blog/category/...) and noindex tag pages (/blog/tag/...).
+- Blog: remove imported images that no longer exist, keep a single h1 on every post page, and point old category links at pages that exist.
+- SEO: add section, keywords, and reading time to BlogPosting data, categories and authors to RSS, and drop the default image size from Open Graph tags when a post has its own image. JSON-LD is now escaped so CMS text cannot close the script tag.
+- Staging: build from the staging API, `https://one.stg.atw.net`. Production still builds from `https://one.atw.net`.
+- Build: add `npm test` and a blog check that runs at the end of `npm run build`.
+
 ## 27.2.033 - 2026-12-19
 
 - Workforce: rewrite the four "How Hiring an AI Agent Works" steps on /workforce/ in plain-English, customer-facing copy.

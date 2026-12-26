@@ -34,6 +34,8 @@ jobs:
 
       - name: Install and build
         env:
+          # Staging builds from staging ATW One. Production uses the default, one.atw.net.
+          BLOG_API_ORIGIN: https://one.stg.atw.net
           PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.PUBLIC_TURNSTILE_SITE_KEY }}
         run: |
           npm ci
