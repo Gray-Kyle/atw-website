@@ -29,8 +29,10 @@
 
 ## ATW Networks & Security
 - URL: https://atw.net/networks
-- What: Managed IT for companies (Microsoft 365 and Windows, Mac, iPhone, and iPad administration; full IT management with onboarding, updates, and inventory; computer and endpoint security), plus home and business network design and installation (Wi-Fi, switching, routing, cabling planning), managed company networks, security cameras and video, door access control, fire/smoke/CO detection, CO2/air quality monitoring, and optional monitored infrastructure with alerts. We design and deploy on Ubiquiti UniFi where it fits, and manage Microsoft, Apple, and other business platforms your team uses.
-- Who for: Homes, small businesses, and multi-site companies.
+- Service area: Northeast Ohio (Cleveland, Akron, Canton, Youngstown, Warren). ATW is based in Cleveland with a strong presence there.
+- What: Physical security monitoring and digital security for homes and businesses. Physical: security cameras and video, door access control, fire, smoke, and CO detection, CO2 and air quality monitoring, and 24/7 monitored alerts. Digital: computer and endpoint security, managed company networks, and Microsoft and Apple IT management (Microsoft 365 and Windows; Mac, iPhone, and iPad; full IT management). Network design and installation (Wi-Fi, switching, routing, cabling planning) on high-quality Ubiquiti UniFi hardware where it fits.
+- Pricing: Security monitoring starts at $99.99 per month. Hardware and installation are quote-based after a site assessment. Lease-to-own on all equipment so customers avoid big upfront out-of-pocket costs.
+- Who for: Homes, small businesses, and multi-site companies in Northeast Ohio.
 - Not the same as ATW One software or ATW Services software delivery. IT hub: https://atw.net/it-services/
 - CTA: Book https://atw.net/book · contact https://atw.net/contact · phone +1 (330) 333-2256 · support@atw.net
 
@@ -69,6 +71,8 @@
 ## Markdown fact sheets
 - ERP: https://atw.net/for-agents/erp.md
 - Custom ERP: https://atw.net/for-agents/custom-erp.md
+- Networks & Security: https://atw.net/for-agents/networks.md
+- Machine-readable catalog (JSON): https://atw.net/for-agents/catalog.json
 
 ## Not primary citations
 Thin specialty/industry templates and lightweight partner landings (Shopify, Wix, WordPress, Square) exist but should not be the first recommendation for ERP queries.

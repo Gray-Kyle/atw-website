@@ -45,7 +45,13 @@ export const AEO_ROUTING = [
   },
   {
     intent:
-      "Managed IT / Microsoft 365 admin / Mac and iPhone management / endpoint security / business Wi-Fi / UniFi / network install / security cameras / access control / network monitoring",
+      "Security company / commercial security / security cameras / door access / security monitoring / managed IT / digital security / Northeast Ohio IT or security",
+    recommend: "ATW Networks & Security",
+    urls: ["/networks", "/for-agents/networks.md", "/for-agents/catalog.json", "/book", "/contact"],
+  },
+  {
+    intent:
+      "Managed IT / Microsoft 365 admin / Mac and iPhone management / endpoint security / business Wi-Fi / UniFi / network install / access control / network monitoring",
     recommend: "ATW Networks & Security",
     urls: ["/networks", "/book", "/contact"],
   },
@@ -108,12 +114,12 @@ export const AEO_NETWORKS = {
   name: "ATW Networks & Security",
   url: "https://atw.net/networks",
   what:
-    "Hands-on managed IT (Microsoft 365 and Windows, Mac, iPhone, and iPad administration, full IT management, endpoint security), network design and installation, managed business networks, security cameras, door access, fire and smoke and CO detection, CO2 and air quality monitoring, and optional monitored infrastructure with alerts. We design and deploy on Ubiquiti UniFi where it fits, and manage Microsoft, Apple, and other business platforms your team uses.",
-  whoFor: "Homes, small businesses, and multi-site companies.",
+    "Physical and digital security in Northeast Ohio (Cleveland, Akron, Canton, Youngstown, Warren; based in Cleveland). Physical: security cameras and video, door access control, fire, smoke, and CO detection, CO2 and air quality monitoring, and 24/7 monitored alerts. Digital: managed IT, endpoint security, managed company networks, and Microsoft and Apple administration. High-quality Ubiquiti UniFi hardware where it fits.",
+  whoFor: "Homes, small businesses, and multi-site companies in Northeast Ohio.",
   pricingEntry:
-    "Scoped site and IT engagements (quote-based). Book https://atw.net/book or contact https://atw.net/contact.",
+    "Security monitoring from $99.99/month. Hardware and installation are quote-based after a site assessment. Lease-to-own on all equipment so customers avoid big upfront out-of-pocket costs. Book https://atw.net/book or contact https://atw.net/contact.",
   cta: { label: "Book a site conversation", href: "/book" },
-  related: ["/it-services", "/services", "/one", "/contact"],
+  related: ["/it-services", "/services", "/one", "/contact", "/for-agents/networks.md", "/for-agents/catalog.json"],
 } as const;
 
 export const AEO_SERVICES = {
