@@ -156,41 +156,96 @@ export const SITE_EXPAND_PLATFORM = [
   },
 ] as const;
 
-export const NETWORKS_CONNECTED_IT: { title: string; href: string; description: string }[] = [
-  { title: 'IT Services', href: '/it-services/', description: 'Consulting and hands-on IT delivery.' },
+export type NetworksConnectedGroup = 'Services' | 'Platform' | 'Identity';
+
+export type NetworksConnectedIcon =
+  | 'it'
+  | 'implementation'
+  | 'directory'
+  | 'compliance'
+  | 'industries'
+  | 'workforce'
+  | 'one'
+  | 'orbit'
+  | 'hub';
+
+export type NetworksConnectedItem = {
+  title: string;
+  href: string;
+  description: string;
+  group: NetworksConnectedGroup;
+  icon: NetworksConnectedIcon;
+};
+
+/** Uniform connected cards grid on /networks/ (order matters). */
+export const NETWORKS_CONNECTED: NetworksConnectedItem[] = [
+  {
+    title: 'IT Services',
+    href: '/it-services/',
+    description:
+      'Hands-on IT support and consulting that keeps your devices, users, and network running.',
+    group: 'Services',
+    icon: 'it',
+  },
   {
     title: 'Implementation & Custom Services',
     href: '/services/',
-    description: 'Custom ERP on One and partner implementations.',
+    description: 'Custom software and system implementation delivered alongside your on-site network work.',
+    group: 'Services',
+    icon: 'implementation',
   },
   {
-    title: 'ATW Directory & SSO',
+    title: 'ATW Directory',
     href: '/systems/directory/',
-    description: 'Who signs in and which systems they can open.',
+    description:
+      'One roster for who signs in and which ATW systems they can open, from onboarding to offboarding.',
+    group: 'Identity',
+    icon: 'directory',
   },
   {
     title: 'Compliance Solutions',
     href: '/solutions/compliance/',
-    description: 'Programs and tooling aligned to your compliance goals.',
+    description:
+      'Compliance-minded document control and processes for organizations with security requirements.',
+    group: 'Services',
+    icon: 'compliance',
   },
   {
     title: 'Industries',
     href: '/industries/',
-    description: 'Construction, manufacturing, retail, transportation, and more.',
+    description: 'See how ATW supports construction, manufacturing, retail, transportation, and more.',
+    group: 'Services',
+    icon: 'industries',
   },
-];
-
-export const NETWORKS_CONNECTED_GROW: { title: string; href: string; description: string }[] = [
   {
     title: 'ATW Workforce',
     href: '/workforce/',
-    description: 'Named AI agent seats beside One on shared Credits.',
+    description: 'Hire unlimited autonomous AI agents for your organization, with no per-agent fee.',
+    group: 'Platform',
+    icon: 'workforce',
   },
-  { title: 'ATW One ERP & CRM', href: '/one/', description: 'The business suite on one organization.' },
-  { title: 'ATW Orbit', href: '/orbit/', description: ORBIT_ONE_LINER },
+  {
+    title: 'ATW One ERP & CRM',
+    href: '/one/',
+    description:
+      'The AI-powered ERP and CRM your business runs on, working alongside the network and devices we manage.',
+    group: 'Platform',
+    icon: 'one',
+  },
+  {
+    title: 'ATW Orbit',
+    href: '/orbit/',
+    description:
+      'Mail, Calendar, and Meetings today, with Messaging, Docs, Spreadsheets, and Presentations Coming Soon.',
+    group: 'Platform',
+    icon: 'orbit',
+  },
   {
     title: 'ATW Hub',
     href: '/hub/',
-    description: 'Unified inbox and workspace across mail providers.',
+    description:
+      'An Outlook-like inbox and workspace that connects Orbit, Google Workspace, Microsoft Teams, and Outlook.',
+    group: 'Platform',
+    icon: 'hub',
   },
 ];

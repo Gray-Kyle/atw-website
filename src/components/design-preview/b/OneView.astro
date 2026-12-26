@@ -2,7 +2,6 @@
 import { Picture } from 'astro:assets';
 import { ERP_HERO, ERP_TRIAL_LABEL, ERP_APP_SHOWCASE_ENTRIES } from '../../../data/erpOfferHome';
 import { ONE_FAQS } from '../../../data/oneFaqs';
-import { WORKFORCE } from '../../../data/workforce';
 import { PRODUCT, livePath } from '../../../lib/site';
 /** Kyle Photoroom dark logo; display crop removes empty transparent canvas only. */
 import brandLogo from '../../../assets/images/branding/atw-one-logo-dark-photoroom-display.png';
@@ -35,13 +34,10 @@ const showcaseImages = {
       />
       <p class="text-xs font-semibold uppercase tracking-[0.28em] text-[#7ee0ff]">{ERP_HERO.badge}</p>
       <h1 class="mt-5 font-heading text-4xl font-semibold leading-[1.05] text-white sm:text-5xl md:text-6xl">
-        {ERP_HERO.headlineLead}
-        <span class="block text-[#5b9bff]">{ERP_HERO.headlineAccent}</span>
+        The AI-Powered ERP & CRM That Keeps Your Business
+        <span class="block text-[#5b9bff]">in One Place</span>
       </h1>
       <p class="mt-6 text-lg text-[#c5d0e0]">{ERP_HERO.subhead}</p>
-      <p class="mt-4 text-sm leading-relaxed text-[#a8b6c9]">
-        {WORKFORCE.oneLiner}
-      </p>
       <div class="mt-9 flex flex-wrap gap-3">
         <a href={livePath('/trial')} class="rounded-md bg-[#5b9bff] px-6 py-3.5 text-sm font-semibold text-[#06101c]">Start {ERP_TRIAL_LABEL}</a>
         <a href={PRODUCT.one} class="rounded-md border border-white/30 px-6 py-3.5 text-sm font-semibold text-white">Open One app</a>
@@ -121,7 +117,7 @@ const showcaseImages = {
 
 <section class="px-4 pb-20">
   <div class="xl-container rounded-3xl border border-[#5b9bff]/35 px-8 py-12 text-center">
-    <h2 class="font-heading text-3xl font-semibold text-white">See ATW One in production</h2>
+    <h2 class="font-heading text-3xl font-semibold text-white">See ATW One in Production</h2>
     <p class="mx-auto mt-3 max-w-xl text-[#c5d0e0]">Start a trial or book a walkthrough with our team.</p>
     <div class="mt-8 flex flex-wrap justify-center gap-3">
       <a href={livePath('/trial')} class="rounded-md bg-white px-6 py-3 text-sm font-semibold text-[#06101c]">Free trial</a>

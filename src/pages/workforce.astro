@@ -35,23 +35,23 @@ const faqs = [
 
 const steps = [
   {
-    title: 'Hire and Define the Role',
-    detail: 'Hire an autonomous AI agent and give it a Job, Rules, Stop Conditions, Knowledge, and Memory so it knows the work it owns and how your business operates.',
+    title: 'Give Your Agent a Role',
+    detail: 'Tell your agent what job it owns, share your company notes and playbooks, and explain how your team likes things done. It remembers your business and picks up right where it left off.',
     icon: 'role',
   },
   {
-    title: 'Set Guardrails and Approvals',
-    detail: 'Set per-action permissions (Off, Approval, or On) and a daily Credits budget on scheduled Jobs so runs auto-pause if a cap is reached.',
+    title: 'Set Your Rules and Limits',
+    detail: 'Decide what your agent can handle on its own and what needs a person to approve first, like sending an email to a customer. You can also set a daily usage cap so spending always stays predictable.',
     icon: 'shield',
   },
   {
-    title: 'Autonomous Execution',
-    detail: "Agents run scheduled Jobs (daily, hourly, and recurring) and on-demand runs with a live step-by-step progress feed, drawing from your organization's shared Credits pool. Consistent execution with no time off or missed follow-ups.",
+    title: 'Put It to Work on Your Schedule',
+    detail: 'Your agent handles recurring tasks automatically or jumps in whenever you ask, with live progress as it works. You get steady follow-through every day with no sick days, time off, or dropped balls.',
     icon: 'play',
   },
   {
-    title: 'Human Review and Audit Trail',
-    detail: 'Every run logs a full timeline of actions, stops, human decisions, and Credits used. Anything set to Approval, including outbound email drafts by default, lands in the Requests inbox for a person to approve or deny before it goes out.',
+    title: 'Review, Approve, and Stay in Control',
+    detail: 'Any email or sensitive action waits for a quick yes or no from your team before it goes out. Every run keeps a clear history of what the agent did, when it ran, and who approved it.',
     icon: 'review',
   },
 ] as const;
@@ -482,13 +482,19 @@ const iconTile =
           </p>
         </div>
         <div class:list={[glass, 'mt-10 p-5 sm:p-8']} data-workforce-tools>
-          <div class="grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-10">
+          <div class="grid gap-8 lg:grid-cols-2 lg:items-start lg:gap-10">
             <div>
               <h3 class="font-heading text-lg font-semibold text-white">Built-In Tools</h3>
               <p class="mt-2 text-sm leading-relaxed text-[#a8b6c9]">
-                Every agent can use live Web Search and Web Fetch, Knowledge bases, Memory, and Requests for human
-                approvals and escalations, plus ATW One CRM leads, records, and operations when your team uses ATW One. Agent email drafts go to
-                Requests for a person to approve before they are sent.
+                Every agent ships with live Web Search, Web Fetch, and public page browsing, Knowledge bases,
+                persistent Memory, Self-Scheduling within daily Credits budgets, Vault credential storage, Requests
+                for human approvals and escalations, and a live Run Feed with a full audit trail. Agents also include
+                shared org file storage through ATW Artifacts (like Google Drive for your team, with direct in-run
+                agent file tools rolling out), email via ATW Mail or connected mail (drafts go to Requests for approval
+                before sending), and ATW One CRM leads, records, and operations when your team uses ATW One. For
+                on-premises systems, agents connect over HTTPS via Remote MCP, REST APIs, webhooks, or a managed local
+                connector with ATW IT Services, and we are adding new built-in tools and machine options continuously
+                as we test and expand.
               </p>
             </div>
             <div class="lg:border-l lg:border-white/10 lg:pl-10" data-workforce-external>
