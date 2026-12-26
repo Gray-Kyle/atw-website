@@ -3,6 +3,8 @@
  * Wordmarks use the ATW letterforms + 3-dot constellation (Directory / Orbit / One).
  */
 
+import { ATW_SYSTEM_MARK_SRC } from './atwSystemMarks';
+
 export type ProductMark = {
   id: string;
   /** Small UI mark for nav / cards (SVG), suite 3-dot constellation */
@@ -39,7 +41,7 @@ export const HERO_LOGO_CLASS =
 export const PRODUCT_MARKS = {
   one: {
     id: 'one',
-    icon: ATW_DOTS_ICON,
+    icon: ATW_SYSTEM_MARK_SRC.one,
     wordmark: {
       // Official One mark (same asset as hero / home cards)
       webp: '/images/branding/atw-one-logo-dark-photoroom-display.webp',
@@ -51,7 +53,7 @@ export const PRODUCT_MARKS = {
   },
   directory: {
     id: 'directory',
-    icon: ATW_DOTS_ICON,
+    icon: ATW_SYSTEM_MARK_SRC.directory,
     wordmark: {
       webp: '/images/logo/atw-directory-wordmark.webp',
       png: '/images/logo/atw-directory-wordmark.png',
@@ -62,7 +64,7 @@ export const PRODUCT_MARKS = {
   },
   orbit: {
     id: 'orbit',
-    icon: ATW_DOTS_ICON,
+    icon: ATW_SYSTEM_MARK_SRC.orbit,
     wordmark: {
       webp: '/images/logo/atw-orbit-wordmark.webp',
       png: '/images/logo/atw-orbit-wordmark.png',
@@ -73,7 +75,7 @@ export const PRODUCT_MARKS = {
   },
   hub: {
     id: 'hub',
-    icon: ATW_DOTS_ICON,
+    icon: ATW_SYSTEM_MARK_SRC.hub,
     wordmark: {
       // -v2: transparent canvas; plain filenames were edge-cached immutable
       webp: '/images/logo/atw-hub-wordmark-v2.webp',
@@ -119,7 +121,7 @@ export const PRODUCT_MARKS = {
   },
   workforce: {
     id: 'workforce',
-    icon: ATW_DOTS_ICON,
+    icon: ATW_SYSTEM_MARK_SRC.workforce,
     wordmark: {
       // -v2: transparent canvas; plain filenames were edge-cached immutable
       webp: '/images/logo/atw-workforce-wordmark-v3.webp',
@@ -131,7 +133,7 @@ export const PRODUCT_MARKS = {
   },
   ai: {
     id: 'ai',
-    icon: ATW_DOTS_ICON,
+    icon: ATW_SYSTEM_MARK_SRC.ai,
     wordmark: {
       // -v2: transparent canvas; plain filenames were edge-cached immutable
       webp: '/images/logo/atw-ai-wordmark-v2.webp',

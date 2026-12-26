@@ -1,4 +1,6 @@
 ---
+import AtwSystemMarkBadge from './AtwSystemMarkBadge.astro';
+import { isAtwSystemMarkId } from '../../data/atwSystemMarks';
 import { SITE_EXPAND_PLATFORM } from '../../lib/sitePrimaryNav';
 
 type Props = {
@@ -40,7 +42,11 @@ const linkClass = isDark
         SITE_EXPAND_PLATFORM.map((item) => (
           <li>
             <a href={item.href} class={cardClass}>
-              <div class="min-h-[2rem]">
+              <div class="flex items-center gap-3">
+                {isAtwSystemMarkId(item.id) ? (
+                  <AtwSystemMarkBadge mark={item.id} lightSurface={!isDark} />
+                ) : null}
+                <div class="min-h-[2rem] flex-1">
                 {item.wordmark?.webp ? (
                   <picture>
                     <source srcset={item.wordmark.webp} type="image/webp" />
@@ -57,6 +63,7 @@ const linkClass = isDark
                 ) : (
                   <span class={titleClass}>{item.title}</span>
                 )}
+                </div>
               </div>
               <span class="sr-only">{item.title}</span>
               <p class={bodyClass}>{item.summary}</p>

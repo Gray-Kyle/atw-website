@@ -1,0 +1,27 @@
+---
+import { ATW_SYSTEM_MARK_SRC, type AtwSystemMarkId } from '../../data/atwSystemMarks';
+
+type Props = {
+  mark: AtwSystemMarkId;
+  /** Badge outer size (40px default, 36px sm). */
+  badgeSize?: 'sm' | 'md';
+  /**
+   * Light parent surface: use rounded-xl tile (#111829).
+   * Dark cards use the same tile styling so white strokes read cleanly.
+   */
+  lightSurface?: boolean;
+};
+
+const { mark, badgeSize = 'md', lightSurface = false } = Astro.props;
+
+const src = ATW_SYSTEM_MARK_SRC[mark];
+const badgeClass =
+  badgeSize === 'sm'
+    ? 'flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-[#111829]'
+    : 'flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-[#111829]';
+const imgClass = badgeSize === 'sm' ? 'h-[26px] w-[26px] object-contain' : 'h-7 w-7 object-contain';
+---
+
+<span class:list={[badgeClass, lightSurface && 'rounded-xl']} aria-hidden="true">
+  <img src={src} alt="" width={28} height={28} class={imgClass} loading="lazy" decoding="async" />
+</span>
