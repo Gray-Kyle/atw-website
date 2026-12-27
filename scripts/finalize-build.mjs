@@ -21,6 +21,7 @@ import {
   rmSync,
   writeFileSync,
 } from 'node:fs';
+import { applySecurityHeaders } from './security-headers.mjs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
@@ -121,6 +122,7 @@ if (isCfPreview) {
       2,
     ) + '\n',
   );
+  applySecurityHeaders(outPath);
   writeVersionJson();
   console.log(
     `[finalize-build] CF preview branch "${cfBranch}": preview worker + noindex (writes disabled)`,
@@ -153,5 +155,6 @@ const blogCheck = spawnSync('node', [join(root, 'scripts', 'check-blog-build.mjs
 if (blogCheck.status !== 0) {
   process.exit(blogCheck.status || 1);
 }
+applySecurityHeaders(outPath);
 writeVersionJson();
 console.log('[finalize-build] Production worker + sitemap published');

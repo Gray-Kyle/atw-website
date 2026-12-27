@@ -16,6 +16,7 @@ import {
   rmSync,
   writeFileSync,
 } from 'node:fs';
+import { applySecurityHeaders } from './security-headers.mjs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -112,5 +113,7 @@ writeFileSync(
     2,
   ) + '\n',
 );
+
+applySecurityHeaders(outPath);
 
 console.log(`[build-preview] Ready: ${outDir}/ (preview worker, noindex, APIs blocked, IndexNow skipped)`);
