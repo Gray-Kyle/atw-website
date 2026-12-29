@@ -4,12 +4,14 @@
  * Marketing APIs on apex use same-origin /api/* proxied to product hosts:
  * - /api/auth/* → auth.atw.net
  * - /api/contact, /api/public/lead-forms/*, /api/posts/public → one.atw.net (ATW One CRM)
- * - POST /api/public/intake/{formId}/start|progress|complete → one.atw.net or one.stg.atw.net by hostname
+ * - POST /api/public/intake/networks-start/start|progress|complete → one.stg.atw.net on staging hosts only (prod unrouted)
  * Other /api/* return 404.
  */
 import {
   isPublicIntakePostPath,
   oneApiOriginForIntake,
+  buildIntakeUpstreamHeaders,
+  INTAKE_MAX_BODY_BYTES,
 } from "./intake-routing.mjs";
 
 const AUTH_API_ORIGIN = "https://auth.atw.net";
@@ -98,8 +100,68 @@ function proxyHeaders(request) {
   return headers;
 }
 
-async function proxyApi(request) {
+async function proxyIntakeApi(request, env) {
   const url = new URL(request.url);
+  const origin = oneApiOriginForIntake(url.hostname);
+  if (!origin) {
+    return new Response(JSON.stringify({ error: "Not found" }), {
+      status: 404,
+      headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
+    });
+  }
+
+  const contentLength = request.headers.get("Content-Length");
+  if (contentLength && Number(contentLength) > INTAKE_MAX_BODY_BYTES) {
+    return new Response(
+      JSON.stringify({
+        ok: false,
+        error: { code: "PAYLOAD_TOO_LARGE", message: "Request body too large." },
+      }),
+      {
+        status: 413,
+        headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
+      },
+    );
+  }
+
+  const upstream = new URL(url.pathname + url.search, origin);
+  const cfIp = request.headers.get("cf-connecting-ip");
+  const headers = buildIntakeUpstreamHeaders(
+    request.headers,
+    cfIp,
+    env?.INTAKE_PROXY_SECRET,
+  );
+  if (!headers.has("Accept")) headers.set("Accept", "application/json, */*");
+
+  const init = {
+    method: request.method,
+    headers,
+    redirect: "manual",
+  };
+  if (request.method !== "GET" && request.method !== "HEAD") {
+    init.body = request.body;
+  }
+  const response = await fetch(upstream.toString(), init);
+  const out = new Headers(response.headers);
+  out.set("Cache-Control", "no-store");
+  out.set("X-Atw-Website-Proxy", "1");
+  out.set("X-Atw-Website-Proxy-Origin", origin);
+  for (const [key, value] of Object.entries(corsHeaders(request))) {
+    out.set(key, value);
+  }
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers: out,
+  });
+}
+
+async function proxyApi(request, env) {
+  const url = new URL(request.url);
+  if (isPublicIntakePostPath(url.pathname)) {
+    return proxyIntakeApi(request, env);
+  }
+
   const origin = apiUpstreamOrigin(url.pathname, url.hostname);
   if (!origin) {
     return new Response(JSON.stringify({ error: "Not found" }), {
@@ -206,7 +268,7 @@ export default {
           headers: { "Content-Type": "application/json" },
         });
       }
-      return proxyApi(request);
+      return proxyApi(request, env);
     }
 
     const hostedFormPath = url.pathname.match(/^\/forms\/(\d{7})\/([^/]+)\/?$/);

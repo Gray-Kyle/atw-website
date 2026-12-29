@@ -9,7 +9,8 @@ import {
   buildCompletePayload,
   getStoredSessionToken,
   setStoredSessionToken,
-  isSessionTokenRejected,
+  isSessionInvalid,
+  parseIntakeError,
   postIntakeJson,
 } from './networks-intake-adapter.mjs';
 
@@ -133,7 +134,7 @@ function init(root) {
       h += field('name', 'Name', 'text', 'name', state.name);
       h += field('email', 'Email', 'email', 'email', state.email);
       h += field('phone', 'Phone', 'tel', 'tel', state.phone);
-      h += `<label class="ns-check"><input type="checkbox" id="consent"${state.contactConsent ? ' checked' : ''}><span>I agree that ATW Networks &amp; Security may contact me about this request, and I understand ATW will keep the details I enter even if I don&#8217;t finish this form.</span></label>`;
+      h += `<label class="ns-check"><input type="checkbox" id="consent"${state.contactConsent ? ' checked' : ''}><span>I agree that ATW may contact me by phone or email about my request. ATW saves my contact details now, even if I don&#8217;t finish this form.</span></label>`;
       h += `<div class="ns-smsbox"><label class="ns-check"><input type="checkbox" id="sms"${state.sms ? ' checked' : ''}><span><span class="ns-optag" style="margin:0 6px 0 0;">Optional</span>I agree to receive SMS messages from ATW about marketing and customer care (mixed campaign), up to 4 messages per week, via Twilio. Message and data rates may apply. Reply STOP to opt out. See <a href="/sms-terms/" target="_blank" rel="noopener noreferrer">SMS Terms</a> (version ${ver}) and <a href="/privacy-policy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</span></label><div class="ns-err" id="smsErr" style="color:#b91c1c;font-size:12.5px;margin-top:4px;display:none;"></div></div>`;
       h += '<div id="ns-turnstile" class="ns-turnstile" aria-label="Verification"></div>';
       return h;
@@ -227,14 +228,117 @@ function init(root) {
       if (!turnstileToken) return 'Please complete the verification.';
     }
     if (step === 'audience' && !state.audience) return 'Please choose Residential or Commercial.';
-    if (step === 'description' && !(state.description || '').trim()) {
-      const f = document.getElementById('f-description');
-      f?.classList.add('bad');
-      const er = f?.querySelector('.ns-err');
-      if (er) er.textContent = 'Please describe what you are looking for.';
-      return 'Please add a short description.';
+    if (step === 'description') {
+      const d = (state.description || '').trim();
+      if (!d) {
+        const f = document.getElementById('f-description');
+        f?.classList.add('bad');
+        const er = f?.querySelector('.ns-err');
+        if (er) er.textContent = 'Please describe what you are looking for.';
+        return 'Please add a short description.';
+      }
+      if (d.length > NETWORKS_INTAKE.descriptionMaxLength) {
+        const f = document.getElementById('f-description');
+        f?.classList.add('bad');
+        const er = f?.querySelector('.ns-err');
+        if (er) er.textContent = `Please use ${NETWORKS_INTAKE.descriptionMaxLength} characters or fewer.`;
+        return 'Please shorten your description.';
+      }
+      if (!state.audience) return 'Please choose Residential or Commercial.';
     }
     return '';
+  }
+
+  const FIELD_ID_MAP = { name: 'name', email: 'email', phone: 'phone', description: 'description' };
+
+  /** @param {Record<string, string> | undefined} fields */
+  function highlightIntakeFields(fields) {
+    if (!fields) return;
+    for (const [key, msg] of Object.entries(fields)) {
+      const id = FIELD_ID_MAP[key] || key;
+      const f = document.getElementById(`f-${id}`);
+      f?.classList.add('bad');
+      const er = f?.querySelector('.ns-err');
+      if (er) er.textContent = msg;
+    }
+  }
+
+  function clearFieldHighlights() {
+    host.querySelectorAll('.ns-field.bad').forEach((el) => el.classList.remove('bad'));
+    host.querySelectorAll('.ns-field .ns-err').forEach((el) => {
+      el.textContent = '';
+    });
+  }
+
+  /**
+   * @param {Response} res
+   * @param {unknown} data
+   * @param {'start'|'progress'|'complete'} step
+   * @returns {'ok'|'handled'|'throw'}
+   */
+  function handleIntakeError(res, data, step) {
+    if (isSessionInvalid(res, data)) {
+      setInlineError(sessionExpiredMessage());
+      return 'handled';
+    }
+
+    const err = parseIntakeError(data);
+    if (!err && !res.ok) {
+      if (data == null) {
+        setInlineError('Unable to reach the server. Please check your connection and try again.');
+        return 'handled';
+      }
+      setInlineError('Something went wrong. Please try again.');
+      return 'handled';
+    }
+    if (!err) return 'throw';
+
+    switch (err.code) {
+      case 'VALIDATION_FAILED': {
+        clearFieldHighlights();
+        highlightIntakeFields(err.fields);
+        setInlineError(err.message || 'Please fix the highlighted fields.');
+        return 'handled';
+      }
+      case 'CONSENT_VERSION_UNKNOWN':
+        setInlineError(err.message || 'This form needs an update. Please refresh the page or contact us.');
+        return 'handled';
+      case 'TURNSTILE_FAILED':
+        resetTurnstile();
+        setInlineError(err.message || 'Verification failed. Please complete the check again.');
+        return 'handled';
+      case 'FORM_NOT_FOUND':
+        setInlineError(err.message || 'This form is unavailable. Please contact us for help.');
+        return 'handled';
+      case 'SESSION_COMPLETED':
+        if (step === 'progress') {
+          completed = true;
+          idx = FLOW_STEPS.indexOf('thank');
+          render();
+          return 'handled';
+        }
+        setInlineError(err.message || 'This request is already complete.');
+        return 'handled';
+      case 'IN_PROGRESS':
+        setInlineError(err.message || 'Please wait a moment and try again.');
+        return 'handled';
+      case 'PAYLOAD_TOO_LARGE':
+        setInlineError(err.message || 'Your submission is too large. Please shorten your message.');
+        return 'handled';
+      case 'RATE_LIMITED': {
+        const retryAfter = res.headers.get('Retry-After');
+        const suffix = retryAfter ? ` Wait ${retryAfter} seconds, then try again.` : ' Please wait and try again.';
+        setInlineError((err.message || 'Too many requests.') + suffix);
+        return 'handled';
+      }
+      case 'INTERNAL_ERROR':
+      case 'UNAVAILABLE':
+        setInlineError(err.message || 'Server error. Please try again in a moment.');
+        return 'handled';
+      default:
+        setInlineError(err.message || 'Something went wrong. Please try again.');
+        return 'handled';
+    }
   }
 
   function sessionExpiredMessage() {
@@ -262,43 +366,42 @@ function init(root) {
       campaign,
     );
     const { res, data } = await postIntakeJson(intakeApiPath('start'), body);
-    if (!res.ok) {
-      const message =
-        res.status === 429
-          ? 'Too many submissions. Please try again later.'
-          : (data && data.error) || 'Something went wrong. Please try again.';
-      throw new Error(String(message));
+    if (res.ok && data && typeof data === 'object' && data.ok === true) {
+      const token = 'sessionToken' in data ? String(data.sessionToken) : '';
+      if (!token) throw new Error('Invalid response from server. Please try again.');
+      setStoredSessionToken(token);
+      return token;
     }
-    const token =
-      data && typeof data === 'object' && data !== null && 'sessionToken' in data
-        ? String(data.sessionToken)
-        : '';
-    if (!token) throw new Error('Invalid response from server. Please try again.');
-    setStoredSessionToken(token);
-    return token;
+    const handled = handleIntakeError(res, data, 'start');
+    if (handled === 'handled') return null;
+    throw new Error('START_FAILED');
   }
 
   async function runProgress(token) {
     const { res, data } = await postIntakeJson(
       intakeApiPath('progress'),
-      buildProgressPayload(token, /** @type {'residential'|'commercial'} */ (state.audience)),
+      buildProgressPayload(token, { audience: /** @type {'residential'|'commercial'} */ (state.audience) }),
     );
-    if (isSessionTokenRejected(res, data)) throw new Error('SESSION_EXPIRED');
-    if (!res.ok) {
-      throw new Error((data && data.error) || 'Could not save your choice. Please try again.');
-    }
+    if (res.ok && data && typeof data === 'object' && data.ok === true) return;
+    const handled = handleIntakeError(res, data, 'progress');
+    if (handled === 'handled') return;
+    throw new Error('PROGRESS_FAILED');
   }
 
   async function runComplete(token) {
+    const audience = /** @type {'residential'|'commercial'} */ (state.audience);
+    const description = (state.description || '').trim();
     const { res, data } = await postIntakeJson(
       intakeApiPath('complete'),
-      buildCompletePayload(token, /** @type {'residential'|'commercial'} */ (state.audience), state.description),
+      buildCompletePayload(token, audience, description),
     );
-    if (isSessionTokenRejected(res, data)) throw new Error('SESSION_EXPIRED');
-    if (!res.ok) {
-      throw new Error((data && data.error) || 'Could not submit your request. Please try again.');
+    if (res.ok && data && typeof data === 'object' && data.ok === true) {
+      completed = true;
+      return;
     }
-    completed = true;
+    const handled = handleIntakeError(res, data, 'complete');
+    if (handled === 'handled') return;
+    throw new Error('COMPLETE_FAILED');
   }
 
   async function chooseAudience(val) {
@@ -317,14 +420,11 @@ function init(root) {
     clearInlineError();
     try {
       await runProgress(token);
+      if (FLOW_STEPS[idx] === 'thank') return;
       idx = FLOW_STEPS.indexOf('description');
       render();
-    } catch (err) {
-      if (err instanceof Error && err.message === 'SESSION_EXPIRED') {
-        setInlineError(sessionExpiredMessage());
-      } else {
-        setInlineError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
-      }
+    } catch {
+      setInlineError('Could not save your choice. Please try again.');
     } finally {
       submitting = false;
       nextBtn.disabled = false;
@@ -347,7 +447,8 @@ function init(root) {
     try {
       if (step === 'contact') {
         nextBtn.textContent = 'Sending...';
-        await runStart();
+        const started = await runStart();
+        if (started == null) return;
         idx += 1;
         render();
       } else if (step === 'audience') {
@@ -369,16 +470,16 @@ function init(root) {
         }
         nextBtn.textContent = 'Submitting...';
         await runComplete(token);
-        idx = FLOW_STEPS.indexOf('thank');
-        render();
+        if (completed) {
+          idx = FLOW_STEPS.indexOf('thank');
+          render();
+        }
       }
     } catch (err) {
-      if (err instanceof Error && err.message === 'SESSION_EXPIRED') {
-        setInlineError(sessionExpiredMessage());
-      } else {
+      if (!(err instanceof Error && err.message === 'START_FAILED')) {
         setInlineError(err instanceof Error ? err.message : 'Unable to send. Please check your connection and try again.');
       }
-      if (step === 'contact') resetTurnstile();
+      if (step === 'contact' && err instanceof Error && err.message !== 'START_FAILED') resetTurnstile();
     } finally {
       submitting = false;
       nextBtn.disabled = false;

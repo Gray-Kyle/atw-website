@@ -3,12 +3,8 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import SiteFooter from '../../../components/SiteFooter.astro';
 import { NETWORKS_START_CONFIG } from '../../../../public/js/networks-start-shared.mjs';
 
-const stgApiOrigin = (import.meta.env.BLOG_API_ORIGIN || '').replace(/\/$/, '');
-const isStagingBuild = stgApiOrigin.includes('one.stg.atw.net');
-const TURNSTILE_STAGING_TEST_KEY = '1x00000000000000000000AA';
-const TURNSTILE_SITE_KEY = isStagingBuild
-  ? TURNSTILE_STAGING_TEST_KEY
-  : import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || NETWORKS_START_CONFIG.turnstileSiteKeyDefault;
+const TURNSTILE_SITE_KEY =
+  import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || NETWORKS_START_CONFIG.turnstileSiteKeyDefault;
 
 const heroImage = '/images/networks/hero-networks-security.webp';
 const showPhone = NETWORKS_START_CONFIG.showPhone;

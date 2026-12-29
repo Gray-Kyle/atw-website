@@ -7,20 +7,25 @@ import {
   buildStartPayload,
   buildProgressPayload,
   buildCompletePayload,
-  isSessionTokenRejected,
+  isSessionInvalid,
+  parseIntakeError,
 } from '../public/js/networks-intake-adapter.mjs';
 import {
   isPublicIntakePostPath,
   oneApiOriginForIntake,
   ONE_API_PRODUCTION,
   ONE_API_STAGING,
+  PRODUCTION_PAGES_HOST,
+  buildIntakeUpstreamHeaders,
 } from '../pages-worker/intake-routing.mjs';
 
-describe('networks intake adapter', () => {
-  it('builds start payload with consent versions and campaign fields', () => {
+describe('networks intake adapter (contract v1)', () => {
+  it('builds start payload with camelCase UTMs, consent versions, and sessionToken', () => {
     const campaign = collectCampaignParams(
       new URLSearchParams('ad=fb&utm_source=flyer&utm_campaign=spring&gclid=abc'),
     );
+    assert.equal(campaign.utmSource, 'flyer');
+    assert.equal(campaign.utmCampaign, 'spring');
     const body = buildStartPayload(
       {
         name: 'Jamie Rivera',
@@ -30,6 +35,7 @@ describe('networks intake adapter', () => {
         smsConsent: true,
         turnstileToken: 'test-token',
         pageUrl: 'https://atw.net/networks/start/',
+        sessionToken: 'existing-tok',
       },
       campaign,
     );
@@ -40,14 +46,18 @@ describe('networks intake adapter', () => {
     assert.equal(body.smsConsentVersion, NETWORKS_INTAKE.smsConsentVersion);
     assert.equal(body.turnstileToken, 'test-token');
     assert.equal(body.ad, 'fb');
-    assert.equal(body.utm_source, 'flyer');
-    assert.equal(body.utm_campaign, 'spring');
+    assert.equal(body.utmSource, 'flyer');
+    assert.equal(body.utmCampaign, 'spring');
+    assert.equal(body.sessionToken, 'existing-tok');
+    assert.equal(body.utm_source, undefined);
     assert.equal(intakeApiPath('start'), '/api/public/intake/networks-start/start');
   });
 
-  it('builds progress and complete payloads with session token', () => {
-    const progress = buildProgressPayload('tok-1', 'residential');
-    assert.deepEqual(progress, { sessionToken: 'tok-1', audience: 'residential' });
+  it('builds progress with optional fields and complete with required audience and description', () => {
+    const progressAudience = buildProgressPayload('tok-1', { audience: 'residential' });
+    assert.deepEqual(progressAudience, { sessionToken: 'tok-1', audience: 'residential' });
+    const progressDesc = buildProgressPayload('tok-1', { description: 'Need help' });
+    assert.deepEqual(progressDesc, { sessionToken: 'tok-1', description: 'Need help' });
     const complete = buildCompletePayload('tok-1', 'commercial', 'Need Wi-Fi and cameras');
     assert.deepEqual(complete, {
       sessionToken: 'tok-1',
@@ -57,37 +67,86 @@ describe('networks intake adapter', () => {
     assert.equal(intakeApiPath('complete'), '/api/public/intake/networks-start/complete');
   });
 
-  it('collectCampaignParams keeps ad, utm, and extra keys', () => {
+  it('collectCampaignParams maps URL utm_* to camelCase and keeps ad', () => {
     const c = collectCampaignParams(new URLSearchParams('ad=x&utm_medium=email&fbclid=1'));
     assert.equal(c.ad, 'x');
-    assert.equal(c.utm_medium, 'email');
+    assert.equal(c.utmMedium, 'email');
     assert.equal(c.fbclid, '1');
   });
 
-  it('detects session token rejection', () => {
-    assert.equal(isSessionTokenRejected({ status: 401 }, {}), true);
-    assert.equal(isSessionTokenRejected({ status: 400 }, { error: 'Session expired' }), true);
-    assert.equal(isSessionTokenRejected({ status: 400 }, { error: 'Bad phone' }), false);
+  it('parseIntakeError reads contract error shape', () => {
+    const parsed = parseIntakeError({
+      ok: false,
+      error: { code: 'VALIDATION_FAILED', message: 'Fix fields', fields: { email: 'Bad' } },
+    });
+    assert.equal(parsed?.code, 'VALIDATION_FAILED');
+    assert.equal(parsed?.fields?.email, 'Bad');
+    assert.equal(isSessionInvalid({ status: 401 }, { ok: false, error: { code: 'SESSION_INVALID' } }), true);
+    assert.equal(isSessionInvalid({ status: 403 }, { ok: false, error: { code: 'TURNSTILE_FAILED' } }), false);
+    assert.equal(isSessionInvalid({ status: 400 }, { ok: false, error: { code: 'VALIDATION_FAILED' } }), false);
   });
 });
 
-describe('intake proxy routing', () => {
-  it('allows only intake start, progress, and complete paths', () => {
+describe('intake proxy routing (contract v1)', () => {
+  it('allows only networks-start start, progress, and complete paths', () => {
     assert.equal(isPublicIntakePostPath('/api/public/intake/networks-start/start'), true);
-    assert.equal(isPublicIntakePostPath('/api/public/intake/foo-bar/progress'), true);
+    assert.equal(isPublicIntakePostPath('/api/public/intake/networks-start/progress'), true);
+    assert.equal(isPublicIntakePostPath('/api/public/intake/networks-start/complete'), true);
+    assert.equal(isPublicIntakePostPath('/api/public/intake/foo-bar/progress'), false);
     assert.equal(isPublicIntakePostPath('/api/public/intake/networks_start/start'), false);
     assert.equal(isPublicIntakePostPath('/api/public/intake/networks-start/other'), false);
     assert.equal(isPublicIntakePostPath('/api/public/intake/networks-start/start/extra'), false);
   });
 
-  it('never sends staging or localhost intake to production CRM', () => {
+  it('staging and localhost intake use staging CRM only; production hosts are unrouted', () => {
     assert.equal(oneApiOriginForIntake('www.stg.atw.net'), ONE_API_STAGING);
     assert.equal(oneApiOriginForIntake('stg.atw.net'), ONE_API_STAGING);
     assert.equal(oneApiOriginForIntake('feat.atw-website-stg.pages.dev'), ONE_API_STAGING);
     assert.equal(oneApiOriginForIntake('localhost'), ONE_API_STAGING);
     assert.equal(oneApiOriginForIntake('127.0.0.1'), ONE_API_STAGING);
-    assert.equal(oneApiOriginForIntake('atw.net'), ONE_API_PRODUCTION);
-    assert.equal(oneApiOriginForIntake('www.atw.net'), ONE_API_PRODUCTION);
+    assert.equal(oneApiOriginForIntake('atw.net'), null);
+    assert.equal(oneApiOriginForIntake('www.atw.net'), null);
+    assert.equal(oneApiOriginForIntake(PRODUCTION_PAGES_HOST), null);
     assert.equal(oneApiOriginForIntake('random-preview.pages.dev'), null);
+  });
+
+  it('production marketing hosts never route to staging CRM', () => {
+    for (const host of ['atw.net', 'www.atw.net', PRODUCTION_PAGES_HOST]) {
+      const origin = oneApiOriginForIntake(host);
+      assert.notEqual(origin, ONE_API_STAGING, host);
+      assert.notEqual(origin, ONE_API_PRODUCTION, host);
+      assert.equal(origin, null);
+    }
+  });
+
+  it('staging hosts never route to production CRM', () => {
+    for (const host of ['www.stg.atw.net', 'stg.atw.net', 'preview.atw-website-stg.pages.dev']) {
+      const origin = oneApiOriginForIntake(host);
+      assert.equal(origin, ONE_API_STAGING);
+      assert.notEqual(origin, ONE_API_PRODUCTION);
+    }
+  });
+
+  it('buildIntakeUpstreamHeaders strips cookies and sets trusted IP headers when secret present', () => {
+    const inbound = new Headers({
+      Cookie: 'a=1',
+      Authorization: 'Bearer x',
+      'Content-Type': 'application/json',
+      'x-atw-intake-ip': 'spoof',
+      'x-atw-intake-proxy-key': 'bad',
+    });
+    const out = buildIntakeUpstreamHeaders(inbound, '203.0.113.10', 'secret-key');
+    assert.equal(out.get('Cookie'), null);
+    assert.equal(out.get('Authorization'), null);
+    assert.equal(out.get('Content-Type'), 'application/json');
+    assert.equal(out.get('x-atw-intake-ip'), '203.0.113.10');
+    assert.equal(out.get('x-atw-intake-proxy-key'), 'secret-key');
+  });
+
+  it('buildIntakeUpstreamHeaders omits intake IP headers when secret absent', () => {
+    const inbound = new Headers({ 'Content-Type': 'application/json' });
+    const out = buildIntakeUpstreamHeaders(inbound, '203.0.113.10', '');
+    assert.equal(out.get('x-atw-intake-ip'), null);
+    assert.equal(out.get('x-atw-intake-proxy-key'), null);
   });
 });
