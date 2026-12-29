@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import SiteFooter from '../../../components/SiteFooter.astro';
+import { NETWORKS_START_CONFIG } from '../../../../public/js/networks-start-shared.mjs';
+
+const TURNSTILE_SITE_KEY =
+  import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || NETWORKS_START_CONFIG.turnstileSiteKeyDefault;
+
+const heroImage = '/images/networks/hero-networks-security.webp';
+const showPhone = NETWORKS_START_CONFIG.showPhone;
+const phoneNumber = NETWORKS_START_CONFIG.phoneNumber;
+---
+
+<BaseLayout
+  title="Get Started | ATW Networks &amp; Security"
+  description="Share your contact details and a few quick questions. We will follow up to schedule your home or business assessment."
+  noindex={true}
+  lcpImageHref={heroImage}
+  lcpImageType="image/webp"
+>
+  <link rel="stylesheet" href="/css/networks-start.css" slot="head" />
+
+  <SiteFooter slot="footer" />
+
+  <div class="ns-root" id="networks-start-root" data-turnstile-site-key={TURNSTILE_SITE_KEY}>
+    <header class="ns-top">
+      <div class="ns-topin">
+        <a href="/networks/" class="block shrink-0">
+          <picture>
+            <source srcset="/images/logo/atw-networks-security-wordmark-v2.webp" type="image/webp" />
+            <source srcset="/images/logo/atw-networks-security-wordmark-v2.svg" type="image/svg+xml" />
+            <img
+              src="/images/logo/atw-networks-security-wordmark-v2.png"
+              alt="ATW Networks and Security"
+              width="280"
+              height="44"
+            />
+          </picture>
+        </a>
+        {
+          showPhone && phoneNumber ? (
+            <div class="ns-call">
+              Questions?
+              <br />
+              <span class="ns-ph">{phoneNumber}</span>
+            </div>
+          ) : null
+        }
+      </div>
+    </header>
+
+    <section class="ns-hero">
+      <div
+        class="ns-herobg"
+        style={`background-image: url('${heroImage}')`}
+        aria-hidden="true"
+      />
+      <div class="ns-heroin">
+        <div class="ns-eyebrow">Home and Business Wi-Fi, Security, and IT</div>
+        <h1>Let&#39;s Plan Your Setup</h1>
+        <p>
+          Share your contact details, then answer a few quick questions. We will follow up to schedule your
+          assessment. Takes about a minute.
+        </p>
+      </div>
+    </section>
+
+    <div class="ns-main">
+      <section class="ns-card ns-flow" aria-live="polite">
+        <div class="ns-progress" id="ns-progress">
+          <div class="ns-pmeta">
+            <span id="ns-pstep">Step 1 of 6</span>
+            <b id="ns-ppct">0% Complete</b>
+          </div>
+          <div class="ns-track"><div class="ns-fill" id="ns-fill"></div></div>
+          <div class="ns-dots" id="ns-dots" aria-hidden="true"></div>
+        </div>
+        <div id="ns-stepHost"></div>
+        <div class="ns-nav" id="ns-nav">
+          <button type="button" class="ns-btn ghost" id="ns-backBtn">Back</button>
+          <button type="button" class="ns-btn primary" id="ns-nextBtn">Continue</button>
+        </div>
+        <div class="ns-hint" id="ns-hint" role="status" aria-live="polite"></div>
+        <div class="ns-submiterr" id="ns-submitErr" role="alert"></div>
+      </section>
+
+      <aside class="ns-card ns-summary" id="ns-summary">
+        <button type="button" class="ns-sumhead" id="ns-sumToggle" aria-expanded="false">
+          <span>
+            <h2 class="ns-lex">Your Summary</h2>
+            <span class="ns-mini" id="ns-miniSum">Nothing selected yet</span>
+          </span>
+          <span class="ns-chev" aria-hidden="true">&#9662;</span>
+        </button>
+        <div class="ns-sumbody">
+          <dl class="ns-sum" id="ns-sumList"></dl>
+          <div class="ns-sumoffer" id="ns-sumOffer">Choose Business or Residential to see plan details.</div>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="ns-foot">
+      ATW Networks &amp; Security. Local Cleveland Team Serving Northeast Ohio.
+    </footer>
+  </div>
+
+  <script type="module" src="/js/networks-start-main.mjs"></script>
+</BaseLayout>

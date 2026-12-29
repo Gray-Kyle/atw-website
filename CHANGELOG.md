@@ -1,5 +1,9 @@
 # Changelog
 
+## 27.2.039 - 2026-12-29
+
+- Networks: add noindex intake wizard at `/networks/start/` (contact-first flow, residential Smart Security and Smart Home needs, monitoring plans, Turnstile-backed `POST /api/contact` with `source: networks-start`).
+
 ## 27.2.037 - 2026-12-26
 
 - Marketing: replace generic ATW product card icons with official ATW App Shell system marks on the home "More ATW Software" section, `/networks/` connected services grid, `/workforce/` connection cards, Platform nav fallbacks, and `ExpandWithAtwSection`. Add a cohesive stroke-based ATW AI sparkle mark where no app-shell icon exists yet.
