@@ -173,28 +173,6 @@ body:has(.ns-root) main {
   transition: width 0.35s ease;
 }
 
-.ns-dots {
-  display: flex;
-  gap: 6px;
-  margin-top: 8px;
-}
-
-.ns-dots span {
-  flex: 1;
-  height: 4px;
-  border-radius: 99px;
-  background: #e6edf5;
-  transition: background 0.3s;
-}
-
-.ns-dots span.done {
-  background: var(--ns-blue);
-}
-
-.ns-dots span.now {
-  background: var(--ns-sky);
-}
-
 .ns-step h2 {
   font-size: 21px;
   margin: 0 0 6px;
@@ -202,8 +180,7 @@ body:has(.ns-root) main {
 }
 
 .ns-step h2:focus {
-  outline: 3px solid rgba(46, 82, 245, 0.35);
-  outline-offset: 4px;
+  outline: none;
 }
 
 .ns-step .ns-sub {

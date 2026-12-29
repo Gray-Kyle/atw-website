@@ -116,7 +116,7 @@ function init(root) {
       h += `<div class="ns-planmini"><b>${p.name}</b>: <span class="ns-pp">${first}</span><div>${p.thenLabel}. ${p.desc}</div></div>`;
     });
     h +=
-      '</div><p>Available when you buy or lease a new system with professional installation for your home.</p>';
+      '</div><p>Available when you buy or lease a new UniFi system with professional installation for your home.</p>';
     if (state.plan) h += `<p><b style="color:#fff;">Your Choice:</b> ${esc(planLabel())}</p>`;
     return `${h}</div>`;
   }
@@ -218,7 +218,7 @@ function init(root) {
       const PL = plansCfg();
       const lease = state.equipment === 'Lease';
       let h =
-        '<h2 id="ns-step-title">Choose Your Home Monitoring Plan</h2><p class="ns-sub">Both plans are available when you buy or lease a new system with professional installation for your home.</p><div class="ns-opts" role="radiogroup" aria-label="Home monitoring plan">';
+        '<h2 id="ns-step-title">Choose Your Home Monitoring Plan</h2><p class="ns-sub">Both plans are available when you buy or lease a new UniFi system with professional installation for your home.</p><div class="ns-opts" role="radiogroup" aria-label="Home monitoring plan">';
       ['self', 'atw'].forEach((k) => {
         const p = PL[k];
         const first = k === 'self' ? p.firstYear : p.firstYearLabel;
@@ -559,13 +559,6 @@ function init(root) {
       idx < total ? `Step ${idx + 1} of ${total}` : 'All Steps Complete';
     root.querySelector('#ns-ppct').textContent = `${pct}% Complete`;
     root.querySelector('#ns-fill').style.width = `${pct}%`;
-    const dots = root.querySelector('#ns-dots');
-    dots.innerHTML = '';
-    for (let i = 0; i < total; i++) {
-      const s = document.createElement('span');
-      s.className = i < idx ? 'done' : i === idx ? 'now' : '';
-      dots.appendChild(s);
-    }
   }
 
   function summaryRows() {
@@ -682,29 +675,6 @@ function init(root) {
     const open = s.classList.toggle('open');
     root.querySelector('#ns-sumToggle').setAttribute('aria-expanded', String(open));
   });
-
-  window.__networksStart = {
-    setState(partial) {
-      Object.assign(state, partial);
-    },
-    setIdx(i) {
-      idx = i;
-      render();
-    },
-    apply(partial, i) {
-      Object.assign(state, partial);
-      idx = i;
-      render();
-    },
-    openSummary() {
-      const s = root.querySelector('#ns-summary');
-      s.classList.add('open');
-      root.querySelector('#ns-sumToggle').setAttribute('aria-expanded', 'true');
-    },
-    setTurnstileToken(token) {
-      turnstileToken = token;
-    },
-  };
 
   render();
 }
