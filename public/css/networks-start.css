@@ -806,6 +806,10 @@ dl.ns-sum dd.todo {
     gap: 20px;
     align-items: start;
   }
+  .ns-main.ns-single {
+    grid-template-columns: 1fr;
+    max-width: 720px;
+  }
   .ns-flow {
     padding: 24px;
   }

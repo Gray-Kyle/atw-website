@@ -1,82 +1,93 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  NETWORKS_START_CONFIG,
-  buildContactPayload,
+  NETWORKS_INTAKE,
+  intakeApiPath,
   collectCampaignParams,
-  needTitle,
-} from '../public/js/networks-start-shared.mjs';
+  buildStartPayload,
+  buildProgressPayload,
+  buildCompletePayload,
+  isSessionTokenRejected,
+} from '../public/js/networks-intake-adapter.mjs';
+import {
+  isPublicIntakePostPath,
+  oneApiOriginForIntake,
+  ONE_API_PRODUCTION,
+  ONE_API_STAGING,
+} from '../pages-worker/intake-routing.mjs';
 
-describe('networks-start payload', () => {
-  const baseState = {
-    audience: 'residential',
-    needs: ['wifi', 'security', 'smarthome'],
-    property: { ptype: 'Single-Family Home', city: 'Cleveland', zip: '44118' },
-    equipment: 'Lease',
-    plan: 'atw',
-    term: '3',
-    contact: { first: 'Jamie', last: 'Rivera', email: 'jamie@example.com', phone: '330-555-0199' },
-    consent: true,
-    sms: true,
-  };
-
-  it('maps residential needs labels including Smart Security and Smart Home', () => {
-    assert.equal(needTitle('residential', 'security'), 'Smart Security');
-    assert.equal(needTitle('residential', 'smarthome'), 'Smart Home');
-    assert.equal(needTitle('residential', 'techhelp'), 'At-Home Tech Help');
-  });
-
-  it('builds POST /api/contact body with source and service', () => {
-    const params = new URLSearchParams('utm_source=flyer&utm_campaign=spring&gclid=abc');
-    const body = buildContactPayload(baseState, {
-      turnstileToken: 'test-token',
-      pageUrl: 'https://atw.net/networks/start/?utm_source=flyer',
-      searchParams: params,
-    });
-    assert.equal(body.firstName, 'Jamie');
-    assert.equal(body.service, NETWORKS_START_CONFIG.service);
-    assert.equal(body.source, 'networks-start');
+describe('networks intake adapter', () => {
+  it('builds start payload with consent versions and campaign fields', () => {
+    const campaign = collectCampaignParams(
+      new URLSearchParams('ad=fb&utm_source=flyer&utm_campaign=spring&gclid=abc'),
+    );
+    const body = buildStartPayload(
+      {
+        name: 'Jamie Rivera',
+        email: 'jamie@example.com',
+        phone: '330-555-0199',
+        contactConsent: true,
+        smsConsent: true,
+        turnstileToken: 'test-token',
+        pageUrl: 'https://atw.net/networks/start/',
+      },
+      campaign,
+    );
+    assert.equal(body.name, 'Jamie Rivera');
+    assert.equal(body.contactConsent, true);
     assert.equal(body.smsConsent, true);
-    assert.equal(body.smsConsentVersion, NETWORKS_START_CONFIG.smsConsentVersion);
+    assert.equal(body.contactConsentVersion, NETWORKS_INTAKE.contactConsentVersion);
+    assert.equal(body.smsConsentVersion, NETWORKS_INTAKE.smsConsentVersion);
     assert.equal(body.turnstileToken, 'test-token');
+    assert.equal(body.ad, 'fb');
     assert.equal(body.utm_source, 'flyer');
     assert.equal(body.utm_campaign, 'spring');
-    assert.match(body.description, /Smart Security/);
-    assert.match(body.description, /networks-start/);
-    assert.equal(body.networksStart.audience, 'residential');
-    assert.equal(body.networksStart.campaign.gclid, 'abc');
-    assert.equal(body.company, 'Residential Customer (Networks Start)');
+    assert.equal(intakeApiPath('start'), '/api/public/intake/networks-start/start');
   });
 
-  it('uses business name for company on business audience', () => {
-    const body = buildContactPayload(
-      {
-        ...baseState,
-        audience: 'business',
-        property: { ...baseState.property, bizname: 'Acme Shop' },
-        plan: null,
-      },
-      {
-        turnstileToken: 't',
-        pageUrl: 'https://atw.net/networks/start/',
-        searchParams: new URLSearchParams(),
-      },
-    );
-    assert.equal(body.company, 'Acme Shop');
+  it('builds progress and complete payloads with session token', () => {
+    const progress = buildProgressPayload('tok-1', 'residential');
+    assert.deepEqual(progress, { sessionToken: 'tok-1', audience: 'residential' });
+    const complete = buildCompletePayload('tok-1', 'commercial', 'Need Wi-Fi and cameras');
+    assert.deepEqual(complete, {
+      sessionToken: 'tok-1',
+      audience: 'commercial',
+      description: 'Need Wi-Fi and cameras',
+    });
+    assert.equal(intakeApiPath('complete'), '/api/public/intake/networks-start/complete');
   });
 
-  it('matches contact form SMS version field when SMS not opted in', () => {
-    const body = buildContactPayload(
-      { ...baseState, sms: false },
-      { turnstileToken: 't', pageUrl: 'https://atw.net/networks/start/', searchParams: new URLSearchParams() },
-    );
-    assert.equal(body.smsConsent, false);
-    assert.equal(body.smsConsentVersion, NETWORKS_START_CONFIG.smsConsentVersion);
-  });
-
-  it('collectCampaignParams keeps utm and extra keys', () => {
-    const c = collectCampaignParams(new URLSearchParams('utm_medium=email&fbclid=1'));
+  it('collectCampaignParams keeps ad, utm, and extra keys', () => {
+    const c = collectCampaignParams(new URLSearchParams('ad=x&utm_medium=email&fbclid=1'));
+    assert.equal(c.ad, 'x');
     assert.equal(c.utm_medium, 'email');
     assert.equal(c.fbclid, '1');
+  });
+
+  it('detects session token rejection', () => {
+    assert.equal(isSessionTokenRejected({ status: 401 }, {}), true);
+    assert.equal(isSessionTokenRejected({ status: 400 }, { error: 'Session expired' }), true);
+    assert.equal(isSessionTokenRejected({ status: 400 }, { error: 'Bad phone' }), false);
+  });
+});
+
+describe('intake proxy routing', () => {
+  it('allows only intake start, progress, and complete paths', () => {
+    assert.equal(isPublicIntakePostPath('/api/public/intake/networks-start/start'), true);
+    assert.equal(isPublicIntakePostPath('/api/public/intake/foo-bar/progress'), true);
+    assert.equal(isPublicIntakePostPath('/api/public/intake/networks_start/start'), false);
+    assert.equal(isPublicIntakePostPath('/api/public/intake/networks-start/other'), false);
+    assert.equal(isPublicIntakePostPath('/api/public/intake/networks-start/start/extra'), false);
+  });
+
+  it('never sends staging or localhost intake to production CRM', () => {
+    assert.equal(oneApiOriginForIntake('www.stg.atw.net'), ONE_API_STAGING);
+    assert.equal(oneApiOriginForIntake('stg.atw.net'), ONE_API_STAGING);
+    assert.equal(oneApiOriginForIntake('feat.atw-website-stg.pages.dev'), ONE_API_STAGING);
+    assert.equal(oneApiOriginForIntake('localhost'), ONE_API_STAGING);
+    assert.equal(oneApiOriginForIntake('127.0.0.1'), ONE_API_STAGING);
+    assert.equal(oneApiOriginForIntake('atw.net'), ONE_API_PRODUCTION);
+    assert.equal(oneApiOriginForIntake('www.atw.net'), ONE_API_PRODUCTION);
+    assert.equal(oneApiOriginForIntake('random-preview.pages.dev'), null);
   });
 });

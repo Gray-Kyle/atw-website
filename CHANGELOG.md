@@ -1,5 +1,10 @@
 # Changelog
 
+## 27.2.040 - 2026-12-29
+
+- Networks: replace `/networks/start/` multi-step wizard with a four-step simple intake (contact + Turnstile, residential or commercial, free-text request, thank you) backed by provisional `POST /api/public/intake/networks-start/{start,progress,complete}` via the Pages worker (staging hosts to `one.stg.atw.net` only).
+- Networks: isolate intake field names, paths, storage keys, and consent versions in `networks-intake-adapter.mjs`; staging builds use the Cloudflare Turnstile test site key when `BLOG_API_ORIGIN` points at staging One.
+
 ## 27.2.039 - 2026-12-29
 
 - Networks: add noindex intake wizard at `/networks/start/` (contact-first flow, residential Smart Security and Smart Home needs, monitoring plans, Turnstile-backed `POST /api/contact` with `source: networks-start`).

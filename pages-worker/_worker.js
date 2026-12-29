@@ -4,8 +4,14 @@
  * Marketing APIs on apex use same-origin /api/* proxied to product hosts:
  * - /api/auth/* → auth.atw.net
  * - /api/contact, /api/public/lead-forms/*, /api/posts/public → one.atw.net (ATW One CRM)
+ * - POST /api/public/intake/{formId}/start|progress|complete → one.atw.net or one.stg.atw.net by hostname
  * Other /api/* return 404.
  */
+import {
+  isPublicIntakePostPath,
+  oneApiOriginForIntake,
+} from "./intake-routing.mjs";
+
 const AUTH_API_ORIGIN = "https://auth.atw.net";
 const ONE_API_ORIGIN = "https://one.atw.net";
 
@@ -13,21 +19,35 @@ const CORS_ALLOWED_ORIGINS = new Set([
   "https://atw-website-9br.pages.dev",
   "https://atw.net",
   "https://www.atw.net",
+  "https://stg.atw.net",
+  "https://www.stg.atw.net",
   "http://localhost:4321",
   "http://127.0.0.1:4321",
 ]);
 
-/** @param {string} pathname */
-function shouldProxyApi(pathname) {
+/**
+ * @param {string} pathname
+ * @param {string} method
+ */
+function shouldProxyApi(pathname, method) {
   if (pathname.startsWith("/api/auth/")) return true;
   if (pathname === "/api/contact") return true;
   if (pathname.startsWith("/api/public/lead-forms/")) return true;
   if (pathname.startsWith("/api/posts/public")) return true;
+  if (isPublicIntakePostPath(pathname)) {
+    return method === "POST" || method === "OPTIONS";
+  }
   return false;
 }
 
-/** @param {string} pathname */
-function apiUpstreamOrigin(pathname) {
+/**
+ * @param {string} pathname
+ * @param {string} hostname
+ */
+function apiUpstreamOrigin(pathname, hostname) {
+  if (isPublicIntakePostPath(pathname)) {
+    return oneApiOriginForIntake(hostname);
+  }
   if (pathname.startsWith("/api/auth/")) return AUTH_API_ORIGIN;
   if (pathname.startsWith("/api/posts/public")) return ONE_API_ORIGIN;
   if (pathname === "/api/contact") return ONE_API_ORIGIN;
@@ -80,7 +100,13 @@ function proxyHeaders(request) {
 
 async function proxyApi(request) {
   const url = new URL(request.url);
-  const origin = apiUpstreamOrigin(url.pathname);
+  const origin = apiUpstreamOrigin(url.pathname, url.hostname);
+  if (!origin) {
+    return new Response(JSON.stringify({ error: "Not found" }), {
+      status: 404,
+      headers: { "Content-Type": "application/json" },
+    });
+  }
   const upstream = new URL(url.pathname + url.search, origin);
   const init = {
     method: request.method,
@@ -118,7 +144,6 @@ function legacyAppOrgRedirect(url) {
     target.search = url.search;
     return Response.redirect(target.toString(), 301);
   }
-  // Multi-tenant One URLs: land on One with org query until tenant host strategy ships.
   const target = new URL("/", ONE_ORIGIN);
   target.searchParams.set("org", orgId);
   if (rest && rest !== "/") target.searchParams.set("path", rest);
@@ -152,6 +177,7 @@ const PATH_REDIRECTS = new Map([
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    const method = request.method.toUpperCase();
 
     const pathRedirect = PATH_REDIRECTS.get(url.pathname);
     if (pathRedirect) {
@@ -163,8 +189,8 @@ export default {
     const orgRedirect = legacyAppOrgRedirect(url);
     if (orgRedirect) return orgRedirect;
 
-    if (request.method === "OPTIONS" && url.pathname.startsWith("/api/")) {
-      if (!shouldProxyApi(url.pathname)) {
+    if (method === "OPTIONS" && url.pathname.startsWith("/api/")) {
+      if (!shouldProxyApi(url.pathname, method)) {
         return new Response(null, { status: 404 });
       }
       return new Response(null, {
@@ -174,7 +200,7 @@ export default {
     }
 
     if (url.pathname.startsWith("/api/")) {
-      if (!shouldProxyApi(url.pathname)) {
+      if (!shouldProxyApi(url.pathname, method)) {
         return new Response(JSON.stringify({ error: "Not found" }), {
           status: 404,
           headers: { "Content-Type": "application/json" },
@@ -184,7 +210,7 @@ export default {
     }
 
     const hostedFormPath = url.pathname.match(/^\/forms\/(\d{7})\/([^/]+)\/?$/);
-    if (hostedFormPath && request.method === "GET") {
+    if (hostedFormPath && method === "GET") {
       const accept = request.headers.get("Accept") || "";
       if (accept.includes("text/html") || accept.includes("*/*")) {
         return env.ASSETS.fetch(new URL("/forms/index.html", url.origin));
