@@ -27,7 +27,7 @@ export const NETWORKS_START_CONFIG = {
       firstYearLabel: '$29.99 a Month for Your First Year',
       thenPrice: 99.99,
       thenLabel: 'Then $99.99 a month',
-      desc: 'Automated alerts around the clock, and our team responds when an alert fires.',
+      desc: '24/7 automated alerts. We contact the police when needed.',
     },
   },
   residentialNeeds: [
@@ -45,9 +45,15 @@ export const NETWORKS_START_CONFIG = {
       icon: 'bulb',
     },
     {
+      id: 'techhelp',
+      title: 'At-Home Tech Help',
+      desc: 'In-person help with your Wi-Fi, devices, and apps.',
+      icon: 'wrench',
+    },
+    {
       id: 'monitoring',
       title: '24/7 Monitoring',
-      desc: 'Automated alerts around the clock, and our team responds when an alert fires.',
+      desc: '24/7 automated alerts. We contact the police when needed.',
       icon: 'bell',
     },
   ],
@@ -68,7 +74,7 @@ export const NETWORKS_START_CONFIG = {
     {
       id: 'monitoring',
       title: 'Network and Security Monitoring',
-      desc: 'Automated alerts, and our team responds when an alert fires.',
+      desc: '24/7 automated alerts. We contact the police when needed.',
       icon: 'bell',
     },
     {

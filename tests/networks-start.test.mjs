@@ -23,6 +23,7 @@ describe('networks-start payload', () => {
   it('maps residential needs labels including Smart Security and Smart Home', () => {
     assert.equal(needTitle('residential', 'security'), 'Smart Security');
     assert.equal(needTitle('residential', 'smarthome'), 'Smart Home');
+    assert.equal(needTitle('residential', 'techhelp'), 'At-Home Tech Help');
   });
 
   it('builds POST /api/contact body with source and service', () => {

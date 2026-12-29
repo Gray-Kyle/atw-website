@@ -3,6 +3,7 @@
 ## 27.2.039 - 2026-12-29
 
 - Networks: add noindex intake wizard at `/networks/start/` (contact-first flow, residential Smart Security and Smart Home needs, monitoring plans, Turnstile-backed `POST /api/contact` with `source: networks-start`).
+- Networks: `/networks/start/` monitoring copy now says 24/7 automated alerts with police contact when needed; residential needs add At-Home Tech Help (in-person Wi-Fi, devices, and apps).
 
 ## 27.2.037 - 2026-12-26
 

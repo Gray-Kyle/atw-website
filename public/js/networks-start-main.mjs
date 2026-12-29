@@ -24,6 +24,8 @@ const ICONS = {
   cart: '<circle cx="9" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/><path d="M3 4h2l2.5 11h11l2-8H6"/>',
   lease: '<path d="M4 7h16v12H4z"/><path d="M8 7V5h8v2"/><path d="M4 12h16"/>',
   help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7"/><path d="M12 17h.01"/>',
+  wrench:
+    '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
 };
 
 function steps(state) {
@@ -698,6 +700,9 @@ function init(root) {
       const s = root.querySelector('#ns-summary');
       s.classList.add('open');
       root.querySelector('#ns-sumToggle').setAttribute('aria-expanded', 'true');
+    },
+    setTurnstileToken(token) {
+      turnstileToken = token;
     },
   };
 
