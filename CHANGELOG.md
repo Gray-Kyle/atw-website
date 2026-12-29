@@ -1,5 +1,10 @@
 # Changelog
 
+## 27.2.040 - 2026-12-29
+
+- Networks: replace `/networks/start/` multi-step wizard with a four-step simple intake (contact + Turnstile, residential or commercial, free-text request, thank you) backed by `POST /api/public/intake/networks-start/{start,progress,complete}` per **CRM intake contract v1** (camelCase UTMs, contact consent `contact-2026-12-29`, session resume on step 1, structured error codes).
+- Networks: isolate contract v1 field names, paths, storage keys, and consent versions in `networks-intake-adapter.mjs`; Pages worker proxies intake only on staging hosts to `one.stg.atw.net` (production intake unrouted); optional `INTAKE_PROXY_SECRET` sets trusted client IP headers for staging CRM.
+
 ## 27.2.039 - 2026-12-29
 
 - Networks: add noindex intake wizard at `/networks/start/` (contact-first flow, residential Smart Security and Smart Home needs, monitoring plans, Turnstile-backed `POST /api/contact` with `source: networks-start`).

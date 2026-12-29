@@ -1,17 +1,21 @@
 #!/usr/bin/env node
 /**
- * Capture /networks/start/ screenshots from dist (no real API posts).
+ * Capture /networks/start/ screenshots from dist (mocked intake API, no real posts).
  */
 import { createServer } from 'node:http';
 import { readFileSync, existsSync, mkdirSync } from 'node:fs';
 import { join, extname } from 'node:path';
-import { chromium } from 'playwright';
+import { pathToFileURL } from 'node:url';
+
+const playwrightRoot =
+  process.env.PLAYWRIGHT_CORE_ROOT || '/home/atw/.local/lib/node_modules/playwright-core';
+const { chromium } = await import(pathToFileURL(`${playwrightRoot}/index.mjs`).href);
 
 const root = process.env.ATW_WEBSITE_ROOT || join(import.meta.dirname, '..');
 const dist = process.env.ATW_DIST || join(root, 'dist');
 const outDir =
   process.env.ATW_NETWORKS_START_SHOTS ||
-  '/home/atw/agents/refs/anrs31-networks-start/build-shots';
+  '/home/atw/agents/refs/anrs32-simple-form/shots';
 
 const MIME = {
   '.html': 'text/html',
@@ -47,19 +51,12 @@ function startStaticServer() {
   });
 }
 
-const sampleContact = {
-  first: 'Alex',
-  last: 'Morgan',
-  email: 'alex.morgan@example.com',
-  phone: '2165550142',
-  consent: true,
-  sms: false,
-};
-
-async function mockApi(page) {
-  await page.route('**/api/contact', (route) =>
-    route.fulfill({ status: 200, contentType: 'application/json', body: '{}' }),
-  );
+async function mockIntakeApi(page) {
+  const fulfill = (route, body) =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) });
+  await page.route('**/api/public/intake/**/start', (route) => fulfill(route, { sessionToken: 'mock-session-token' }));
+  await page.route('**/api/public/intake/**/progress', (route) => fulfill(route, { ok: true }));
+  await page.route('**/api/public/intake/**/complete', (route) => fulfill(route, { ok: true }));
 }
 
 async function mockTurnstile(page) {
@@ -76,10 +73,12 @@ async function mockTurnstile(page) {
   });
 }
 
-/** Wait for step slide-in (~1s) and confirm .ns-step opacity is 1. */
 async function waitForStepReady(page) {
   await page.waitForSelector('.ns-step', { state: 'attached' });
-  await page.waitForTimeout(1000);
+  const reduced = await page.evaluate(
+    () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  );
+  if (!reduced) await page.waitForTimeout(1000);
   await page.waitForFunction(() => {
     const el = document.querySelector('.ns-step');
     if (!el) return false;
@@ -94,13 +93,9 @@ async function gotoFlow(page, base) {
   await waitForStepReady(page);
 }
 
-async function shot(page, file, width, height, { fullPage = false, scrollY = 0 } = {}) {
+async function shot(page, file, width, height, { fullPage = false } = {}) {
   await page.setViewportSize({ width, height });
-  if (scrollY) {
-    await page.evaluate((y) => window.scrollTo(0, y), scrollY);
-  } else {
-    await page.evaluate(() => window.scrollTo(0, 0));
-  }
+  await page.evaluate(() => window.scrollTo(0, 0));
   await waitForStepReady(page);
   await page.screenshot({ path: join(outDir, file), fullPage });
 }
@@ -110,216 +105,44 @@ async function clickContinue(page) {
   await waitForStepReady(page);
 }
 
-async function fillContactStep(page, c) {
-  await page.fill('#first', c.first);
-  await page.fill('#last', c.last);
-  await page.fill('#email', c.email);
-  await page.fill('#phone', c.phone);
-  if (c.consent) await page.check('#consent');
-  if (c.sms) await page.check('#sms');
-}
-
-async function advanceToResidentialNeeds(page) {
-  await fillContactStep(page, sampleContact);
-  await clickContinue(page);
-  await page.click('.ns-opt[data-group="audience"][data-val="residential"]');
-  await waitForStepReady(page);
-  await clickContinue(page);
-}
-
-async function advanceThroughResidentialProperty(page) {
-  for (const id of ['security', 'smarthome', 'techhelp']) {
-    await page.click(`.ns-opt[data-group="needs"][data-val="${id}"]`);
-    await page.waitForTimeout(150);
-  }
-  await clickContinue(page);
-  await page.click('.ns-seg[data-seg="ptype"] button[data-val="Single-Family Home"]');
-  await page.click('.ns-seg[data-seg="size"] button[data-val="1,500 to 2,500 sq ft"]');
-  await page.click('.ns-seg[data-seg="floors"] button[data-val="2"]');
-  await page.fill('#city', 'Cleveland');
-  await page.fill('#zip', '44118');
-  await clickContinue(page);
-}
-
-async function waitForTurnstileToken(page) {
-  await page.waitForSelector('#ns-turnstile', { state: 'attached' });
-  await page.waitForFunction(
-    () => document.querySelector('#ns-turnstile .mock-turnstile') != null,
-    { timeout: 15000 },
-  );
+async function fillContactStep(page) {
+  await page.fill('#name', 'Alex Morgan');
+  await page.fill('#email', 'alex.morgan@example.com');
+  await page.fill('#phone', '2165550142');
+  await page.check('#consent');
+  await page.waitForSelector('#ns-turnstile .mock-turnstile', { state: 'attached', timeout: 15000 });
   await page.waitForTimeout(200);
-}
-
-async function submitFromTermStep(page) {
-  await waitForTurnstileToken(page);
-  await clickContinue(page);
-  await page.waitForSelector('#ns-step-title', { hasText: 'Thanks' });
-  await waitForStepReady(page);
 }
 
 async function main() {
   mkdirSync(outDir, { recursive: true });
   const { server, base } = await startStaticServer();
-  const browser = await chromium.launch({ headless: true });
+  const browser = await chromium.launch({
+    headless: true,
+    executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome',
+  });
   const page = await browser.newPage();
-  await mockApi(page);
+  await mockIntakeApi(page);
   await mockTurnstile(page);
 
-  const tidy = outDir.includes('tidy-shots');
+  await gotoFlow(page, base);
+  await fillContactStep(page);
+  await shot(page, 'phone-step-1-get-started.png', 390, 844);
 
-  if (tidy) {
-    // Phone: contact (top, no announcement bar)
-    await gotoFlow(page, base);
-    await fillContactStep(page, sampleContact);
-    await shot(page, 'phone-contact.png', 390, 844);
+  await clickContinue(page);
+  await shot(page, 'phone-step-2-audience.png', 390, 844);
+  await page.click('[data-audience="residential"]');
+  await waitForStepReady(page);
 
-    // Phone: step 2 heading focus (no visible outline)
-    await clickContinue(page);
-    await page.waitForSelector('#ns-step-title:focus');
-    await page.waitForTimeout(200);
-    await shot(page, 'phone-step2-heading-focus.png', 390, 844);
+  await shot(page, 'phone-step-3-looking-for.png', 390, 844);
+  await page.fill('#description', 'Whole-home Wi-Fi and a front door camera.');
+  await clickContinue(page);
+  await page.waitForSelector('#ns-step-title', { hasText: 'Thank You' });
+  await shot(page, 'phone-step-4-thank-you.png', 390, 844);
 
-    await page.click('.ns-opt[data-group="audience"][data-val="residential"]');
-    await waitForStepReady(page);
-    await clickContinue(page);
-    for (const id of ['security', 'smarthome', 'techhelp']) {
-      await page.click(`.ns-opt[data-group="needs"][data-val="${id}"]`);
-      await page.waitForTimeout(150);
-    }
-    await shot(page, 'phone-residential-needs.png', 390, 844);
-    await clickContinue(page);
-    await page.click('.ns-seg[data-seg="ptype"] button[data-val="Single-Family Home"]');
-    await page.click('.ns-seg[data-seg="size"] button[data-val="1,500 to 2,500 sq ft"]');
-    await page.click('.ns-seg[data-seg="floors"] button[data-val="2"]');
-    await page.fill('#city', 'Cleveland');
-    await page.fill('#zip', '44118');
-    await clickContinue(page);
-    await page.click('.ns-opt[data-group="equipment"][data-val="Lease"]');
-    await clickContinue(page);
-    await page.click('.ns-opt[data-group="plan"][data-val="atw"]');
-    await shot(page, 'phone-plan-lease.png', 390, 844);
-    await clickContinue(page);
-    await page.click('.ns-term[data-term="3"]');
-    await waitForTurnstileToken(page);
-    await shot(page, 'phone-term-turnstile.png', 390, 844);
-    await submitFromTermStep(page);
-    await shot(page, 'phone-confirm-residential.png', 390, 844);
-
-    // Desktop flow
-    await gotoFlow(page, base);
-    await shot(page, 'desktop-contact.png', 1440, 900);
-    await advanceToResidentialNeeds(page);
-    await shot(page, 'desktop-residential-needs.png', 1440, 900);
-    await advanceThroughResidentialProperty(page);
-    await page.click('.ns-opt[data-group="equipment"][data-val="Buy"]');
-    await clickContinue(page);
-    await page.click('.ns-opt[data-group="plan"][data-val="self"]');
-    await clickContinue(page);
-    await page.click('.ns-term[data-term="1"]');
-    await page.click('#ns-sumToggle');
-    await page.waitForTimeout(300);
-    await shot(page, 'desktop-term-summary.png', 1440, 900);
-
-    const networksPage = await browser.newPage();
-    await networksPage.goto(`${base}/networks/`, { waitUntil: 'networkidle' });
-    await networksPage.setViewportSize({ width: 1440, height: 900 });
-    await networksPage.evaluate(() => window.scrollTo(0, 0));
-    await networksPage.waitForSelector('.orbit-announce-top-bar');
-    await networksPage.screenshot({
-      path: join(outDir, 'desktop-networks-page-announce.png'),
-      fullPage: false,
-    });
-    await networksPage.close();
-  } else {
-    // Phone: contact
-    await gotoFlow(page, base);
-    await fillContactStep(page, sampleContact);
-    await shot(page, 'phone-01-contact.png', 390, 844, { fullPage: true });
-    await clickContinue(page);
-
-    await shot(page, 'phone-02-audience.png', 390, 844, { fullPage: true });
-    await page.click('.ns-opt[data-group="audience"][data-val="residential"]');
-    await waitForStepReady(page);
-    await clickContinue(page);
-
-    for (const id of ['security', 'smarthome', 'techhelp']) {
-      await page.click(`.ns-opt[data-group="needs"][data-val="${id}"]`);
-      await page.waitForTimeout(150);
-    }
-    await shot(page, 'phone-03-residential-needs.png', 390, 844, { fullPage: true });
-    await clickContinue(page);
-
-    await page.click('.ns-seg[data-seg="ptype"] button[data-val="Single-Family Home"]');
-    await page.click('.ns-seg[data-seg="size"] button[data-val="1,500 to 2,500 sq ft"]');
-    await page.click('.ns-seg[data-seg="floors"] button[data-val="2"]');
-    await page.fill('#city', 'Cleveland');
-    await page.fill('#zip', '44118');
-    await clickContinue(page);
-
-    await page.click('.ns-opt[data-group="equipment"][data-val="Lease"]');
-    await clickContinue(page);
-    await page.click('.ns-opt[data-group="plan"][data-val="atw"]');
-    await shot(page, 'phone-04-plan-lease.png', 390, 844, { fullPage: true });
-    await clickContinue(page);
-
-    await page.click('.ns-term[data-term="3"]');
-    await page.click('#ns-sumToggle');
-    await page.waitForTimeout(300);
-    await shot(page, 'phone-05-term-summary.png', 390, 844, { fullPage: true });
-
-    await submitFromTermStep(page);
-    await shot(page, 'phone-06-confirm-residential.png', 390, 844, { fullPage: true });
-
-    await gotoFlow(page, base);
-    await fillContactStep(page, sampleContact);
-    await clickContinue(page);
-    await page.click('.ns-opt[data-group="audience"][data-val="business"]');
-    await clickContinue(page);
-    for (const id of ['wifi', 'cameras']) {
-      await page.click(`.ns-opt[data-group="needs"][data-val="${id}"]`);
-    }
-    await clickContinue(page);
-    await page.fill('#bizname', 'Lakeview Dental');
-    await page.click('.ns-seg[data-seg="ptype"] button[data-val="Office"]');
-    await page.click('.ns-seg[data-seg="sites"] button[data-val="1"]');
-    await page.click('.ns-seg[data-seg="size"] button[data-val="Under 2,500 sq ft"]');
-    await page.fill('#city', 'Lakewood');
-    await page.fill('#zip', '44107');
-    await clickContinue(page);
-    await page.click('.ns-opt[data-group="equipment"][data-val="Buy"]');
-    await clickContinue(page);
-    await page.click('.ns-term[data-term="5"]');
-    await submitFromTermStep(page);
-    await shot(page, 'phone-07-confirm-business.png', 390, 844, { fullPage: true });
-
-    await gotoFlow(page, base);
-    await shot(page, 'desktop-01-contact.png', 1440, 900, { fullPage: true });
-
-    await fillContactStep(page, sampleContact);
-    await clickContinue(page);
-    await page.click('.ns-opt[data-group="audience"][data-val="residential"]');
-    await clickContinue(page);
-    for (const id of ['security', 'smarthome', 'techhelp']) {
-      await page.click(`.ns-opt[data-group="needs"][data-val="${id}"]`);
-    }
-    await shot(page, 'desktop-02-residential-needs.png', 1440, 900, { fullPage: true });
-
-    await clickContinue(page);
-    await page.click('.ns-seg[data-seg="ptype"] button[data-val="Townhome"]');
-    await page.click('.ns-seg[data-seg="size"] button[data-val="Under 1,500 sq ft"]');
-    await page.click('.ns-seg[data-seg="floors"] button[data-val="2"]');
-    await page.fill('#city', 'Cleveland');
-    await page.fill('#zip', '44106');
-    await clickContinue(page);
-    await page.click('.ns-opt[data-group="equipment"][data-val="Buy"]');
-    await clickContinue(page);
-    await page.click('.ns-opt[data-group="plan"][data-val="self"]');
-    await clickContinue(page);
-    await page.click('.ns-term[data-term="1"]');
-    await page.click('#ns-sumToggle');
-    await page.waitForTimeout(300);
-    await shot(page, 'desktop-03-term-summary.png', 1440, 900, { fullPage: true });
-  }
+  await gotoFlow(page, base);
+  await fillContactStep(page);
+  await shot(page, 'desktop-step-1-get-started.png', 1440, 900);
 
   await browser.close();
   server.close();

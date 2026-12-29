@@ -13,7 +13,7 @@ const phoneNumber = NETWORKS_START_CONFIG.phoneNumber;
 
 <BaseLayout
   title="Get Started | ATW Networks &amp; Security"
-  description="Share your contact details and a few quick questions. We will follow up to schedule your home or business assessment."
+  description="Share your contact details and tell us what you need. We will follow up within one business day."
   noindex={true}
   lcpImageHref={heroImage}
   lcpImageType="image/webp"
@@ -57,20 +57,16 @@ const phoneNumber = NETWORKS_START_CONFIG.phoneNumber;
         aria-hidden="true"
       />
       <div class="ns-heroin">
-        <div class="ns-eyebrow">Home and Business Wi-Fi, Security, and IT</div>
-        <h1>Let&#39;s Plan Your Setup</h1>
-        <p>
-          Share your contact details, then answer a few quick questions. We will follow up to schedule your
-          assessment. Takes about a minute.
-        </p>
+        <h1>Security &#8226; Wi-Fi &#8226; Cameras &#8226; Tech Help</h1>
+        <p>Tell us how to reach you and what you need. Takes about a minute.</p>
       </div>
     </section>
 
-    <div class="ns-main">
+    <div class="ns-main ns-single">
       <section class="ns-card ns-flow" aria-live="polite">
         <div class="ns-progress" id="ns-progress">
           <div class="ns-pmeta">
-            <span id="ns-pstep">Step 1 of 6</span>
+            <span id="ns-pstep">Step 1 of 3</span>
             <b id="ns-ppct">0% Complete</b>
           </div>
           <div class="ns-track"><div class="ns-fill" id="ns-fill"></div></div>
@@ -83,20 +79,6 @@ const phoneNumber = NETWORKS_START_CONFIG.phoneNumber;
         <div class="ns-hint" id="ns-hint" role="status" aria-live="polite"></div>
         <div class="ns-submiterr" id="ns-submitErr" role="alert"></div>
       </section>
-
-      <aside class="ns-card ns-summary" id="ns-summary">
-        <button type="button" class="ns-sumhead" id="ns-sumToggle" aria-expanded="false">
-          <span>
-            <h2 class="ns-lex">Your Summary</h2>
-            <span class="ns-mini" id="ns-miniSum">Nothing selected yet</span>
-          </span>
-          <span class="ns-chev" aria-hidden="true">&#9662;</span>
-        </button>
-        <div class="ns-sumbody">
-          <dl class="ns-sum" id="ns-sumList"></dl>
-          <div class="ns-sumoffer" id="ns-sumOffer">Choose Business or Residential to see plan details.</div>
-        </div>
-      </aside>
     </div>
 
     <footer class="ns-foot">

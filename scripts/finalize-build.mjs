@@ -130,7 +130,9 @@ if (isCfPreview) {
 
 // Production / default local build
 const prodWorker = join(root, 'pages-worker', '_worker.js');
+const intakeRouting = join(root, 'pages-worker', 'intake-routing.mjs');
 copyFileSync(prodWorker, join(outPath, '_worker.js'));
+copyFileSync(intakeRouting, join(outPath, 'intake-routing.mjs'));
 const sitemap = spawnSync('node', [join(root, 'scripts', 'publish-sitemap.mjs')], {
   cwd: root,
   stdio: 'inherit',
