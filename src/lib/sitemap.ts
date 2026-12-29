@@ -17,6 +17,7 @@ export function shouldIncludeInSitemap(pageUrl: string): boolean {
   if (pathname.endsWith('/gpc.json') || pathname.endsWith('gpc.json')) return false;
   if (pathname === '/signup' || pathname === '/signup/') return false;
   if (pathname === '/trial' || pathname === '/trial/') return false;
+  if (pathname === '/networks/start' || pathname === '/networks/start/') return false;
   // Redirect shells (see public/_redirects); never list as canonical URLs.
   if (pathname === '/hosting' || pathname === '/hosting/') return false;
   if (pathname === '/credits' || pathname === '/credits/') return false;

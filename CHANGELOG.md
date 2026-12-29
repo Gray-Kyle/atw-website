@@ -1,5 +1,11 @@
 # Changelog
 
+## 27.2.039 - 2026-12-29
+
+- Networks: add noindex intake wizard at `/networks/start/` (contact-first flow, residential Smart Security and Smart Home needs, monitoring plans, Turnstile-backed `POST /api/contact` with `source: networks-start`).
+- Networks: `/networks/start/` monitoring copy now says 24/7 automated alerts with police contact when needed; residential needs add At-Home Tech Help (in-person Wi-Fi, devices, and apps).
+- Networks: PR #84 tidy (hide sitewide announcement bar on the intake page only, single progress bar, no visible focus ring on step headings, remove debug hooks, restore UniFi plan copy).
+
 ## 27.2.037 - 2026-12-26
 
 - Marketing: replace generic ATW product card icons with official ATW App Shell system marks on the home "More ATW Software" section, `/networks/` connected services grid, `/workforce/` connection cards, Platform nav fallbacks, and `ExpandWithAtwSection`. Add a cohesive stroke-based ATW AI sparkle mark where no app-shell icon exists yet.

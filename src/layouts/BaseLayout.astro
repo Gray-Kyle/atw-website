@@ -41,6 +41,8 @@ interface Props {
   lcpImageType?: string;
   /** Optional media query so below-fold mobile heroes are not preloaded. */
   lcpImageMedia?: string;
+  /** Hide the sitewide Orbit announcement bar (for example on /networks/start/). */
+  hideOrbitAnnouncementBar?: boolean;
 }
 
 const {
@@ -60,6 +62,7 @@ const {
   lcpImageHref,
   lcpImageType,
   lcpImageMedia,
+  hideOrbitAnnouncementBar = false,
 } = Astro.props;
 
 const forceNoindex = isDesignPreview || noindex;
@@ -88,6 +91,9 @@ if (designVariant === 'a' || designVariant === 'b') {
 }
 if (isDesignPreview) {
   htmlAttrs['data-design-preview'] = 'true';
+}
+if (hideOrbitAnnouncementBar) {
+  htmlAttrs['data-hide-orbit-announce-bar'] = '1';
 }
 
 /**
