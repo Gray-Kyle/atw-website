@@ -1,5 +1,9 @@
 # Changelog
 
+## 27.2.041 - 2026-12-29
+
+- Legal: align SMS Terms, Privacy Policy SMS section, and Terms section 7 with ATW 10DLC customer care campaign (verbal or inbound-text opt-in, no marketing SMS).
+
 ## 27.2.038 - 2026-12-26
 
 - Security: add `Content-Security-Policy`, `X-Frame-Options: DENY`, and `Permissions-Policy` to every atw.net response, and keep `X-Content-Type-Options: nosniff` and `Referrer-Policy: strict-origin-when-cross-origin`.
