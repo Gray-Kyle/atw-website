@@ -1,5 +1,9 @@
 # Changelog
 
+## 27.2.043 - 2026-12-29
+
+- Contact: remove legacy SMS consent checkbox from `/contact/`; require Terms of Service and Privacy Policy acceptance; record consent on the lead description and POST payload (`terms-2026-12-29`).
+
 ## 27.2.041 - 2026-12-29
 
 - Legal: align SMS Terms, Privacy Policy SMS section, and Terms section 7 with ATW 10DLC customer care campaign (verbal or inbound-text opt-in, no marketing SMS).
