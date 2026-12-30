@@ -2,7 +2,9 @@
  * Contact form for /contact (same-origin POST /api/contact via Pages worker → one.atw.net CRM).
  */
 (function () {
-  const SMS_CONSENT_VERSION = "sms-2026-11-01";
+  const SMS_CONSENT_VERSION = "sms-2026-12-29";
+  const TERMS_CONSENT_VERSION = "terms-2026-12-29";
+  const CONTACT_PAGE_PATH = "/contact/";
   const DEFAULT_TURNSTILE_SITE_KEY = "0x4AAAAAACVpyeewOWwHWQ1w";
   const SERVICE_OPTIONS = [
     { value: "General Inquiry", label: "General Inquiry" },
@@ -63,11 +65,18 @@
         <div class="mt-4 space-y-2"><label class="text-sm font-medium" for="cf-desc">How can we help you? (optional)</label><textarea id="cf-desc" name="description" rows="3" class="min-h-[100px] w-full rounded-md border border-border px-3 py-2 text-sm" placeholder="Tell us about your project or question."></textarea></div>
         <div id="cf-turnstile" class="mt-4 min-h-[65px] w-full"></div>
         <div class="mt-4 space-y-2">
-          <label class="flex cursor-pointer items-start gap-3 text-sm text-muted-foreground">
-            <input id="cf-sms" type="checkbox" class="mt-1 h-4 w-4 rounded border-gray-300" />
-            <span>I agree to receive SMS messages from ATW about marketing and customer care (mixed campaign), up to 4 messages per week, via Twilio. Message and data rates may apply. Reply STOP to opt out. See <a href="/sms-terms" class="text-primary underline" target="_blank" rel="noopener noreferrer">SMS Terms</a> (version ${SMS_CONSENT_VERSION}).</span>
-          </label>
+          <div class="flex items-start gap-3 text-sm text-muted-foreground">
+            <input id="cf-sms" type="checkbox" class="cf-consent-checkbox mt-1 h-4 w-4 shrink-0 rounded border-gray-300" />
+            <label id="cf-sms-label" class="cursor-pointer" for="cf-sms">(Optional) I agree to receive text messages from ATW.Net about customer care, including project updates, support replies, and scheduling. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase. See <a href="/sms-terms" class="text-primary underline" target="_blank" rel="noopener noreferrer">SMS Terms</a> and <a href="/privacy-policy" class="text-primary underline" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</label>
+          </div>
           <p id="cf-sms-error" class="hidden text-xs text-red-600"></p>
+        </div>
+        <div class="mt-4 space-y-2">
+          <div class="flex items-start gap-3 text-sm text-muted-foreground">
+            <input id="cf-terms" type="checkbox" required aria-required="true" class="cf-consent-checkbox mt-1 h-4 w-4 shrink-0 rounded border-gray-300" />
+            <label id="cf-terms-label" class="cursor-pointer" for="cf-terms">I agree to the <a href="/terms" class="text-primary underline" target="_blank" rel="noopener noreferrer">Terms of Service</a> and <a href="/privacy-policy" class="text-primary underline" target="_blank" rel="noopener noreferrer">Privacy Policy</a>. *</label>
+          </div>
+          <p id="cf-terms-error" class="hidden text-xs text-red-600"></p>
         </div>
         <div class="mt-6 flex flex-col gap-3 sm:flex-row">
           <button type="submit" id="cf-submit" class="inline-flex h-11 min-w-[140px] items-center justify-center rounded bg-brand-navy px-6 text-sm font-semibold text-white disabled:opacity-50">Submit</button>
@@ -83,7 +92,19 @@
   const fieldsEl = document.getElementById("atw-contact-fields");
   const smsCheckbox = document.getElementById("cf-sms");
   const smsError = document.getElementById("cf-sms-error");
+  const termsCheckbox = document.getElementById("cf-terms");
+  const termsError = document.getElementById("cf-terms-error");
   const submitBtn = document.getElementById("cf-submit");
+
+  function preventLabelLinkToggle(labelEl) {
+    if (!labelEl) return;
+    labelEl.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("mousedown", (e) => e.preventDefault());
+      link.addEventListener("click", (e) => e.stopPropagation());
+    });
+  }
+  preventLabelLinkToggle(document.getElementById("cf-sms-label"));
+  preventLabelLinkToggle(document.getElementById("cf-terms-label"));
 
   function resetTurnstile() {
     turnstileToken = "";
@@ -102,6 +123,8 @@
     errorsEl.textContent = "";
     smsError.classList.add("hidden");
     smsError.textContent = "";
+    termsError.classList.add("hidden");
+    termsError.textContent = "";
   }
 
   function validEmail(value) {
@@ -111,6 +134,14 @@
   function buildSmsConsentPayload(checked) {
     if (!checked) return { smsConsent: false, smsConsentVersion: null };
     return { smsConsent: true, smsConsentVersion: SMS_CONSENT_VERSION };
+  }
+
+  function buildConsentDescriptionPrefix({ termsAccepted, smsConsent, consentAt }) {
+    const termsPart = termsAccepted
+      ? `yes (${TERMS_CONSENT_VERSION})`
+      : `no`;
+    const smsPart = smsConsent ? `yes (${SMS_CONSENT_VERSION})` : "no";
+    return `[Consent] Terms accepted: ${termsPart}. SMS consent: ${smsPart}. Recorded: ${consentAt}. Page: ${CONTACT_PAGE_PATH}`;
   }
 
   function loadTurnstile() {
@@ -166,9 +197,10 @@
     const email = document.getElementById("cf-email").value.trim();
     const phone = document.getElementById("cf-phone").value.trim();
     const company = document.getElementById("cf-company").value.trim();
-    const description = document.getElementById("cf-desc").value.trim();
+    const visitorMessage = document.getElementById("cf-desc").value.trim();
     const service = document.getElementById("cf-service").value.trim() || "General Inquiry";
     const smsConsent = smsCheckbox.checked;
+    const termsAccepted = termsCheckbox.checked;
 
     const now = Date.now();
     if (now - formStartTime < 3000) {
@@ -187,6 +219,12 @@
       showErrors(["Please enter a valid email address."]);
       return;
     }
+    if (!termsAccepted) {
+      termsError.textContent =
+        "Please agree to the Terms of Service and Privacy Policy to continue.";
+      termsError.classList.remove("hidden");
+      return;
+    }
     if (smsConsent && !phone) {
       smsError.textContent = "Enter a mobile number to opt in to SMS, or uncheck this box.";
       smsError.classList.remove("hidden");
@@ -201,7 +239,11 @@
     submitBtn.textContent = "Submitting...";
     lastSubmissionTime = now;
 
-    const consent = buildSmsConsentPayload(smsConsent);
+    const consentAt = new Date().toISOString();
+    const consentPrefix = buildConsentDescriptionPrefix({ termsAccepted, smsConsent, consentAt });
+    const description = visitorMessage ? `${consentPrefix}\n\n${visitorMessage}` : consentPrefix;
+
+    const smsPayload = buildSmsConsentPayload(smsConsent);
     const params = new URLSearchParams(window.location.search);
     const body = {
       firstName,
@@ -211,8 +253,11 @@
       company,
       description,
       service,
-      smsConsent: consent.smsConsent,
-      smsConsentVersion: consent.smsConsentVersion || SMS_CONSENT_VERSION,
+      smsConsent: smsPayload.smsConsent,
+      smsConsentVersion: smsPayload.smsConsentVersion,
+      termsAccepted: true,
+      termsConsentVersion: TERMS_CONSENT_VERSION,
+      consentAt,
       turnstileToken,
       pageUrl: window.location.href,
       utm_source: params.get("utm_source") || "",
