@@ -31,7 +31,38 @@ function jsonRejected(status, message) {
   });
 }
 
-export default {
+/**
+ * Security headers (see scripts/security-headers.mjs). The CSP placeholder is
+ * replaced at build time with a policy whose script hashes match the built HTML.
+ * _headers only covers env.ASSETS responses, so worker-generated responses
+ * (redirects, API proxy, JSON errors) get the same headers here.
+ */
+const CONTENT_SECURITY_POLICY = "__ATW_CSP__";
+
+const SECURITY_HEADERS = {
+  "Content-Security-Policy": CONTENT_SECURITY_POLICY,
+  "X-Frame-Options": "DENY",
+  "Permissions-Policy":
+    "accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=(), interest-cohort=()",
+  "X-Content-Type-Options": "nosniff",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+};
+
+/** @param {Response} response */
+function withSecurityHeaders(response) {
+  // Re-create the response: redirect responses from Response.redirect() have immutable headers.
+  const headers = new Headers(response.headers);
+  for (const [key, value] of Object.entries(SECURITY_HEADERS)) {
+    headers.set(key, value);
+  }
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+}
+
+const routes = {
   async fetch(request, env) {
     const url = new URL(request.url);
     const method = request.method.toUpperCase();
@@ -90,5 +121,11 @@ export default {
       statusText: assetResponse.statusText,
       headers,
     });
+  },
+};
+
+export default {
+  async fetch(request, env) {
+    return withSecurityHeaders(await routes.fetch(request, env));
   },
 };
