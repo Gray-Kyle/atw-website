@@ -38,8 +38,40 @@ jobs:
             exit 0
           fi
           BRANCH="chore/posts-snapshot-$(date -u +%Y%m%d)"
+          REPO="${GITHUB_REPOSITORY}"
+          OWNER="${REPO%%/*}"
+          API="https://api.github.com/repos/${REPO}"
+
+          create_pr_if_missing() {
+            existing="$(curl -fsS \
+              -H "Accept: application/vnd.github+json" \
+              -H "Authorization: Bearer ${GH_TOKEN}" \
+              -H "X-GitHub-Api-Version: 2022-11-28" \
+              "${API}/pulls?head=${OWNER}:${BRANCH}&state=open")"
+            open_count="$(printf '%s' "$existing" | jq 'length')"
+            if [ "$open_count" -gt 0 ]; then
+              echo "Open PR already exists for branch ${BRANCH}."
+              printf '%s' "$existing" | jq -r '.[0].html_url'
+              return 0
+            fi
+            body="$(jq -n \
+              --arg title 'chore(blog): refresh posts snapshot' \
+              --arg head "$BRANCH" \
+              --arg base 'stg' \
+              --arg prbody 'Automated refresh of `src/data/posts-snapshot.json` from the One public posts API.' \
+              '{title: $title, head: $head, base: $base, body: $prbody}')"
+            response="$(curl -fsS -X POST \
+              -H "Accept: application/vnd.github+json" \
+              -H "Authorization: Bearer ${GH_TOKEN}" \
+              -H "X-GitHub-Api-Version: 2022-11-28" \
+              -d "$body" \
+              "${API}/pulls")"
+            printf '%s' "$response" | jq -r '.html_url'
+          }
+
           if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null 2>&1; then
-            echo "Remote branch $BRANCH already exists; skipping push and PR."
+            echo "Remote branch ${BRANCH} already exists; ensuring PR is open."
+            create_pr_if_missing
             exit 0
           fi
           git config user.name 'github-actions[bot]'
@@ -48,6 +80,4 @@ jobs:
           git add src/data/posts-snapshot.json
           git commit -m "chore(blog): refresh posts snapshot"
           git push -u origin "$BRANCH"
-          gh pr create --base stg --head "$BRANCH" \
-            --title "chore(blog): refresh posts snapshot" \
-            --body "Automated refresh of \`src/data/posts-snapshot.json\` from the One public posts API."
+          create_pr_if_missing

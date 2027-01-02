@@ -1,5 +1,9 @@
 # Changelog
 
+## 27.2.045 - 2027-01-01
+
+- CI: open blog posts snapshot refresh PRs with the GitHub REST API (`curl`/`jq`) instead of `gh`, so scheduled runs succeed on the self-hosted runner. Recover orphan snapshot branches by opening a PR when the dated branch exists but no open PR.
+
 ## 27.2.043 - 2026-12-29
 
 - Contact: remove legacy SMS consent checkbox from `/contact/`; require Terms of Service and Privacy Policy acceptance; record consent on the lead description and POST payload (`terms-2026-12-29`).
